@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NambaloChat</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#ece5dd}
+#login{max-width:320px;margin:60px auto;background:#fff;padding:24px;border-radius:12px;text-align:center}
+input{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
+button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+#chat{display:none;height:100vh;flex-direction:column}
+#topo{background:#075e54;color:#fff;padding:14px;font-weight:bold;display:flex;justify-content:space-between}
+#mensagens{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:75%;padding:9px 12px;border-radius:10px;background:#fff;align-self:flex-start;word-wrap:break-word}
+.minha{background:#dcf8c6;align-self:flex-end}
+.nome{font-size:11px;color:#075e54;font-weight:bold}
+#enviar{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+#texto{flex:1;margin:0}
+#erro{color:red;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h2>NambaloChat 💬</h2>
+<input id="email" type="email" placeholder="O teu e-mail">
+<input id="senha" type="password" placeholder="A tua senha">
+<button onclick="entrar()">Entrar</button>
+<p id="erro"></p>
+</div>
+
+<div id="chat">
+<div id="topo"><span id="quem">Conversa</span><button onclick="sair()">Sair</button></div>
+<div id="mensagens"></div>
+<div id="enviar">
+<input id="texto" placeholder="Escreve uma mensagem...">
+<button onclick="enviar()">Enviar</button>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
+  authDomain: "nambalochat.firebaseapp.com",
+  projectId: "nambalochat",
+  storageBucket: "nambalochat.firebasestorage.app",
+  messagingSenderId: "544718261093",
+  appId: "1:544718261093:web:92b37ae3979d57f6ce6f8c"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+let eu = null;
+
+function nomeDe(email){
+  if(email.toLowerCase().includes("vania")) return "Vânia";
+  if(email.toLowerCase().includes("mario")) return "Mário";
+  return email;
+}
+function entrar(){
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value;
+  auth.signInWithEmailAndPassword(email, senha)
+    .catch(e => document.getElementById("erro").textContent = "E-mail ou senha errados. Tenta outra vez.");
+}
+function sair(){ auth.signOut(); }
+
+auth.onAuthStateChanged(user => {
+  eu = user;
+  document.getElementById("login").style.display = user ? "none" : "block";
+  document.getElementById("chat").style.display = user ? "flex" : "none";
+  if(user){
+    document.getElementById("quem").textContent = "Olá, " + nomeDe(user.email) + " 💬";
+    ouvir();
+  }
+});
+
+function enviar(){
+  const campo = document.getElementById("texto");
+  const texto = campo.value.trim();
+  if(!texto || !eu) return;
+  db.collection("mensagens").add({
+    texto: texto,
+    email: eu.email,
+    nome: nomeDe(eu.email),
+    hora: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  campo.value = "";
+}
+document.getElementById("texto").addEventListener("keydown", e => {
+  if(e.key === "Enter") enviar();
+});
+
+let aOuvir = false;
+function ouvir(){
+  if(aOuvir) return;
+  aOuvir = true;
+  db.collection("mensagens").orderBy("hora").onSnapshot(snap => {
+    const caixa = document.getElementById("mensagens");
+    caixa.innerHTML = "";
+    snap.forEach(doc => {
+      const m = doc.data();
+      const div = document.createElement("div");
+      div.className = "msg" + (eu && m.email === eu.email ? " minha" : "");
+      div.innerHTML = '<div class="nome"></div><div class="corpo"></div>';
+      div.querySelector(".nome").textContent = m.nome || m.email;
+      div.querySelector(".corpo").textContent = m.texto;
+      caixa.appendChild(div);
+    });
+    caixa.scrollTop = caixa.scrollHeight;
+  });
+}
+</script>
+</body>
+</html>
