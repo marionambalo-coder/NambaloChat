@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+ <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -10,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marionambalo-coder.github.io/NambaloChat/">
 <meta property="og:locale" content="pt_AO"><meta name="theme-color" content="#075e54">
-<meta property="og:image" content="https://marionambalo-coder.github.io/NambaloChat/IMG-20261225-WA0190%20(1).jpg"><link rel="icon" href="icon.svg"><meta name="description" content="NambaloChat - aplicação de mensagens criada por Mário Nambalo, estudante universitário de Engenharia Informática e programador angolano.">
+<meta property="og:image" content="https://marionambalo-coder.github.io/NambaloChat/IMG-20261225-WA0190%20(1).jpg"><link rel="icon" href="icon.svg">
 <meta name="author" content="Mário Nambalo">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="UFLfoWIWBtvSzWBOHe0-aEYpnyS6tEzBMpK3-BNthAk" />
@@ -34,7 +35,6 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 </style>
 </head>
 <body>
-
 <div id="login">
 <h2>NambaloChat 💬</h2>
 <input id="email" type="email" placeholder="O teu e-mail">
@@ -42,7 +42,6 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <button onclick="entrar()">Entrar</button>
 <p id="erro"></p>
 </div>
-
 <div id="chat">
 <div id="topo"><span id="quem">Conversa</span><button onclick="sair()">Sair</button></div>
 <div id="mensagens"></div>
@@ -51,8 +50,7 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <button onclick="enviar()">Enviar</button>
 </div>
 </div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -68,7 +66,6 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 let eu = null;
-
 function nomeDe(email){
   if(email.toLowerCase().includes("vania")) return "Vânia";
   if(email.toLowerCase().includes("mario")) return "Mário";
@@ -81,7 +78,6 @@ function entrar(){
     .catch(e => document.getElementById("erro").textContent = "E-mail ou senha errados. Tenta outra vez.");
 }
 function sair(){ auth.signOut(); }
-
 auth.onAuthStateChanged(user => {
   eu = user;
   document.getElementById("login").style.display = user ? "none" : "block";
@@ -91,7 +87,6 @@ auth.onAuthStateChanged(user => {
     ouvir();
   }
 });
-
 function enviar(){
   const campo = document.getElementById("texto");
   const texto = campo.value.trim();
@@ -103,4 +98,40 @@ function enviar(){
     hora: firebase.firestore.FieldValue.serverTimestamp(),
     lida: false
   });
- 
+  campo.value = "";
+}
+document.getElementById("texto").addEventListener("keydown", e => {
+  if(e.key === "Enter") enviar();
+});
+let aOuvir = false;
+function ouvir(){
+  if(aOuvir) return;
+  aOuvir = true;
+  db.collection("mensagens").orderBy("hora").onSnapshot(snap => {
+    const caixa = document.getElementById("mensagens");
+    caixa.innerHTML = "";
+    snap.forEach(doc => {
+      const m = doc.data();
+      const minha = eu && m.email === eu.email;
+      if(!minha && !m.lida){
+        doc.ref.update({ lida: true });
+      }
+      const div = document.createElement("div");
+      div.className = "msg" + (minha ? " minha" : "");
+      div.innerHTML = '<div class="nome"></div><div class="corpo"></div><div class="hora"></div>';
+      div.querySelector(".nome").textContent = m.nome || m.email;
+      div.querySelector(".corpo").textContent = m.texto;
+      var dta = m.hora && m.hora.seconds ? new Date(m.hora.seconds*1000) : null;
+      var horaTxt = dta ? ("0"+dta.getHours()).slice(-2)+":"+("0"+dta.getMinutes()).slice(-2) : "";
+      var vistoTxt = minha ? (m.lida ? " ✓✓" : " ✓") : "";
+      var horaDiv = div.querySelector(".hora");
+      horaDiv.textContent = horaTxt + vistoTxt;
+      if(minha && m.lida) horaDiv.classList.add("visto");
+      caixa.appendChild(div);
+    });
+    caixa.scrollTop = caixa.scrollHeight;
+  });
+}
+</script>
+</body>
+</html>
