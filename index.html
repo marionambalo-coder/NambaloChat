@@ -7,66 +7,59 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#075e54">
 <link rel="icon" href="icon.svg">
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#ece5dd}
-#login{max-width:320px;margin:60px auto;background:#fff;padding:24px;border-radius:12px;text-align:center}
-#login button{width:100%;margin:4px 0}
-input{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
-button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-#chat{display:none;height:100vh;flex-direction:column}
-#topo{background:#075e54;color:#fff;padding:10px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;gap:6px}
-#topo button{padding:8px 10px;background:#128c7e}
-#quem{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#mensagens{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.msg{max-width:75%;padding:9px 12px;border-radius:10px;background:#fff;align-self:flex-start;word-wrap:break-word}
-.minha{background:#dcf8c6;align-self:flex-end}
-.nome{font-size:11px;color:#075e54;font-weight:bold}
-.hora{font-size:11px;opacity:.7;text-align:right}
-.visto{color:#34b7f1;opacity:1;font-weight:bold}
-.editada{font-style:italic}
-.msg img{max-width:220px;width:100%;border-radius:8px;display:block}
-.msg audio{max-width:220px;display:block}
-.acao{background:none;border:0;cursor:pointer;font-size:13px;padding:2px}
-#enviar{display:flex;gap:6px;padding:10px;background:#f0f0f0;align-items:center}
-#texto{flex:1;margin:0}
-.icone{padding:12px 10px}
-.gravando{background:#c62828}
-#erro{color:red;font-size:14px}
-.painel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:16px;box-sizing:border-box}
-.painel img{max-width:96%;max-height:78%}
-.painel a{background:#075e54;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-family:Arial}
-.caixa{background:#fff;color:#000;padding:20px;border-radius:12px;width:100%;max-width:340px;max-height:80%;overflow-y:auto}
-.guardada{border-bottom:1px solid #ddd;padding:8px 0}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#ece5dd}
+#login{max-width:340px;margin:50px auto;background:#fff;padding:24px;border-radius:12px;text-align:center}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#075e54;color:#fff;border:0;padding:12px 16px;border-radius:8px;cursor:pointer}
+#login button{width:100%;margin:4px 0}#erro{color:#c00;font-size:14px}
+#chat{display:none;height:100dvh;flex-direction:column}
+#topo{background:#075e54;color:#fff;padding:10px;font-weight:bold;display:flex;align-items:center;gap:6px}
+#topo button{padding:8px;background:#128c7e}#quem{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mensagens{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:82%;padding:9px 12px;border-radius:10px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+.minha{background:#dcf8c6;align-self:flex-end}.nome{font-size:11px;color:#075e54;font-weight:bold;margin-bottom:4px}
+.hora{font-size:11px;opacity:.7;text-align:right;margin-top:5px}.visto{color:#168bd2;font-weight:bold}
+.editada{font-style:italic;font-size:11px}.msg img{max-width:240px;width:100%;border-radius:8px;display:block}
+.msg audio{max-width:240px;width:100%;display:block}.acao{background:none;color:#075e54;border:0;padding:3px;font-size:13px}
+#enviar{display:flex;gap:5px;padding:8px;background:#f0f0f0;align-items:center}
+#texto{flex:1;margin:0;min-width:0}.icone{padding:11px 9px}.gravando{background:#c62828}
+.painel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:16px}
+.painel img{max-width:96%;max-height:78%}.painel a{background:#075e54;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
+.caixa{background:#fff;color:#000;padding:20px;border-radius:12px;width:100%;max-width:360px;max-height:80%;overflow-y:auto}
+.guardada{border-bottom:1px solid #ddd;padding:8px 0}.guardada button{float:right}
+#estado{font-size:11px;font-weight:normal}
 </style>
 </head>
 <body>
-  <div id="login">
+<div id="login">
 <h2>NambaloChat 💬</h2>
-<input id="nomeLogin" placeholder="O teu nome (só para criar conta)">
-<input id="email" type="email" placeholder="O teu e-mail">
-<input id="senha" type="password" placeholder="A tua senha">
-<button onclick="entrar()">Entrar</button>
-<button onclick="criar()">Criar conta</button>
+<input id="nomeLogin" placeholder="O teu nome (para criar conta)">
+<input id="email" type="email" placeholder="O teu e-mail" autocomplete="email">
+<input id="senha" type="password" placeholder="A tua senha" autocomplete="current-password">
+<button onclick="entrar()">Entrar</button><button onclick="criar()">Criar conta</button>
 <p id="erro"></p>
 </div>
 <div id="chat">
-<div id="topo">
-<span id="quem">Conversa</span>
-<button onclick="abrirGuardadas()">⭐</button>
-<button onclick="abrirPerfil()">👤</button>
-<button onclick="sair()">Sair</button>
-</div>
+<div id="topo"><span id="quem">NambaloChat</span><span id="estado"></span>
+<button onclick="abrirGuardadas()" title="Mensagens guardadas">⭐</button>
+<button onclick="abrirPerfil()" title="Perfil">👤</button><button onclick="sair()">Sair</button></div>
 <div id="mensagens"></div>
 <div id="enviar">
 <button class="icone" onclick="document.getElementById('foto').click()">📷</button>
 <input id="foto" type="file" accept="image/*" style="display:none" onchange="enviarFoto(this)">
-<input id="texto" placeholder="Escreve uma mensagem...">
-<button id
-  <script type="module">
+<input id="texto" placeholder="Escreve uma mensagem..." onkeydown="if(event.key==='Enter')enviar()">
+<button id="btnAudio" class="icone" onclick="gravar()">🎤</button><button class="icone" onclick="enviar()">➤</button>
+</div></div>
+<div id="verFoto" class="painel"><img id="fotoGrande" src=""><div style="display:flex;gap:10px"><a id="guardarFoto" download="foto.jpg" href="#">Guardar</a><button onclick="fecharFoto()">Fechar</button></div></div>
+<div id="painelPerfil" class="painel"><div class="caixa"><h3>O teu perfil</h3><p id="perfilEmail" style="font-size:13px;color:#555"></p><input id="perfilNome" placeholder="O teu nome"><div style="display:flex;gap:8px;margin-top:10px"><button onclick="guardarPerfil()">Guardar</button><button onclick="fecharPerfil()" style="background:#888">Fechar</button></div></div></div>
+<div id="painelGuardadas" class="painel"><div class="caixa"><h3>Mensagens guardadas ⭐</h3><div id="listaGuardadas"></div><button onclick="fecharGuardadas()" style="margin-top:12px;width:100%">Fechar</button></div></div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
   authDomain: "nambalochat.firebaseapp.com",
@@ -75,204 +68,41 @@ const firebaseConfig = {
   messagingSenderId: "544718261093",
   appId: "1:544718261093:web:92b37ae3979d57f6ce6f8c"
 };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-let utilizador = null;
-function meuNome(){
-  if(!utilizador) return "";
-  return utilizador.displayName || utilizador.email;
-}
-window.entrar = async () => {
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
-  try { await signInWithEmailAndPassword(auth, email, senha); }
-  catch(e){ document.getElementById("erro").textContent = "Email ou senha errados. Tenta outra vez."; }
-};
-window.criar = async () => {
-  const nome = document.getElementById("nomeLogin").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
-  try {
-    const r = await createUserWithEmailAndPassword(auth, email, senha);
-    if(nome) await updateProfile(r.user, {displayName: nome});
-  } catch(e){ document.getElementById("erro").textContent = "Não deu para criar. A senha precisa de 6 letras ou mais, ou esse e-mail já tem conta."; }
-};
-window.sair = () => signOut(auth);
-  window.fecharFoto = () => { document.getElementById("verFoto").style.display = "none"; };
-window.abrirPerfil = () => {
-  document.getElementById("perfilEmail").textContent = utilizador ? utilizador.email : "";
-  document.getElementById("perfilNome").value = utilizador && utilizador.displayName ? utilizador.displayName : "";
-  document.getElementById("painelPerfil").style.display = "flex";
-};
-window.fecharPerfil = () => { document.getElementById("painelPerfil").style.display = "none"; };
-window.guardarPerfil = async () => {
-  const nome = document.getElementById("perfilNome").value.trim();
-  if(!nome || !utilizador) return;
-  await updateProfile(utilizador, {displayName: nome});
-  document.getElementById("quem").textContent = "Olá, " + nome;
-  window.fecharPerfil();
-  alert("Perfil guardado ✅");
-};
-function lerGuardadas(){
-  try { return JSON.parse(localStorage.getItem("guardadas") || "[]"); }
-  catch(e){ return []; }
-}
-window.guardarMensagem = (texto, nome) => {
-  const lista = lerGuardadas();
-  lista.push({texto: texto, nome: nome});
-  localStorage.setItem("guardadas", JSON.stringify(lista));
-  alert("Mensagem guardada ⭐");
-};
-window.abrirGuardadas = () => {
-  const lista = lerGuardadas();
-  const caixa = document.getElementById("listaGuardadas");
-  caixa.innerHTML = "";
-  if(lista.length === 0) caixa.textContent = "Ainda não guardaste nenhuma mensagem.";
-  lista.forEach((g) => {
-    const div = document.createElement("div");
-    div.className = "guardada";
-    div
- function ouvirMensagens(){
-  const q = query(collection(db, "mensagens"), orderBy("criadoEm"));
-  onSnapshot(q, (snap) => {
-    const caixa = document.getElementById("mensagens");
-    caixa.innerHTML = "";
-    snap.forEach((d) => {
-      const m = d.data();
-      const minha = utilizador && m.email === utilizador.email;
-      if(!minha && m.lida !== true){ updateDoc(doc(db,"mensagens",d.id), {lida:true}).catch(()=>{}); }
-      const div = document.createElement("div");
-      div.className = "msg" + (minha ? " minha" : "");
-      const nome = document.createElement("div");
-      nome.className = "nome";
-      nome.textContent = m.nome || m.email || "";
-      div.appendChild(nome);
-      if(m.tipo === "foto"){
-        const img = document.createElement("img");
-        img.src = m.dados;
-        img.onclick = () => {
-          document.getElementById("fotoGrande").src = m.dados;
-          document.getElementById("guardarFoto").href = m.dados;
-          document.getElementById("verFoto").style.display = "flex";
-        };
-        div.appendChild(img);
-      } else if(m.tipo === "audio"){
-        const au = document.createElement("audio");
-        au.controls = true;
-        au.src = m.dados;
-        div.appendChild(au);
-      } else {
-        const txt = document.createElement("div");
-        txt.textContent = m.texto || "";
-        div.appendChild(txt);
-      }
-        const h = document.createElement("div");
-      h.className = "hora";
-      if(m.editada){
-        const ed = document.createElement("span");
-        ed.className = "editada";
-        ed.textContent = "editada ";
-        h.appendChild(ed);
-      }
-      const hora = document.createElement("span");
-      hora.textContent = horaDe(m) + " ";
-      h.appendChild(hora);
-      if(minha){
-        const v = document.createElement("span");
-        v.textContent = m.lida ? "✓✓ " : "✓ ";
-        if(m.lida) v.className = "visto";
-        h.appendChild(v);
-        if(!m.tipo){
-          const editar = document.createElement("button");
-          editar.className = "acao";
-          editar.textContent = "✏️";
-          editar.onclick = async () => {
-            const novo = prompt("Editar mensagem:", m.texto || "");
-            if(novo && novo.trim()) await updateDoc(doc(db,"mensagens",d.id), {texto: novo.trim(), editada: true});
-          };
-          h.appendChild(editar);
-        }
-        const apagar = document.createElement("button");
-        apagar.className = "acao";
-        apagar.textContent = "🗑️";
-        apagar.onclick = async () => {
-          if(confirm("Apagar esta mensagem?")) await deleteDoc(doc(db,"mensagens",d.id));
-        };
-        h.appendChild(apagar);
-      }
-      if(!m.tipo){
-        const guardar = document.createElement("button");
-        guardar.className = "acao";
-        guardar.textContent = "⭐";
-        guardar.onclick = () => window.guardarMensagem(m.texto || "", m.nome || m.email || "");
-        h.appendChild(guardar);
-      }
-      div.appendChild(h);
-      caixa.appendChild(div);
-    });
-    caixa.scrollTop = caixa.scrollHeight;
-  });
-}
-  window.enviar = async () => {
-  const campo = document.getElementById("texto");
-  const texto = campo.value.trim();
-  if(!texto || !utilizador) return;
-  campo.value = "";
-  await addDoc(collection(db, "mensagens"), {
-    texto: texto, nome: meuNome(), email: utilizador.email,
-    criadoEm: serverTimestamp(), lida: false
-  });
-};
-document.getElementById("texto").addEventListener("keydown", (e) => {
-  if(e.key === "Enter") window.enviar();
-});
-window.enviarFoto = (input) => {
-  const ficheiro = input.files[0];
-  if(!ficheiro || !utilizador) return;
-  const img = new Image();
-  img.onload = () => {
-    const canvas = document.createElement("canvas");
-    const escala = Math.min(1, 800 / img.width);
-    canvas.width = img.width * escala;
-    canvas.height = img.height * escala;
-    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-    const dados = canvas.toDataURL("image/jpeg", 0.7);
-    addDoc(collection(db, "mensagens"), {
-      tipo: "foto", dados: dados, nome: meuNome(), email: utilizador.email,
-      criadoEm: serverTimestamp(), lida: false
-    });
-    input.value = "";
-  };
-  img.src = URL.createObjectURL(ficheiro);
-};
-  let gravador = null;
-let pedacos = [];
-window.gravar = async () => {
-  const btn = document.getElementById("btnAudio");
-  if(gravador && gravador.state === "recording"){ gravador.stop(); return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    gravador = new MediaRecorder(stream);
-    pedacos = [];
-    gravador.ondataavailable = (e) => pedacos.push(e.data);
-    gravador.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      btn.textContent = "🎤";
-      btn.classList.remove("gravando");
-      const blob = new Blob(pedacos, {type: gravador.mimeType});
-      const leitor = new FileReader();
-      leitor.onload = () => addDoc(collection(db, "mensagens"), {
-        tipo: "audio", dados: leitor.result, nome: meuNome(), email: utilizador.email,
-        criadoEm: serverTimestamp(), lida: false
-      });
-      leitor.readAsDataURL(blob);
-    };
-    gravador.start();
-    btn.textContent = "⏹️";
-    btn.classList.add("gravando");
-  } catch(e){ alert("Permite o microfone para gravar áudio."); }
-};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app), db=getFirestore(app);
+let utilizador=null, cancelarOuvir=null, mediaRecorder=null, partesAudio=[], gravando=false;
+
+function meuNome(){return utilizador?.displayName || utilizador?.email || "Utilizador";}
+function horaDe(m){if(!m.criadoEm?.toDate)return "";const d=m.criadoEm.toDate();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0");}
+function mostrarErro(msg){document.getElementById("erro").textContent=msg;}
+window.entrar=async()=>{const email=document.getElementById("email").value.trim(),senha=document.getElementById("senha").value;try{mostrarErro("");await signInWithEmailAndPassword(auth,email,senha);}catch(e){mostrarErro("Não foi possível entrar. Confirma o e-mail e a senha.");}};
+window.criar=async()=>{const nome=document.getElementById("nomeLogin").value.trim(),email=document.getElementById("email").value.trim(),senha=document.getElementById("senha").value;if(!nome){mostrarErro("Escreve o teu nome para criar a conta.");return;}try{mostrarErro("");const r=await createUserWithEmailAndPassword(auth,email,senha);await updateProfile(r.user,{displayName:nome});}catch(e){mostrarErro("Não foi possível criar a conta. A senha deve ter pelo menos 6 caracteres e o e-mail não pode estar já registado.");}};
+window.sair=async()=>{if(cancelarOuvir)cancelarOuvir();await signOut(auth);};
+onAuthStateChanged(auth,u=>{utilizador=u;document.getElementById("login").style.display=u?"none":"block";document.getElementById("chat").style.display=u?"flex":"none";if(u){document.getElementById("quem").textContent="Olá, "+meuNome();ouvirMensagens();}});
+window.abrirPerfil=()=>{document.getElementById("perfilEmail").textContent=utilizador?.email||"";document.getElementById("perfilNome").value=utilizador?.displayName||"";document.getElementById("painelPerfil").style.display="flex";};
+window.fecharPerfil=()=>document.getElementById("painelPerfil").style.display="none";
+window.guardarPerfil=async()=>{const nome=document.getElementById("perfilNome").value.trim();if(!nome||!utilizador)return;try{await updateProfile(utilizador,{displayName:nome});document.getElementById("quem").textContent="Olá, "+nome;fecharPerfil();alert("Perfil atualizado!");}catch(e){alert("Não foi possível atualizar o perfil.");}};
+window.fecharFoto=()=>document.getElementById("verFoto").style.display="none";
+function lerGuardadas(){try{return JSON.parse(localStorage.getItem("guardadas_"+utilizador.uid)||"[]");}catch{return [];}}
+function guardarLocal(lista){localStorage.setItem("guardadas_"+utilizador.uid,JSON.stringify(lista));}
+window.guardarMensagem=(id,texto,nome,tipo="texto")=>{const lista=lerGuardadas();if(!lista.some(x=>x.id===id))lista.push({id,texto,nome,tipo});guardarLocal(lista);alert("Mensagem guardada ⭐");};
+window.abrirGuardadas=()=>{const lista=lerGuardadas(),caixa=document.getElementById("listaGuardadas");caixa.innerHTML="";if(!lista.length)caixa.textContent="Ainda não guardaste nenhuma mensagem.";lista.forEach((g,idx)=>{const div=document.createElement("div");div.className="guardada";const autor=document.createElement("div");autor.className="nome";autor.textContent=g.nome||"";const txt=document.createElement("div");txt.textContent=g.texto||("Mensagem do tipo "+g.tipo);const rem=document.createElement("button");rem.textContent="🗑️";rem.onclick=()=>{lista.splice(idx,1);guardarLocal(lista);abrirGuardadas();};div.append(autor,txt,rem);caixa.appendChild(div);});document.getElementById("painelGuardadas").style.display="flex";};
+window.fecharGuardadas=()=>document.getElementById("painelGuardadas").style.display="none";
+
+window.enviar=async()=>{const campo=document.getElementById("texto"),texto=campo.value.trim();if(!texto||!utilizador)return;try{await addDoc(collection(db,"mensagens"),{texto,tipo:"texto",nome:meuNome(),email:utilizador.email,uid:utilizador.uid,criadoEm:serverTimestamp(),lida:false,editada:false});campo.value="";}catch(e){alert("Não foi possível enviar. Verifica a ligação e as regras do Firestore.");}};
+window.enviarFoto=async(input)=>{const f=input.files?.[0];input.value="";if(!f||!utilizador)return;if(f.size>700000){alert("A imagem é muito grande. Escolhe uma imagem com menos de 700 KB. Para ficheiros maiores, configura o Firebase Storage.");return;}const reader=new FileReader();reader.onload=async()=>{try{await addDoc(collection(db,"mensagens"),{dados:reader.result,tipo:"foto",nome:meuNome(),email:utilizador.email,uid:utilizador.uid,criadoEm:serverTimestamp(),lida:false});}catch(e){alert("Não foi possível enviar a foto.");}};reader.readAsDataURL(f);};
+window.gravar=async()=>{const btn=document.getElementById("btnAudio");if(gravando){mediaRecorder.stop();return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);partesAudio=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)partesAudio.push(e.data);};mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(partesAudio,{type:mediaRecorder.mimeType||"audio/webm"});if(blob.size>700000){alert("Áudio muito longo/grande. Grava um áudio mais curto.");return;}const reader=new FileReader();reader.onload=async()=>{try{await addDoc(collection(db,"mensagens"),{dados:reader.result,tipo:"audio",nome:meuNome(),email:utilizador.email,uid:utilizador.uid,criadoEm:serverTimestamp(),lida:false});}catch(e){alert("Falha ao enviar áudio.");}};reader.readAsDataURL(blob);gravando=false;btn.textContent="🎤";btn.classList.remove("gravando");};mediaRecorder.start();gravando=true;btn.textContent="⏹";btn.classList.add("gravando");}catch(e){alert("Não foi possível aceder ao microfone. Autoriza o microfone no navegador.");}};
+function ouvirMensagens(){if(cancelarOuvir)cancelarOuvir();const q=query(collection(db,"mensagens"),orderBy("criadoEm"));cancelarOuvir=onSnapshot(q,snap=>{const caixa=document.getElementById("mensagens");caixa.innerHTML="";snap.forEach(ds=>{const m=ds.data(),minha=m.uid===utilizador.uid||m.email===utilizador.email;const div=document.createElement("div");div.className="msg"+(minha?" minha":"");const nome=document.createElement("div");nome.className="nome";nome.textContent=m.nome||m.email||"Utilizador";div.appendChild(nome);
+if(m.tipo==="foto"){const img=document.createElement("img");img.src=m.dados;img.alt="Imagem enviada";img.onclick=()=>{document.getElementById("fotoGrande").src=m.dados;document.getElementById("guardarFoto").href=m.dados;document.getElementById("verFoto").style.display="flex";};div.appendChild(img);}
+else if(m.tipo==="audio"){const audio=document.createElement("audio");audio.controls=true;audio.src=m.dados;div.appendChild(audio);}
+else{const txt=document.createElement("div");txt.textContent=m.texto||"";div.appendChild(txt);}
+const rodape=document.createElement("div");rodape.className="hora";rodape.textContent=horaDe(m)+(m.editada?" · editada":"")+(minha?(m.lida?" · ✓✓":" · ✓"):"");if(minha&&m.lida)rodape.classList.add("visto");div.appendChild(rodape);
+const acoes=document.createElement("div");if(m.tipo==="texto"){const fav=document.createElement("button");fav.className="acao";fav.textContent="⭐";fav.onclick=()=>guardarMensagem(ds.id,m.texto,m.nome,m.tipo);acoes.appendChild(fav);}
+if(minha&&m.tipo==="texto"){const ed=document.createElement("button");ed.className="acao";ed.textContent="✏️ Editar";ed.onclick=async()=>{const novo=prompt("Editar mensagem:",m.texto);if(novo!==null&&novo.trim())try{await updateDoc(doc(db,"mensagens",ds.id),{texto:novo.trim(),editada:true});}catch(e){alert("Não foi possível editar.");}};const del=document.createElement("button");del.className="acao";del.textContent="🗑️ Apagar";del.onclick=async()=>{if(confirm("Apagar esta mensagem?"))try{await deleteDoc(doc(db,"mensagens",ds.id));}catch(e){alert("Não foi possível apagar.");}};acoes.append(ed,del);}
+div.appendChild(acoes);caixa.appendChild(div);
+if(!minha&&utilizador&&!m.lida)updateDoc(doc(db,"mensagens",ds.id),{lida:true}).catch(()=>{});
+});caixa.scrollTop=caixa.scrollHeight;},e=>{document.getElementById("estado").textContent="Erro de ligação";console.error(e);});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(console.warn));}
 </script>
 </body>
 </html>
