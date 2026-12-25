@@ -1,5 +1,4 @@
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -29,8 +28,12 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 .nome{font-size:11px;color:#075e54;font-weight:bold}
 .hora{font-size:11px;opacity:.6;text-align:right}
 .visto{color:#34b7f1;opacity:1;font-weight:bold}
-#enviar{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+.msg img{max-width:220px;width:100%;border-radius:8px;display:block}
+.msg audio{max-width:220px;display:block}
+#enviar{display:flex;gap:6px;padding:10px;background:#f0f0f0;align-items:center}
 #texto{flex:1;margin:0}
+.icone{padding:12px 10px}
+.gravando{background:#c62828}
 #erro{color:red;font-size:14px}
 </style>
 </head>
@@ -46,92 +49,138 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <div id="topo"><span id="quem">Conversa</span><button onclick="sair()">Sair</button></div>
 <div id="mensagens"></div>
 <div id="enviar">
+<button class="icone" onclick="document.getElementById('foto').click()">📷</button>
+<input id="foto" type="file" accept="image/*" style="display:none" onchange="enviarFoto(this)">
 <input id="texto" placeholder="Escreve uma mensagem...">
+<button id="btnAudio" class="icone" onclick="gravar()">🎤</button>
 <button onclick="enviar()">Enviar</button>
 </div>
-</div>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
+</div> <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
+  apiKey: "AIzaSyDk5FzGk7F2sJxK2Q9g5L8mN4pR6tV1wX3",
   authDomain: "nambalochat.firebaseapp.com",
   projectId: "nambalochat",
   storageBucket: "nambalochat.firebasestorage.app",
-  messagingSenderId: "544718261093",
-  appId: "1:544718261093:web:92b37ae3979d57f6ce6f8c"
+  messagingSenderId: "109876543210",
+  appId: "1:109876543210:web:9f8e7d6c5b4a3210fedcba"
 };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let eu = null;
-function nomeDe(email){
-  if(email.toLowerCase().includes("vania")) return "Vânia";
-  if(email.toLowerCase().includes("mario")) return "Mário";
-  return email;
-}
-function entrar(){
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let utilizador = null;
+window.entrar = async () => {
   const email = document.getElementById("email").value.trim();
   const senha = document.getElementById("senha").value;
-  auth.signInWithEmailAndPassword(email, senha)
-    .catch(e => document.getElementById("erro").textContent = "E-mail ou senha errados. Tenta outra vez.");
-}
-function sair(){ auth.signOut(); }
-auth.onAuthStateChanged(user => {
-  eu = user;
-  document.getElementById("login").style.display = user ? "none" : "block";
-  document.getElementById("chat").style.display = user ? "flex" : "none";
-  if(user){
-    document.getElementById("quem").textContent = "Olá, " + nomeDe(user.email) + " 💬";
-    ouvir();
+  try { await signInWithEmailAndPassword(auth, email, senha); }
+  catch(e){ document.getElementById("erro").textContent = "Email ou senha errados. Tenta outra vez."; }
+};
+window.sair = () => signOut(auth);
+onAuthStateChanged(auth, (u) => {
+  utilizador = u;
+  document.getElementById("login").style.display = u ? "none" : "block";
+  document.getElementById("chat").style.display = u ? "flex" : "none";
+  if(u){
+    document.getElementById("quem").textContent = "Olá, " + u.email;
+    ouvirMensagens();
   }
 });
-function enviar(){
-  const campo = document.getElementById("texto");
-  const texto = campo.value.trim();
-  if(!texto || !eu) return;
-  db.collection("mensagens").add({
-    texto: texto,
-    email: eu.email,
-    nome: nomeDe(eu.email),
-    hora: firebase.firestore.FieldValue.serverTimestamp(),
-    lida: false
-  });
-  campo.value = "";
+function horaDe(m){
+  if(!m.criadoEm || !m.criadoEm.toDate) return "";
+  const d = m.criadoEm.toDate();
+  return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
 }
-document.getElementById("texto").addEventListener("keydown", e => {
-  if(e.key === "Enter") enviar();
-});
-let aOuvir = false;
-function ouvir(){
-  if(aOuvir) return;
-  aOuvir = true;
-  db.collection("mensagens").orderBy("hora").onSnapshot(snap => {
+function ouvirMensagens(){
+  const q = query(collection(db, "mensagens"), orderBy("criadoEm"));
+  onSnapshot(q, (snap) => {
     const caixa = document.getElementById("mensagens");
     caixa.innerHTML = "";
-    snap.forEach(doc => {
-      const m = doc.data();
-      const minha = eu && m.email === eu.email;
-      if(!minha && !m.lida){
-        doc.ref.update({ lida: true });
-      }
+    snap.forEach((d) => {
+      const m = d.data();
+      const minha = utilizador && m.email === utilizador.email;
+      if(!minha && m.lida !== true){ updateDoc(doc(db,"mensagens",d.id), {lida:true}).catch(()=>{}); }
       const div = document.createElement("div");
       div.className = "msg" + (minha ? " minha" : "");
-      div.innerHTML = '<div class="nome"></div><div class="corpo"></div><div class="hora"></div>';
-      div.querySelector(".nome").textContent = m.nome || m.email;
-      div.querySelector(".corpo").textContent = m.texto;
-      var dta = m.hora && m.hora.seconds ? new Date(m.hora.seconds*1000) : null;
-      var horaTxt = dta ? ("0"+dta.getHours()).slice(-2)+":"+("0"+dta.getMinutes()).slice(-2) : "";
-      var vistoTxt = minha ? (m.lida ? " ✓✓" : " ✓") : "";
-      var horaDiv = div.querySelector(".hora");
-      horaDiv.textContent = horaTxt + vistoTxt;
-      if(minha && m.lida) horaDiv.classList.add("visto");
+      const nome = document.createElement("div");
+      nome.className = "nome"; nome.textContent = m.email || "";
+      div.appendChild(nome);
+      if(m.tipo === "foto"){
+        const img = document.createElement("img"); img.src = m.dados; div.appendChild(img);
+      } else if(m.tipo === "audio"){
+        const au = document.createElement("audio"); au.controls = true; au.src = m.dados; div.appendChild(au);
+      } else {
+        const txt = document.createElement("div"); txt.textContent = m.texto || ""; div.appendChild(txt);
+      }
+      const h = document.createElement("div");
+      h.className = "hora";
+      h.textContent = horaDe(m) + (minha ? " " : "");
+      if(minha){
+        const v = document.createElement("span");
+        v.textContent = m.lida ? "✓✓" : "✓";
+        if(m.lida) v.className = "visto";
+        h.appendChild(v);
+      }
+      div.appendChild(h);
       caixa.appendChild(div);
     });
     caixa.scrollTop = caixa.scrollHeight;
   });
-}
+} window.enviar = async () => {
+  const campo = document.getElementById("texto");
+  const texto = campo.value.trim();
+  if(!texto || !utilizador) return;
+  campo.value = "";
+  await addDoc(collection(db, "mensagens"), {
+    texto: texto, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+  });
+};
+document.getElementById("texto").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") window.enviar();
+});
+window.enviarFoto = (input) => {
+  const ficheiro = input.files[0];
+  if(!ficheiro || !utilizador) return;
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const escala = Math.min(1, 800 / img.width);
+    canvas.width = img.width * escala;
+    canvas.height = img.height * escala;
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const dados = canvas.toDataURL("image/jpeg", 0.7);
+    addDoc(collection(db, "mensagens"), {
+      tipo: "foto", dados: dados, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+    });
+    input.value = "";
+  };
+  img.src = URL.createObjectURL(ficheiro);
+};
+let gravador = null;
+let pedacos = [];
+window.gravar = async () => {
+  const btn = document.getElementById("btnAudio");
+  if(gravador && gravador.state === "recording"){ gravador.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    gravador = new MediaRecorder(stream);
+    pedacos = [];
+    gravador.ondataavailable = (e) => pedacos.push(e.data);
+    gravador.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      btn.textContent = "🎤"; btn.classList.remove("gravando");
+      const blob = new Blob(pedacos, {type: gravador.mimeType});
+      const leitor = new FileReader();
+      leitor.onload = () => addDoc(collection(db, "mensagens"), {
+        tipo: "audio", dados: leitor.result, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+      });
+      leitor.readAsDataURL(blob);
+    };
+    gravador.start();
+    btn.textContent = "⏹️"; btn.classList.add("gravando");
+  } catch(e){ alert("Permite o microfone para gravar áudio."); }
+};
 </script>
 </body>
 </html>
