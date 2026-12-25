@@ -121,8 +121,7 @@ function ouvir(){
       div.querySelector(".nome").textContent = m.nome || m.email;
       div.querySelector(".corpo").textContent = m.texto;
       caixa.appendChild(div);
-      div.querySelector(".hora").textContent = m.hora && m.hora.seconds ? new Date(m.hora.seconds*1000).toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}) : "";
-    });
+      var h=document.createElement("div");h.className="hora";var dta=m.hora&&m.hora.seconds?new Date(m.hora.seconds*1000):null;h.textContent=dta?("0"+dta.getHours()).slice(-2)+":"+("0"+dta.getMinutes()).slice(-2):"";div.appendChild(h);
     caixa.scrollTop = caixa.scrollHeight;
   });
 }
