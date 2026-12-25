@@ -117,10 +117,11 @@ function ouvir(){
       const m = doc.data();
       const div = document.createElement("div");
       div.className = "msg" + (eu && m.email === eu.email ? " minha" : "");
-      div.innerHTML = '<div class="nome"></div><div class="corpo"></div>';
+      div.innerHTML = '<div class="nome"></div><div class="corpo"></div<div class="hora" style="font-size:11px;opacity:.6;text-align:right"></div>';
       div.querySelector(".nome").textContent = m.nome || m.email;
       div.querySelector(".corpo").textContent = m.texto;
       caixa.appendChild(div);
+      div.querySelector(".hora").textContent = m.hora && m.hora.toDate ? m.hora.toDate().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"}) : "";
     });
     caixa.scrollTop = caixa.scrollHeight;
   });
