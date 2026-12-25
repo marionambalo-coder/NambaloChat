@@ -11,6 +11,7 @@
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#ece5dd}
 #login{max-width:320px;margin:60px auto;background:#fff;padding:24px;border-radius:12px;text-align:center}
+#login button{width:100%;margin:4px 0}
 input{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
 button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
 #chat{display:none;height:100vh;flex-direction:column}
@@ -23,11 +24,15 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 .visto{color:#34b7f1;opacity:1;font-weight:bold}
 .msg img{max-width:220px;width:100%;border-radius:8px;display:block}
 .msg audio{max-width:220px;display:block}
+.apagar{background:none;border:0;cursor:pointer;font-size:13px;padding:2px}
 #enviar{display:flex;gap:6px;padding:10px;background:#f0f0f0;align-items:center}
 #texto{flex:1;margin:0}
 .icone{padding:12px 10px}
 .gravando{background:#c62828}
 #erro{color:red;font-size:14px}
+#verFoto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#verFoto img{max-width:96%;max-height:78%}
+#verFoto a{background:#075e54;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-family:Arial}
 </style>
 </head>
 <body>
@@ -36,6 +41,7 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <input id="email" type="email" placeholder="O teu e-mail">
 <input id="senha" type="password" placeholder="A tua senha">
 <button onclick="entrar()">Entrar</button>
+<button onclick="criar()">Criar conta</button>
 <p id="erro"></p>
 </div>
 <div id="chat">
@@ -49,10 +55,17 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <button onclick="enviar()">Enviar</button>
 </div>
 </div>
+<div id="verFoto">
+<img id="fotoGrande">
+<div>
+<a id="guardarFoto" download="foto-nambalochat.jpg">⬇️ Guardar</a>
+<button onclick="fecharFoto()">Fechar</button>
+</div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
   authDomain: "nambalochat.firebaseapp.com",
@@ -71,7 +84,14 @@ window.entrar = async () => {
   try { await signInWithEmailAndPassword(auth, email, senha); }
   catch(e){ document.getElementById("erro").textContent = "Email ou senha errados. Tenta outra vez."; }
 };
+window.criar = async () => {
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value;
+  try { await createUserWithEmailAndPassword(auth, email, senha); }
+  catch(e){ document.getElementById("erro").textContent = "Não deu para criar. A senha precisa de 6 letras ou mais, ou esse e-mail já tem conta."; }
+};
 window.sair = () => signOut(auth);
+window.fecharFoto = () => { document.getElementById("verFoto").style.display = "none"; };
 onAuthStateChanged(auth, (u) => {
   utilizador = u;
   document.getElementById("login").style.display = u ? "none" : "block";
@@ -81,7 +101,7 @@ onAuthStateChanged(auth, (u) => {
     ouvirMensagens();
   }
 });
-function horaDe(m){
+  function horaDe(m){
   if(!m.criadoEm || !m.criadoEm.toDate) return "";
   const d = m.criadoEm.toDate();
   return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
@@ -101,7 +121,13 @@ function ouvirMensagens(){
       nome.className = "nome"; nome.textContent = m.email || "";
       div.appendChild(nome);
       if(m.tipo === "foto"){
-        const img = document.createElement("img"); img.src = m.dados; div.appendChild(img);
+        const img = document.createElement("img"); img.src = m.dados;
+        img.onclick = () => {
+          document.getElementById("fotoGrande").src = m.dados;
+          document.getElementById("guardarFoto").href = m.dados;
+          document.getElementById("verFoto").style.display = "flex";
+        };
+        div.appendChild(img);
       } else if(m.tipo === "audio"){
         const au = document.createElement("audio"); au.controls = true; au.src = m.dados; div.appendChild(au);
       } else {
@@ -115,14 +141,8 @@ function ouvirMensagens(){
         v.textContent = m.lida ? "✓✓" : "✓";
         if(m.lida) v.className = "visto";
         h.appendChild(v);
-      }
-      div.appendChild(h);
-      caixa.appendChild(div);
-    });
-    caixa.scrollTop = caixa.scrollHeight;
-  });
-} 
-  window.enviar = async () => {
+        const
+          window.enviar = async () => {
   const campo = document.getElementById("texto");
   const texto = campo.value.trim();
   if(!texto || !utilizador) return;
@@ -178,4 +198,4 @@ window.gravar = async () => {
 };
 </script>
 </body>
-</html>  
+</html>        
