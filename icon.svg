@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#075e54"/>
-  <path d="M256 96c-88 0-160 64-160 144 0 45 23 85 59 111l-17 65 68-34c16 4 32 6 50 6 88 0 160-64 160-144S344 96 256 96z" fill="#ffffff"/>
-  <circle cx="186" cy="240" r="22" fill="#075e54"/>
-  <circle cx="256" cy="240" r="22" fill="#075e54"/>
-  <circle cx="326" cy="240" r="22" fill="#075e54"/>
+<rect width="512" height="512" fill="#075e55"/>
+<circle cx="60" cy="70" r="90" fill="none" stroke="#0e7a6d" stroke-width="18"/>
+<circle cx="470" cy="120" r="80" fill="none" stroke="#0e7a6d" stroke-width="18"/>
+<circle cx="450" cy="430" r="95" fill="none" stroke="#0e7a6d" stroke-width="18"/>
+<ellipse cx="256" cy="210" rx="150" ry="120" fill="#25d366"/>
+<polygon points="170,295 170,390 265,320" fill="#25d366"/>
+<circle cx="186" cy="210" r="22" fill="#ffffff"/>
+<circle cx="256" cy="210" r="22" fill="#ffffff"/>
+<circle cx="326" cy="210" r="22" fill="#ffffff"/>
+<text x="256" y="465" font-size="50" font-family="Arial" font-weight="bold" fill="#ffffff" text-anchor="middle">NambaloChat</text>
 </svg>
