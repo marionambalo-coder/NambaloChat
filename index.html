@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://marionambalo-coder.github.io/NambaloChat/IMG-20261225-WA0190%20(1).jpg"><link rel="icon" href="icon.svg"><meta name="description" content="NambaloChat - aplicação de mensagens criada por Mário Nambalo, estudante universitário de Engenharia Informática e programador angolano.">
 <meta name="author" content="Mário Nambalo">
 <meta name="robots" content="index, follow">
-  <meta name="google-site-verification" content="UFLfoWIWBtvSzWBOHe0-aEYpnyS6tEzBMpK3-BNthAk" />
+<meta name="google-site-verification" content="UFLfoWIWBtvSzWBOHe0-aEYpnyS6tEzBMpK3-BNthAk" />
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#ece5dd}
@@ -26,6 +26,8 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 .msg{max-width:75%;padding:9px 12px;border-radius:10px;background:#fff;align-self:flex-start;word-wrap:break-word}
 .minha{background:#dcf8c6;align-self:flex-end}
 .nome{font-size:11px;color:#075e54;font-weight:bold}
+.hora{font-size:11px;opacity:.6;text-align:right}
+.visto{color:#34b7f1;opacity:1;font-weight:bold}
 #enviar{display:flex;gap:8px;padding:10px;background:#f0f0f0}
 #texto{flex:1;margin:0}
 #erro{color:red;font-size:14px}
@@ -98,33 +100,7 @@ function enviar(){
     texto: texto,
     email: eu.email,
     nome: nomeDe(eu.email),
-    hora: firebase.firestore.FieldValue.serverTimestamp()
+    hora: firebase.firestore.FieldValue.serverTimestamp(),
+    lida: false
   });
-  campo.value = "";
-}
-document.getElementById("texto").addEventListener("keydown", e => {
-  if(e.key === "Enter") enviar();
-});
-
-let aOuvir = false;
-function ouvir(){
-  if(aOuvir) return;
-  aOuvir = true;
-  db.collection("mensagens").orderBy("hora").onSnapshot(snap => {
-    const caixa = document.getElementById("mensagens");
-    caixa.innerHTML = "";
-    snap.forEach(doc => {
-      const m = doc.data();
-      const div = document.createElement("div");
-      div.className = "msg" + (eu && m.email === eu.email ? " minha" : "");
-      div.innerHTML = '<div class="nome"></div><div class="corpo"></div<div class="hora" style="font-size:11px;opacity:.6;text-align:right"></div>';
-      div.querySelector(".nome").textContent = m.nome || m.email;
-      div.querySelector(".corpo").textContent = m.texto;
-      caixa.appendChild(div);
-      var h=document.createElement("div");h.className="hora";var dta=m.hora&&m.hora.seconds?new Date(m.hora.seconds*1000):null;h.textContent=dta?("0"+dta.getHours()).slice(-2)+":"+("0"+dta.getMinutes()).slice(-2):"";div.appendChild(h);
-    caixa.scrollTop = caixa.scrollHeight;
-  });
-}
-</script>
-</body>
-</html>
+ 
