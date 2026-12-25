@@ -50,12 +50,13 @@ button{background:#075e54;color:#fff;border:0;padding:12px 18px;border-radius:8p
 <div id="mensagens"></div>
 <div id="enviar">
 <button class="icone" onclick="document.getElementById('foto').click()">📷</button>
-<input id="foto" type="file" accept="image/*" style="display:none" onchange="enviarFoto(this)">
+<input id="foto" type="file" accept="image/_" style="display:none" onchange="enviarFoto(this)">
 <input id="texto" placeholder="Escreve uma mensagem...">
 <button id="btnAudio" class="icone" onclick="gravar()">🎤</button>
 <button onclick="enviar()">Enviar</button>
 </div>
-</div> <script type="module">
+</div>
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -71,114 +72,115 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 let utilizador = null;
-window.entrar = async () => {
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
+http://window.entrar = async () => {
+  const email = http://document.getElementById("email").value.trim();
+  const senha = http://document.getElementById("senha").value;
   try { await signInWithEmailAndPassword(auth, email, senha); }
-  catch(e){ document.getElementById("erro").textContent = "Email ou senha errados. Tenta outra vez."; }
+  catch(e){ http://document.getElementById("erro").textContent = "Email ou senha errados. Tenta outra vez."; }
 };
-window.sair = () => signOut(auth);
+http://window.sair = () => signOut(auth);
 onAuthStateChanged(auth, (u) => {
   utilizador = u;
-  document.getElementById("login").style.display = u ? "none" : "block";
-  document.getElementById("chat").style.display = u ? "flex" : "none";
+  http://document.getElementById("login").style.display = u ? "none" : "block";
+  http://document.getElementById("chat").style.display = u ? "flex" : "none";
   if(u){
-    document.getElementById("quem").textContent = "Olá, " + u.email;
+    http://document.getElementById("quem").textContent = "Olá, " + http://u.email;
     ouvirMensagens();
   }
 });
 function horaDe(m){
   if(!m.criadoEm || !m.criadoEm.toDate) return "";
-  const d = m.criadoEm.toDate();
+  const d = http://m.criadoEm.toDate();
   return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
 }
 function ouvirMensagens(){
   const q = query(collection(db, "mensagens"), orderBy("criadoEm"));
   onSnapshot(q, (snap) => {
-    const caixa = document.getElementById("mensagens");
-    caixa.innerHTML = "";
-    snap.forEach((d) => {
-      const m = d.data();
-      const minha = utilizador && m.email === utilizador.email;
-      if(!minha && m.lida !== true){ updateDoc(doc(db,"mensagens",d.id), {lida:true}).catch(()=>{}); }
-      const div = document.createElement("div");
-      div.className = "msg" + (minha ? " minha" : "");
-      const nome = document.createElement("div");
-      nome.className = "nome"; nome.textContent = m.email || "";
-      div.appendChild(nome);
+    const caixa = http://document.getElementById("mensagens");
+    http://caixa.innerHTML = "";
+    http://snap.forEach((d) => {
+      const m = http://d.data();
+      const minha = utilizador && http://m.email === http://utilizador.email;
+      if(!minha && http://m.lida !== true){ updateDoc(doc(db,"mensagens",d.id), {lida:true}).catch(()=>{}); }
+      const div = http://document.createElement("div");
+      http://div.className = "msg" + (minha ? " minha" : "");
+      const nome = http://document.createElement("div");
+      http://nome.className = "nome"; http://nome.textContent = http://m.email || "";
+      http://div.appendChild(nome);
       if(m.tipo === "foto"){
-        const img = document.createElement("img"); img.src = m.dados; div.appendChild(img);
+        const img = http://document.createElement("img"); http://img.src = http://m.dados; http://div.appendChild(img);
       } else if(m.tipo === "audio"){
-        const au = document.createElement("audio"); au.controls = true; au.src = m.dados; div.appendChild(au);
+        const au = http://document.createElement("audio"); http://au.controls = true; http://au.src = http://m.dados; http://div.appendChild(au);
       } else {
-        const txt = document.createElement("div"); txt.textContent = m.texto || ""; div.appendChild(txt);
+        const txt = http://document.createElement("div"); http://txt.textContent = http://m.texto || ""; http://div.appendChild(txt);
       }
-      const h = document.createElement("div");
-      h.className = "hora";
-      h.textContent = horaDe(m) + (minha ? " " : "");
+      const h = http://document.createElement("div");
+      http://h.className = "hora";
+      http://h.textContent = horaDe(m) + (minha ? " " : "");
       if(minha){
-        const v = document.createElement("span");
-        v.textContent = m.lida ? "✓✓" : "✓";
-        if(m.lida) v.className = "visto";
-        h.appendChild(v);
+        const v = http://document.createElement("span");
+        http://v.textContent = http://m.lida ? "✓✓" : "✓";
+        if(m.lida) http://v.className = "visto";
+        http://h.appendChild(v);
       }
-      div.appendChild(h);
-      caixa.appendChild(div);
+      http://div.appendChild(h);
+      http://caixa.appendChild(div);
     });
-    caixa.scrollTop = caixa.scrollHeight;
+    http://caixa.scrollTop = http://caixa.scrollHeight;
   });
-} window.enviar = async () => {
-  const campo = document.getElementById("texto");
-  const texto = campo.value.trim();
+}
+http://window.enviar = async () => {
+  const campo = http://document.getElementById("texto");
+  const texto = http://campo.value.trim();
   if(!texto || !utilizador) return;
-  campo.value = "";
+  http://campo.value = "";
   await addDoc(collection(db, "mensagens"), {
-    texto: texto, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+    texto: texto, email: http://utilizador.email, criadoEm: serverTimestamp(), lida: false
   });
 };
-document.getElementById("texto").addEventListener("keydown", (e) => {
-  if(e.key === "Enter") window.enviar();
+http://document.getElementById("texto").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") http://window.enviar();
 });
-window.enviarFoto = (input) => {
-  const ficheiro = input.files[0];
+http://window.enviarFoto = (input) => {
+  const ficheiro = http://input.files[0];
   if(!ficheiro || !utilizador) return;
   const img = new Image();
-  img.onload = () => {
-    const canvas = document.createElement("canvas");
-    const escala = Math.min(1, 800 / img.width);
-    canvas.width = img.width * escala;
-    canvas.height = img.height * escala;
-    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-    const dados = canvas.toDataURL("image/jpeg", 0.7);
+  http://img.onload = () => {
+    const canvas = http://document.createElement("canvas");
+    const escala = http://Math.min(1, 800 / http://img.width);
+    http://canvas.width = http://img.width _ escala;
+    http://canvas.height = http://img.height * escala;
+    http://canvas.getContext("2d").drawImage(img, 0, 0, http://canvas.width, http://canvas.height);
+    const dados = http://canvas.toDataURL("image/jpeg", 0.7);
     addDoc(collection(db, "mensagens"), {
-      tipo: "foto", dados: dados, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+      tipo: "foto", dados: dados, email: http://utilizador.email, criadoEm: serverTimestamp(), lida: false
     });
-    input.value = "";
+    http://input.value = "";
   };
-  img.src = URL.createObjectURL(ficheiro);
+  http://img.src = http://URL.createObjectURL(ficheiro);
 };
 let gravador = null;
 let pedacos = [];
-window.gravar = async () => {
-  const btn = document.getElementById("btnAudio");
-  if(gravador && gravador.state === "recording"){ gravador.stop(); return; }
+http://window.gravar = async () => {
+  const btn = http://document.getElementById("btnAudio");
+  if(gravador && http://gravador.state === "recording"){ http://gravador.stop(); return; }
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const stream = await http://navigator.mediaDevices.getUserMedia({audio:true});
     gravador = new MediaRecorder(stream);
     pedacos = [];
-    gravador.ondataavailable = (e) => pedacos.push(e.data);
-    gravador.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      btn.textContent = "🎤"; btn.classList.remove("gravando");
-      const blob = new Blob(pedacos, {type: gravador.mimeType});
+    http://gravador.ondataavailable = (e) => http://pedacos.push(e.data);
+    http://gravador.onstop = () => {
+      http://stream.getTracks().forEach(t => http://t.stop());
+      http://btn.textContent = "🎤"; http://btn.classList.remove("gravando");
+      const blob = new Blob(pedacos, {type: http://gravador.mimeType});
       const leitor = new FileReader();
-      leitor.onload = () => addDoc(collection(db, "mensagens"), {
-        tipo: "audio", dados: leitor.result, email: utilizador.email, criadoEm: serverTimestamp(), lida: false
+      http://leitor.onload = () => addDoc(collection(db, "mensagens"), {
+        tipo: "audio", dados: http://leitor.result, email: http://utilizador.email, criadoEm: serverTimestamp(), lida: false
       });
-      leitor.readAsDataURL(blob);
+      http://leitor.readAsDataURL(blob);
     };
-    gravador.start();
-    btn.textContent = "⏹️"; btn.classList.add("gravando");
+    http://gravador.start();
+    http://btn.textContent = "⏹️"; http://btn.classList.add("gravando");
   } catch(e){ alert("Permite o microfone para gravar áudio."); }
 };
 </script>
