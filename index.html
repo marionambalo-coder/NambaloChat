@@ -91,7 +91,7 @@ const firebaseConfig={
  databaseURL:"https://nambalochat-default-rtdb.firebaseio.com"
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb),rtdb=getDatabase(fb);
-let me=null,currentChat=null,currentChatData=null,stopMessages=null,stopChats=null,stopPresence=[],stopTyping=null,stopIncoming=null,stopChatPresence=null,presenceRef=null,typingDisconnect=null;
+async function upCloud(file){const fd=new FormData();fd.append("file",file);fd.append("upload_preset","site_upload");const r=await fetch("https://api.cloudinary.com/v1_1/f2ci6brl/auto/upload",{method:"POST",body:fd});const j=await r.json();if(!j.secure_url)throw new Error("upload");return j.secure_url;}let me=null,currentChat=null,currentChatData=null,stopMessages=null,stopChats=null,stopPresence=[],stopTyping=null,stopIncoming=null,stopChatPresence=null,presenceRef=null,typingDisconnect=null;
 let peer=null,localStream=null,callDoc=null,callListeners=[],pendingIce=[],recorder=null,recordChunks=[],typingTimer=null;
 const $=id=>document.getElementById(id),say=m=>alert(m);
 const userRef=uid=>doc(db,"users",uid);
