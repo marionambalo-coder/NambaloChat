@@ -1295,139 +1295,127 @@ window.endCall=async(update=true)=>{
  $("localVideo").srcObject=null;
  $("remoteVideo").srcObject=null;
  $("callPanel").style.display="none";
-};// ========================================
-// NAM BALO AI — ASSISTENTE LOCAL NO BROWSER
+};
+// ========================================
+// NAM BALO AI — ASSISTENTE ONLINE
 // ========================================
 
-let aiGenerator=null;
-let aiLoading=false;
-let aiHistory=[];
+let aiHistory = [];
+let aiBusy = false;
 
-window.openAI=()=>{
- $("aiPanel").style.display="flex";
- $("aiInput").focus();
+window.openAI = () => {
+  $("aiPanel").style.display = "flex";
+  $("aiInput").focus();
 };
 
-window.closeAI=()=>{
- $("aiPanel").style.display="none";
+window.closeAI = () => {
+  $("aiPanel").style.display = "none";
 };
 
-function addAIBubble(message,type){
- const div=document.createElement("div");
- div.className="ai-bubble "+(type==="user"?"ai-user":"ai-bot");
- div.textContent=message;
- $("aiMessages").append(div);
- $("aiMessages").scrollTop=$("aiMessages").scrollHeight;
- return div;
+function addAIBubble(message, type) {
+  const div = document.createElement("div");
+  div.className = "ai-bubble " +
+    (type === "user" ? "ai-user" : "ai-bot");
+  div.textContent = message;
+
+  $("aiMessages").append(div);
+  $("aiMessages").scrollTop = $("aiMessages").scrollHeight;
+
+  return div;
 }
 
-async function loadAI(){
- if(aiGenerator)return aiGenerator;
- if(aiLoading)throw new Error("A inteligência artificial ainda está a carregar.");
+window.sendAI = async () => {
+  const input = $("aiInput");
+  const question = input.value.trim();
 
- aiLoading=true;
- $("aiStatus").textContent="A descarregar o modelo Nambalo AI. Na primeira utilização pode demorar…";
+  if (!question || aiBusy) return;
 
- try{
-  const {pipeline}=await import(
-   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
-  );
+  if (!window.puter || !puter.ai) {
+    addAIBubble(
+      "Não consegui ligar à inteligência artificial. Verifica a internet.",
+      "bot"
+    );
+    return;
+  }
 
-  aiGenerator=await pipeline(
-   "text-generation",
-   "onnx-community/Qwen2.5-0.5B-Instruct",
-   {
-    dtype:"q4",
-    device:"wasm"
-   }
-  );
+  aiBusy = true;
+  input.value = "";
 
-  $("aiStatus").textContent="Nambalo AI está pronta.";
-  return aiGenerator;
+  addAIBubble(question, "user");
 
- }catch(e){
-  aiGenerator=null;
-  console.error("Erro ao carregar Nambalo AI:",e);
-  $("aiStatus").textContent="Não foi possível carregar o modelo. Verifica a internet, memória disponível e compatibilidade do navegador.";
-  throw e;
-
- }finally{
-  aiLoading=false;
- }
-}
-
-window.sendAI=async()=>{
- const input=$("aiInput");
- const question=input.value.trim();
-
- if(!question)return;
-
- input.value="";
- addAIBubble(question,"user");
- aiHistory.push({role:"user",content:question});
-
- const waiting=addAIBubble("A Nambalo AI está a pensar…","bot");
- $("aiStatus").textContent="A preparar resposta…";
-
- try{
-  const generator=await loadAI();
-
-  const historyText=aiHistory.slice(-8).map(item=>{
-   return (item.role==="user"?"Utilizador: ":"Nambalo AI: ")+item.content;
-  }).join("\n");
-
-  const prompt=
-   "És a Nambalo AI, assistente virtual do NambaloChat, criada para ajudar os utilizadores. "+
-   "Responde em português claro, de forma útil, educada e direta. "+
-   "Se não souberes alguma coisa, admite que não sabes.\n\n"+
-   historyText+
-   "\nNambalo AI:";
-
-  const result=await generator(prompt,{
-   max_new_tokens:180,
-   do_sample:true,
-   temperature:0.7,
-   repetition_penalty:1.1
+  aiHistory.push({
+    role: "user",
+    content: question
   });
 
-  let answer="Não consegui produzir uma resposta.";
+  const waiting = addAIBubble(
+    "A Nambalo AI está a preparar a resposta...",
+    "bot"
+  );
 
-  if(Array.isArray(result)&&result[0]){
-   const generated=result[0].generated_text;
+  $("aiStatus").textContent = "A ligar à Nambalo AI...";
 
-   if(typeof generated==="string"){
-    answer=generated;
-   }else if(Array.isArray(generated)){
-    const last=generated[generated.length-1];
-    answer=last?.content||last?.text||answer;
-   }
+  try {
+    const messages = [
+      {
+        role: "system",
+        content:
+          "És a Nambalo AI, assistente virtual do NambaloChat. " +
+          "Responde sempre em português claro, com educação, inteligência " +
+          "e de forma útil e direta. Ajuda os utilizadores. Não inventes informações."
+      },
+      ...aiHistory.slice(-10)
+    ];
+
+    const response = await puter.ai.chat(
+      messages,
+      false,
+      { model: "openai/gpt-5.4-nano" }
+    );
+
+    let answer = response?.message?.content || "";
+
+    if (Array.isArray(answer)) {
+      answer = answer
+        .map(part => part.text || "")
+        .join("\n");
+    }
+
+    answer = String(answer).trim();
+
+    if (!answer) {
+      throw new Error("A inteligência artificial não enviou uma resposta.");
+    }
+
+    waiting.textContent = answer;
+
+    aiHistory.push({
+      role: "assistant",
+      content: answer
+    });
+
+    $("aiStatus").textContent = "Nambalo AI está pronta.";
+
+  } catch (error) {
+    console.error("Erro Nambalo AI:", error);
+
+    waiting.textContent =
+      "Não consegui responder. Verifica a ligação à internet ou a autorização do Puter e tenta novamente.";
+
+    $("aiStatus").textContent = "Erro na ligação à IA.";
+
+  } finally {
+    aiBusy = false;
   }
-
-  if(answer.startsWith(prompt)){
-   answer=answer.slice(prompt.length);
-  }
-
-  answer=String(answer).trim();
-  if(!answer)answer="Não consegui produzir uma resposta.";
-
-  waiting.textContent=answer;
-  aiHistory.push({role:"assistant",content:answer});
-
-  $("aiStatus").textContent="Nambalo AI está pronta.";
-
- }catch(e){
-  console.error(e);
-  waiting.textContent="Desculpa, ocorreu um erro ao iniciar ou utilizar a Nambalo AI. Verifica a ligação à internet e tenta novamente.";
-  $("aiStatus").textContent="Ocorreu um erro.";
- }
 };
 
 // Limpar conversa da Nambalo AI
-window.clearAI=()=>{
- aiHistory=[];
- $("aiMessages").innerHTML="";
- $("aiStatus").textContent="Conversa limpa. Podes começar novamente.";
+window.clearAI = () => {
+  aiHistory = [];
+  $("aiMessages").innerHTML = "";
+  $("aiStatus").textContent = "Conversa limpa.";
 };
+
 
 </script>
 </body>
