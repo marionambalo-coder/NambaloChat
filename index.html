@@ -306,8 +306,8 @@ window.sendMedia=async input=>{
  }
  if(f.size>25*1024*1024)return say("O ficheiro deve ter no máximo 25 MB.");
  try{
-  const path="chatMedia/"+currentChat+"/"+me.uid+"/"+Date.now()+"_"+f.name,r=ref(storage,path);
-  await uploadBytes(r,f);const url=await getDownloadURL(r),kind=f.type.startsWith("image/")?"img":f.type.startsWith("video/")?"video":"audio";
+  const url=await upCloud(f);
+  
   await addDoc(collection(db,"chats",currentChat,"messages"),{kind,url,uid:me.uid,name:safeName(me),createdAt:serverTimestamp(),time:new Date().toLocaleTimeString("pt",{hour:"2-digit",minute:"2-digit"}),readBy:[me.uid]});
   await updateDoc(chatRef(currentChat),{lastMessage:kind==="img"?"Fotografia":kind==="video"?"Vídeo":"Áudio",lastAt:serverTimestamp()});
  }catch(e){say("Falha no envio. Confirma as regras do Firebase Storage.") }
