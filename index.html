@@ -323,7 +323,7 @@ window.toggleRecording=async()=>{
     if(blob.size>700000)return say("Áudio muito grande para o histórico antigo. Usa uma conversa privada ou grupo.");
     const reader=new FileReader();reader.onload=async()=>{try{await addDoc(collection(db,"mensagens"),{dados:reader.result,tipo:"audio",nome:safeName(me),email:me.email,uid:me.uid,criadoEm:serverTimestamp(),lida:false})}catch(e){say("Não foi possível enviar o áudio.")}};reader.readAsDataURL(blob);return;
    }
-   try{const r=ref(storage,"chatMedia/"+currentChat+"/"+me.uid+"/voice_"+Date.now()+".webm");await uploadBytes(r,blob);const url=await getDownloadURL(r);
+   try{const url=await upCloud(blob);
     await addDoc(collection(db,"chats",currentChat,"messages"),{kind:"audio",url,uid:me.uid,name:safeName(me),createdAt:serverTimestamp(),time:new Date().toLocaleTimeString("pt",{hour:"2-digit",minute:"2-digit"}),readBy:[me.uid]});
     await updateDoc(chatRef(currentChat),{lastMessage:"Mensagem de voz",lastAt:serverTimestamp()});
    }catch(e){say("Não foi possível enviar o áudio.")}
