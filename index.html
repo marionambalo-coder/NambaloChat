@@ -1264,7 +1264,102 @@ a {
 })();
 </script>
 
-<!-- A PARTE 3 CONTINUA AQUI -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  "use strict";
+  const NCX = window.NCX;
+  if (!NCX || !window.supabase) return;
+
+  NCX.supabase = window.supabase.createClient(
+    "https://cbcciudivwxjawvvnzlp.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiY2NpdWRpdnd4amF3dnZuemxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MDI1NTAsImV4cCI6MjExMzk3ODU1MH0.b-9jEdg2JR2GFwwPgp1xp1lfuzI1yiu5VVNUe3UosTY"
+  );
+
+  const sb = NCX.supabase;
+  let mode = "login";
+
+  async function enter(user, fallbackName) {
+    let name = fallbackName || "";
+    const { data } = await sb.from("profiles")
+      .select("name").eq("id", user.id).maybeSingle();
+    if (data && data.name) name = data.name;
+    if (!name) name = (user.email || "Utilizador").split("@")[0];
+    await sb.from("profiles").upsert({
+      id: user.id, name: name, email: user.email
+    });
+    NCX.showApp({ id: user.id, name: name, email: user.email });
+  }
+
+  NCX.initAuthentication = function () {
+    const form = NCX.$("ncxLoginForm");
+    const message = NCX.$("ncxAuthMessage");
+    const button = form ? form.querySelector("button[type=submit]") : null;
+    const create = NCX.$("ncxCreateAccountLink");
+    const recover = NCX.$("ncxRecoverPasswordLink");
+
+    if (create) create.addEventListener("click", function (e) {
+      e.preventDefault();
+      mode = mode === "login" ? "signup" : "login";
+      if (button) button.textContent =
+        mode === "signup" ? "Criar conta" : "Entrar no NambaloChat";
+      create.textContent =
+        mode === "signup" ? "Já tenho conta" : "Criar conta";
+      if (message) message.textContent = "";
+    });
+
+    if (recover) recover.addEventListener("click", async function (e) {
+      e.preventDefault();
+      const email = NCX.$("ncxLoginEmail").value.trim();
+      if (!email) {
+        if (message) message.textContent = "Escreve o teu e-mail primeiro.";
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email);
+      if (message) message.textContent = error
+        ? error.message
+        : "Enviámos um e-mail para recuperares a senha.";
+    });
+
+    if (form) form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = NCX.$("ncxLoginName").value.trim();
+      const email = NCX.$("ncxLoginEmail").value.trim();
+      const password = NCX.$("ncxLoginPassword").value;
+      if (message) message.textContent = "Aguarda...";
+
+      const result = mode === "signup"
+        ? await sb.auth.signUp({ email: email, password: password })
+        : await sb.auth.signInWithPassword({ email: email, password: password });
+
+      if (result.error) {
+        if (message) message.textContent = result.error.message;
+        return;
+      }
+      if (!result.data.session) {
+        if (message) message.textContent =
+          "Conta criada. Confirma o e-mail e depois entra.";
+        return;
+      }
+      if (message) message.textContent = "";
+      enter(result.data.user, name);
+    });
+  };
+
+  NCX.restoreSession = async function () {
+    const { data } = await sb.auth.getSession();
+    if (data && data.session) {
+      enter(data.session.user, "");
+    }
+  };
+
+  const oldLogout = NCX.logout;
+  NCX.logout = async function () {
+    await sb.auth.signOut();
+    oldLogout();
+  };
+})();
+</script><!-- A PARTE 3 CONTINUA AQUI -->
 <script>
 (function () {
   "use strict";
