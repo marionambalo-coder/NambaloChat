@@ -2,129 +2,891 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#075e54">
-<meta name="description" content="NambaloChat: conversa com amigos e família, envia mensagens, fotos e áudio." >
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071117">
+<meta name="description" content="NambaloChat é uma plataforma de comunicação criada por Mário Nambalo. Envia mensagens, partilha fotografias, realiza chamadas e conversa com a Nambalo AI.">
 <meta name="author" content="Mário Nambalo">
-<meta property="og:title" content="NambaloChat">
-<meta property="og:description" content="Aplicativo de mensagens criado por Mário Nambalo, em Angola.">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="NambaloChat - Comunicação sem limites">
+<meta property="og:description" content="Conecta-te com amigos, familiares e com a inteligência artificial Nambalo AI.">
 <meta property="og:image" content="https://marionambalo-coder.github.io/NambaloChat/IMG-20261225-WA0190%20(1).jpg">
+<meta property="og:locale" content="pt_AO">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NambaloChat">
+<meta name="twitter:description" content="Uma nova experiência de comunicação desenvolvida em Angola.">
+
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<title>NambaloChat</title>
-<style>
-:root{--bg:#071117;--panel:#101e26;--panel2:#172630;--line:#263943;--green:#20d568;--green2:#00bd59;--muted:#9aabb4;--white:#f4f7f8;--blue:#2477ee}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white)}body{overscroll-behavior:none}button,input,textarea{font:inherit}button{border:0;border-radius:12px;background:var(--green);color:#062016;padding:10px 14px;cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--white);width:100%;margin:5px 0;outline:none}input::placeholder,textarea::placeholder{color:var(--muted)}
-#login{max-width:420px;margin:35px auto;background:var(--panel);padding:24px;border:1px solid var(--line);border-radius:22px}#login h2{color:var(--green)}#app{display:none;height:100dvh;min-height:500px;flex-direction:column;overflow:hidden}header{height:70px;flex-shrink:0;padding:12px 16px;display:flex;align-items:center;gap:14px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.04)}header strong{font-size:23px;letter-spacing:.2px;color:var(--green);flex:1}header button{background:transparent;color:var(--white);padding:7px;font-size:22px}#layout{display:flex;flex:1;min-height:0}aside{width:100%;max-width:720px;margin:0 auto;background:var(--bg);overflow:auto;padding:14px 16px 100px}#main{display:none;flex:1;min-width:0;flex-direction:column;background:#0b171e}#app.chat-open #sidebar{display:none}#app.chat-open #main{display:flex}
-.search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:30px;padding:0 14px;margin:10px 0 24px}.search-wrap input{border:0;background:transparent;margin:0;padding:14px 4px}.icon-btn{background:transparent;color:#d7e0e4;padding:8px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}h4{color:#aebdc4;font-size:17px;margin:18px 4px 12px}.user{padding:13px 7px;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere;display:flex;align-items:center;gap:12px;min-height:72px}.user:hover{background:#10212a}.user .chat-info{min-width:0;flex:1}.user .chat-name{font-weight:700;color:var(--white);font-size:16px}.user .small{margin-top:5px;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover;background:#263943;cursor:pointer}.avatar-placeholder{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#1d3942;display:flex;align-items:center;justify-content:center;color:#b7d4d9;font-size:21px}
-#main{position:relative}#chatTitle{height:68px;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0}#chatTitle .title-info{flex:1;min-width:0}#chatName{font-weight:700}#chatPresence{font-size:12px;color:var(--muted);margin-top:3px}#backBtn{display:inline-flex!important;background:transparent;color:var(--green);font-size:23px;padding:6px}#messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background-color:#0b171e;background-image:radial-gradient(rgba(255,255,255,.025) .7px,transparent .7px);background-size:16px 16px}.msg{max-width:82%;background:#182a33;color:var(--white);padding:10px 12px;border-radius:13px 13px 13px 4px;overflow-wrap:anywhere;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}.mine{align-self:flex-end;background:#075e4b;border-radius:13px 13px 4px 13px}.msg img,.msg video{max-width:min(260px,70vw);width:100%;border-radius:9px}.msg audio{max-width:250px;width:100%}.meta{font-size:10px;color:#b6c8c8;margin-top:5px;text-align:right}.msg .actions{display:none}.msg.selected{outline:2px solid #48a7ff}#typing{font-size:12px;color:var(--muted);padding:0 14px 5px;min-height:0}
-#composer{display:flex;gap:5px;padding:9px;background:var(--panel);align-items:center;border-top:1px solid var(--line);flex-shrink:0}#composer input[type=text],#composer input:not([type]){flex:1;margin:0;min-width:0;border-radius:24px}#composer .icon-btn{width:39px;height:39px;flex:0 0 39px;color:#d7e0e4}#composer .send-btn{background:var(--green);color:#062016;width:40px;height:40px;border-radius:50%;padding:0}#composer .send-btn svg{width:20px;height:20px}
-.bottom-nav{height:76px;flex-shrink:0;display:flex;justify-content:space-around;align-items:center;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.nav-item{background:transparent;color:#9cabb2;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px;font-size:12px;font-weight:500;min-width:65px}.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}.nav-item.active{color:var(--green)}.nav-item.active:after{content:"";height:3px;width:32px;border-radius:3px;background:var(--green);position:absolute;transform:translateY(34px)}
-.ai-float{position:fixed;right:18px;bottom:92px;z-index:4;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0}.ai-float span{font-size:13px;font-weight:700;color:#fff}.ai-orb{width:58px;height:58px;border-radius:50%;background:#20d568;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 18px #0008}.ai-orb-in{width:42px;height:42px;border-radius:50%;background:#2477ee;border:2px solid #72b7ff;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:800}
-.panel{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.box{background:#12212a;border:1px solid var(--line);color:var(--white);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90dvh;overflow:auto}.box h3{margin-top:0}.row{display:flex;gap:8px}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}#callPanel{color:#fff;text-align:center}#callPanel video{width:100%;max-height:30vh;background:#05090c;border-radius:10px}.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.profile-photo-large{width:124px;height:124px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 14px;cursor:pointer}.profile-line{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere} .profile-line b{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}#messageMenu{position:fixed;z-index:30;display:none;left:50%;top:12px;transform:translateX(-50%);background:#1b2b34;border:1px solid #3b515c;border-radius:16px;padding:7px;box-shadow:0 8px 28px #0009;gap:4px;max-width:96vw;white-space:nowrap}#messageMenu button{background:transparent;color:#fff;padding:9px 10px;font-size:12px;display:flex;align-items:center;gap:5px}#messageMenu button.danger{color:#ff8585}#messageMenu svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}#searchResults{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-15px 0 15px;max-height:220px;overflow:auto}#searchResults .user{min-height:58px}
-#aiPanel .box{height:min(78dvh,650px);display:flex;flex-direction:column}#aiMessages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:8px 0}.ai-bubble{max-width:88%;padding:11px 13px;border-radius:14px;background:#1b303b;overflow-wrap:anywhere}.ai-user{align-self:flex-end;background:#075e4b}.ai-bot{align-self:flex-start}#aiComposer{display:flex;gap:7px}#aiComposer input{flex:1;min-width:0}.ai-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}.ai-header strong{color:var(--green)}
-@media(min-width:760px){#layout{max-width:1100px;width:100%;margin:auto}aside{max-width:none;width:390px;border-right:1px solid var(--line)}#main{display:flex!important}#app.chat-open #sidebar{display:block}#app.chat-open #main{display:flex}#backBtn{display:none!important}.bottom-nav{display:flex}.ai-float{bottom:92px}}
-@media(max-width:759px){#app:not(.chat-open) #main{display:none}#app.chat-open #sidebar{display:none}#app.chat-open #main{display:flex}#app.chat-open .bottom-nav{display:none}header{height:64px}header strong{font-size:21px}aside{padding-bottom:95px}.msg{max-width:90%}}
- .chat-open .ai-float{display:none}
+
+<title>NambaloChat | Comunicação inteligente</title>
+
+<style>:root{
+--bg:#071117;
+--panel:#101e26;
+--panel2:#172630;
+--line:#263943;
+--green:#20d568;
+--green2:#00bd59;
+--muted:#9aabb4;
+--white:#f4f7f8;
+--blue:#2477ee;
+--danger:#e5484d;
+--radius:16px;
+}
+
+*{
+box-sizing:border-box;
+}
+
+html,body{
+margin:0;
+min-height:100%;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--white);
+}
+
+body{
+overscroll-behavior:none;
+}
+
+button,input,textarea{
+font:inherit;
+}
+
+button{
+border:0;
+border-radius:12px;
+background:var(--green);
+color:#062016;
+padding:10px 14px;
+cursor:pointer;
+font-weight:600;
+transition:background .2s,transform .15s;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+input,textarea{
+padding:12px;
+border:1px solid var(--line);
+border-radius:14px;
+background:var(--panel2);
+color:var(--white);
+width:100%;
+margin:5px 0;
+outline:none;
+}
+
+input:focus,textarea:focus{
+border-color:var(--green);
+}
+
+input::placeholder,
+textarea::placeholder{
+color:var(--muted);
+}
+
+#login{
+max-width:420px;
+margin:35px auto;
+background:var(--panel);
+padding:24px;
+border:1px solid var(--line);
+border-radius:22px;
+}
+
+#login h2{
+color:var(--green);
+}
+
+#login button{
+min-height:44px;
+}
+
+#app{
+display:none;
+height:100dvh;
+min-height:500px;
+flex-direction:column;
+overflow:hidden;
+}
+
+header{
+height:70px;
+flex-shrink:0;
+padding:12px 16px;
+display:flex;
+align-items:center;
+gap:14px;
+background:var(--bg);
+border-bottom:1px solid rgba(255,255,255,.04);
+}
+
+header strong{
+font-size:23px;
+letter-spacing:.2px;
+color:var(--green);
+flex:1;
+}
+
+header button{
+background:transparent;
+color:var(--white);
+padding:7px;
+font-size:22px;
+}
+
+#layout{
+display:flex;
+flex:1;
+min-height:0;
+}
+
+aside{
+width:100%;
+max-width:720px;
+margin:0 auto;
+background:var(--bg);
+overflow:auto;
+padding:14px 16px 100px;
+}
+
+#main{
+display:none;
+flex:1;
+min-width:0;
+flex-direction:column;
+background:#0b171e;
+position:relative;
+}
+
+#app.chat-open #sidebar{
+display:none;
+}
+
+#app.chat-open #main{
+display:flex;
+}
+
+.search-wrap{
+display:flex;
+align-items:center;
+gap:8px;
+background:var(--panel2);
+border:1px solid var(--line);
+border-radius:30px;
+padding:0 14px;
+margin:10px 0 24px;
+}
+
+.search-wrap input{
+border:0;
+background:transparent;
+margin:0;
+padding:14px 4px;
+}
+
+.icon-btn{
+background:transparent;
+color:#d7e0e4;
+padding:8px;
+border-radius:50%;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+}
+
+.icon-btn svg{
+width:22px;
+height:22px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+
+h4{
+color:#aebdc4;
+font-size:17px;
+margin:18px 4px 12px;
+}
+
+.user{
+padding:13px 7px;
+border-bottom:1px solid var(--line);
+cursor:pointer;
+overflow-wrap:anywhere;
+display:flex;
+align-items:center;
+gap:12px;
+min-height:72px;
+}
+
+.user:hover{
+background:#10212a;
+}
+
+.user .chat-info{
+min-width:0;
+flex:1;
+}
+
+.user .chat-name{
+font-weight:700;
+color:var(--white);
+font-size:16px;
+}
+
+.user .small{
+margin-top:5px;
+color:var(--muted);
+font-size:13px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.avatar{
+width:52px;
+height:52px;
+flex:0 0 52px;
+border-radius:50%;
+object-fit:cover;
+background:#263943;
+cursor:pointer;
+}
+
+.avatar-placeholder{
+width:52px;
+height:52px;
+flex:0 0 52px;
+border-radius:50%;
+background:#1d3942;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#b7d4d9;
+font-size:21px;
+}
+
+#chatTitle{
+height:68px;
+display:flex;
+align-items:center;
+gap:10px;
+padding:8px 12px;
+background:var(--panel);
+border-bottom:1px solid var(--line);
+flex-shrink:0;
+}
+
+#chatTitle .title-info{
+flex:1;
+min-width:0;
+}
+
+#chatName{
+font-weight:700;
+}
+
+#chatPresence{
+font-size:12px;
+color:var(--muted);
+margin-top:3px;
+}
+
+#backBtn{
+display:inline-flex!important;
+background:transparent;
+color:var(--green);
+font-size:23px;
+padding:6px;
+}
+
+#messages{
+flex:1;
+overflow:auto;
+padding:14px;
+display:flex;
+flex-direction:column;
+gap:8px;
+background-color:#0b171e;
+background-image:radial-gradient(rgba(255,255,255,.025) .7px,transparent .7px);
+background-size:16px 16px;
+}
+
+.msg{
+max-width:82%;
+background:#182a33;
+color:var(--white);
+padding:10px 12px;
+border-radius:13px 13px 13px 4px;
+overflow-wrap:anywhere;
+position:relative;
+user-select:none;
+-webkit-user-select:none;
+touch-action:pan-y;
+}
+
+.mine{
+align-self:flex-end;
+background:#075e4b;
+border-radius:13px 13px 4px 13px;
+}
+
+.msg img,.msg video{
+max-width:min(260px,70vw);
+width:100%;
+border-radius:9px;
+}
+
+.msg audio{
+max-width:250px;
+width:100%;
+}
+
+.meta{
+font-size:10px;
+color:#b6c8c8;
+margin-top:5px;
+text-align:right;
+}
+
+.msg .actions{
+display:none;
+}
+
+.msg.selected{
+outline:2px solid #48a7ff;
+}
+
+#typing{
+font-size:12px;
+color:var(--muted);
+padding:0 14px 5px;
+min-height:0;
+}#composer{
+display:flex;
+gap:5px;
+padding:9px;
+background:var(--panel);
+align-items:center;
+border-top:1px solid var(--line);
+flex-shrink:0;
+}
+
+#composer input[type=text]{
+flex:1;
+margin:0;
+min-width:0;
+border-radius:24px;
+}
+
+#composer .icon-btn{
+width:39px;
+height:39px;
+flex:0 0 39px;
+color:#d7e0e4;
+}
+
+#composer .send-btn{
+background:var(--green);
+color:#062016;
+width:40px;
+height:40px;
+border-radius:50%;
+padding:0;
+}
+
+.bottom-nav{
+height:76px;
+flex-shrink:0;
+display:flex;
+justify-content:space-around;
+align-items:center;
+background:var(--panel);
+border-top:1px solid var(--line);
+padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-item{
+background:transparent;
+color:#9cabb2;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+padding:7px 8px;
+font-size:12px;
+font-weight:500;
+min-width:65px;
+}
+
+.nav-item svg{
+width:23px;
+height:23px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+}
+
+.nav-item.active{
+color:var(--green);
+}
+
+.ai-float{
+position:fixed;
+right:18px;
+bottom:92px;
+z-index:4;
+background:transparent;
+color:#fff;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+padding:0;
+}
+
+.ai-float span{
+font-size:13px;
+font-weight:700;
+}
+
+.ai-orb{
+width:58px;
+height:58px;
+border-radius:50%;
+background:#20d568;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 5px 18px #0008;
+}
+
+.ai-orb-in{
+width:42px;
+height:42px;
+border-radius:50%;
+background:#2477ee;
+border:2px solid #72b7ff;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:16px;
+font-weight:800;
+}
+
+.panel{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+z-index:20;
+align-items:center;
+justify-content:center;
+padding:16px;
+}
+
+.box{
+background:#12212a;
+border:1px solid var(--line);
+color:var(--white);
+border-radius:20px;
+padding:20px;
+width:100%;
+max-width:440px;
+max-height:90dvh;
+overflow:auto;
+}
+
+.box h3{
+margin-top:0;
+}
+
+.row{
+display:flex;
+gap:8px;
+}
+
+.row>*{
+flex:1;
+}
+
+.small{
+font-size:12px;
+color:var(--muted);
+}
+
+#callPanel{
+color:#fff;
+text-align:center;
+}
+
+#callPanel video{
+width:100%;
+max-height:30vh;
+background:#05090c;
+border-radius:10px;
+}
+
+.actions{
+display:flex;
+gap:5px;
+flex-wrap:wrap;
+margin-top:6px;
+}
+
+.profile-photo-large{
+width:124px;
+height:124px;
+border-radius:50%;
+object-fit:cover;
+display:block;
+margin:8px auto 14px;
+}
+
+.profile-line{
+padding:11px 0;
+border-bottom:1px solid var(--line);
+overflow-wrap:anywhere;
+}
+
+.profile-line b{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-bottom:4px;
+}
+
+#messageMenu{
+position:fixed;
+z-index:30;
+display:none;
+left:50%;
+top:12px;
+transform:translateX(-50%);
+background:#1b2b34;
+border:1px solid #3b515c;
+border-radius:16px;
+padding:7px;
+box-shadow:0 8px 28px #0009;
+gap:4px;
+max-width:96vw;
+white-space:nowrap;
+}
+
+#messageMenu button{
+background:transparent;
+color:#fff;
+padding:9px 10px;
+font-size:12px;
+}
+
+#messageMenu button.danger{
+color:#ff8585;
+}
+
+#searchResults{
+display:none;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+margin:-15px 0 15px;
+max-height:220px;
+overflow:auto;
+}
+
+#searchResults .user{
+min-height:58px;
+}
+
+#aiPanel .box{
+height:min(78dvh,650px);
+display:flex;
+flex-direction:column;
+}
+
+#aiMessages{
+flex:1;
+overflow:auto;
+display:flex;
+flex-direction:column;
+gap:9px;
+padding:8px 0;
+}
+
+.ai-bubble{
+max-width:88%;
+padding:11px 13px;
+border-radius:14px;
+background:#1b303b;
+overflow-wrap:anywhere;
+}
+
+.ai-user{
+align-self:flex-end;
+background:#075e4b;
+}
+
+.ai-bot{
+align-self:flex-start;
+}
+
+#aiComposer{
+display:flex;
+gap:7px;
+}
+
+#aiComposer input{
+flex:1;
+min-width:0;
+}
+
+.ai-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+padding-bottom:10px;
+}
+
+.ai-header strong{
+color:var(--green);
+}
+
+@media(min-width:760px){
+#layout{
+max-width:1100px;
+width:100%;
+margin:auto;
+}
+
+aside{
+max-width:none;
+width:390px;
+border-right:1px solid var(--line);
+}
+
+#main{
+display:flex!important;
+}
+
+#app.chat-open #sidebar{
+display:block;
+}
+
+#backBtn{
+display:none!important;
+}
+}
+
+@media(max-width:759px){
+#app:not(.chat-open) #main{
+display:none;
+}
+
+#app.chat-open #sidebar{
+display:none;
+}
+
+#app.chat-open #main{
+display:flex;
+}
+
+#app.chat-open .bottom-nav{
+display:none;
+}
+
+header{
+height:64px;
+}
+
+header strong{
+font-size:21px;
+}
+
+aside{
+padding-bottom:95px;
+}
+
+.msg{
+max-width:90%;
+}
+}
+
+.chat-open .ai-float{
+display:none;
+}
 </style>
 </head>
+
 <body>
+
 <section id="login">
 <h2>NambaloChat 💬</h2>
+
 <input id="regName" placeholder="Nome (para criar conta)">
-<input id="email" type="email" placeholder="E-mail" autocomplete="username">
-<input id="password" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
-<div class="row"><button onclick="login()">Entrar</button><button onclick="register()">Criar conta</button></div>
-<button style="width:100%;margin-top:7px;background:#777" onclick="resetPassword()">Recuperar senha</button>
+
+<input id="email" type="email"
+placeholder="E-mail"
+autocomplete="username">
+
+<input id="password" type="password"
+placeholder="Senha (mínimo 6 caracteres)"
+autocomplete="current-password">
+
+<div class="row">
+<button onclick="login()">Entrar</button>
+<button onclick="register()">Criar conta</button>
+</div>
+
+<button style="width:100%;margin-top:7px;background:#777"
+onclick="resetPassword()">Recuperar senha</button>
+
 <p id="loginError" role="alert"></p>
-</section><section id="app">
+</section>
+
+<section id="app">
+
 <header>
-<button class="icon-btn" aria-label="Definições" onclick="openSettings()">
-<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-</button>
+<button class="icon-btn"
+aria-label="Definições"
+onclick="openSettings()">☰</button>
+
 <strong>Nambalo Chat</strong>
-<button class="icon-btn" aria-label="Pesquisar" onclick="document.getElementById('search').focus()">
-<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
-</button>
-<label class="icon-btn" aria-label="Abrir câmara" title="Abrir câmara">
-<svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
-<input type="file" accept="image/*" capture="environment" hidden onchange="cameraSearchSelected(this)">
-</label>
+
+<button class="icon-btn"
+aria-label="Pesquisar"
+onclick="document.getElementById('search').focus()">⌕</button>
 </header>
 
 <div id="layout">
 <aside id="sidebar">
+
 <div class="search-wrap">
-<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="search" placeholder="Pesquisar..." oninput="searchUsers()">
-<label class="icon-btn" title="Pesquisar por fotografia">
-<svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
-<input type="file" accept="image/*" capture="environment" hidden onchange="cameraSearchSelected(this)">
-</label>
+<input id="search"
+placeholder="Pesquisar..."
+oninput="searchUsers()">
 </div>
 
 <div id="searchResults"></div>
+
 <h4>Conversas</h4>
 <div id="chatsList"></div>
+
 </aside>
 
 <div id="main">
+
 <div id="chatTitle">
-<button id="backBtn" onclick="backToChats()" aria-label="Voltar">←</button>
-<img id="chatAvatar" class="avatar" alt="Fotografia do contacto">
+<button id="backBtn"
+onclick="backToChats()">←</button>
+
+<img id="chatAvatar" class="avatar"
+alt="Fotografia do contacto">
+
 <div class="title-info">
 <div id="chatName">Escolhe uma conversa</div>
 <div id="chatPresence"></div>
 </div>
-<button class="icon-btn" onclick="startCall(false)" aria-label="Chamada de voz">
-<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2A16 16 0 0 1 3 5c0-1 1-2 2-2z"/></svg>
-</button>
-<button class="icon-btn" onclick="startCall(true)" aria-label="Videochamada">
-<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
-</button>
+
+<button class="icon-btn"
+onclick="startCall(false)">☎</button>
+
+<button class="icon-btn"
+onclick="startCall(true)">▣</button>
 </div>
 
 <div id="messages"></div>
-<div id="typing"></div>
+<div id="typing"></div><div id="composer">
 
-<div id="composer">
-<label class="icon-btn" title="Anexar">
-<svg viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3 3 0 0 1 4 4l-8 8a1 1 0 0 1-2-2l7-7"/></svg>
-<input id="media" type="file" accept="image/*,video/*,audio/*" hidden onchange="sendMedia(this)">
+<label class="icon-btn" title="Anexar ficheiro">
+📎
+<input id="media" type="file"
+accept="image/*,video/*,audio/*"
+hidden onchange="sendMedia(this)">
 </label>
-<input id="text" type="text" placeholder="Escreve uma mensagem..." oninput="setTyping()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendText()}">
-<button class="icon-btn" onclick="document.getElementById('cameraFile').click()" aria-label="Câmara">
-<svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+
+<input id="text" type="text"
+placeholder="Escreve uma mensagem..."
+oninput="setTyping()"
+onkeydown="if(event.key==='Enter'&&!event.shiftKey){
+event.preventDefault();sendText()
+}">
+
+<button class="icon-btn"
+onclick="document.getElementById('cameraFile').click()">
+📷
 </button>
-<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden onchange="sendMedia(this)">
-<button class="icon-btn" id="recordBtn" onclick="toggleRecording()" aria-label="Gravar áudio">
-<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+
+<input id="cameraFile" type="file"
+accept="image/*"
+capture="environment"
+hidden onchange="sendMedia(this)">
+
+<button class="icon-btn"
+id="recordBtn"
+onclick="toggleRecording()">
+🎙
 </button>
-<button class="send-btn" onclick="sendText()" aria-label="Enviar">
-<svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8zM11 13l10-10"/></svg>
+
+<button class="send-btn"
+onclick="sendText()">
+➤
 </button>
+
 </div>
 </div>
 </div>
 
-<button class="ai-float" onclick="openAI()" aria-label="Abrir Nambalo AI">
+<button class="ai-float"
+onclick="openAI()">
 <span>Nambalo AI</span>
-<div class="ai-orb"><div class="ai-orb-in">AI</div></div>
+<div class="ai-orb">
+<div class="ai-orb-in">AI</div>
+</div>
 </button>
 
-<nav class="bottom-nav" aria-label="Navegação">
-<button class="nav-item active" onclick="switchTab('chats',this)">
-<svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg>Conversas
+<nav class="bottom-nav">
+
+<button class="nav-item active"
+onclick="switchTab('chats',this)">
+💬
+Conversas
 </button>
-<button class="nav-item" onclick="switchTab('updates',this)">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Atualizações
+
+<button class="nav-item"
+onclick="switchTab('updates',this)">
+◉
+Atualizações
 </button>
-<button class="nav-item" onclick="switchTab('communities',this)">
-<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m2-13a4 4 0 0 1 0 8m2 3a5 5 0 0 1 2 4"/></svg>Comunidades
+
+<button class="nav-item"
+onclick="switchTab('communities',this)">
+👥
+Comunidades
 </button>
-<button class="nav-item" onclick="switchTab('calls',this)">
-<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2A16 16 0 0 1 3 5c0-1 1-2 2-2z"/></svg>Chamadas
+
+<button class="nav-item"
+onclick="switchTab('calls',this)">
+☎
+Chamadas
 </button>
+
 </nav>
 </section>
 
@@ -135,6 +897,7 @@
 <input id="profileName" placeholder="Nome">
 <label>Fotografia de perfil</label>
 <input id="profilePhoto" type="file" accept="image/*">
+
 <div class="row">
 <button onclick="saveProfile()">Guardar</button>
 <button onclick="closePanel('profilePanel')">Fechar</button>
@@ -145,21 +908,49 @@
 <div class="panel" id="contactProfilePanel">
 <div class="box">
 <h3>Perfil do contacto</h3>
-<img id="contactPhoto" class="profile-photo-large" alt="Fotografia do contacto">
-<div class="profile-line"><b>Nome</b><span id="contactName"></span></div>
-<div class="profile-line"><b>E-mail</b><span id="contactEmail"></span></div>
-<div class="profile-line"><b>Estado</b><span id="contactStatus"></span></div>
-<button id="downloadContactPhoto" style="width:100%;margin-top:12px" onclick="downloadContactPhoto()">Guardar fotografia</button>
-<button style="width:100%;margin-top:8px;background:#52616a;color:white" onclick="closePanel('contactProfilePanel')">Fechar</button>
+
+<img id="contactPhoto"
+class="profile-photo-large"
+alt="Fotografia do contacto">
+
+<div class="profile-line">
+<b>Nome</b>
+<span id="contactName"></span>
+</div>
+
+<div class="profile-line">
+<b>E-mail</b>
+<span id="contactEmail"></span>
+</div>
+
+<div class="profile-line">
+<b>Estado</b>
+<span id="contactStatus"></span>
+</div>
+
+<button id="downloadContactPhoto"
+onclick="downloadContactPhoto()">
+Guardar fotografia
+</button>
+
+<button onclick="closePanel('contactProfilePanel')">
+Fechar
+</button>
 </div>
 </div>
 
 <div class="panel" id="settingsPanel">
 <div class="box">
 <h3>Definições</h3>
-<button style="width:100%;margin-bottom:8px" onclick="showProfile()">Editar perfil</button>
-<button style="width:100%;background:#52616a;color:white;margin-bottom:8px" onclick="closePanel('settingsPanel')">Fechar</button>
-<button style="width:100%;background:#b3261e;color:white" onclick="logout()">Terminar sessão</button>
+
+<button style="width:100%;margin-bottom:8px"
+onclick="showProfile()">Editar perfil</button>
+
+<button style="width:100%;background:#52616a;color:white"
+onclick="closePanel('settingsPanel')">Fechar</button>
+
+<button style="width:100%;background:#b3261e;color:white"
+onclick="logout()">Terminar sessão</button>
 </div>
 </div>
 
@@ -169,421 +960,2487 @@
 <input id="groupName" placeholder="Nome do grupo">
 <p class="small">Seleciona os participantes.</p>
 <div id="groupMembers"></div>
+
 <div class="row">
 <button onclick="createGroup()">Criar</button>
 <button onclick="closePanel('groupPanel')">Cancelar</button>
 </div>
 </div>
-</div>
-
-<div class="panel" id="callPanel">
+</div><div class="panel" id="callPanel">
 <div class="box">
 <h3 id="callTitle">Chamada</h3>
-<video id="remoteVideo" autoplay playsinline></video>
-<video id="localVideo" autoplay muted playsinline></video>
+
+<video id="remoteVideo"
+autoplay playsinline></video>
+
+<video id="localVideo"
+autoplay muted playsinline></video>
+
 <p id="callStatus">A ligar…</p>
-<button onclick="endCall()" style="background:#b3261e;color:white">Terminar chamada</button>
+
+<button onclick="endCall()"
+style="background:#b3261e;color:white">
+Terminar chamada
+</button>
 </div>
 </div>
 
 <div class="panel" id="aiPanel">
 <div class="box">
+
 <div class="ai-header">
 <strong>Nambalo AI</strong>
-<button class="icon-btn" onclick="closeAI()" aria-label="Fechar">✕</button>
+<button onclick="closeAI()">✕</button>
 </div>
-<div id="aiStatus" class="small">Assistente disponível</div>
+
+<div id="aiStatus" class="small">
+Assistente disponível
+</div>
+
 <div id="aiMessages">
-<div class="ai-bubble ai-bot">Olá, eu sou a Nambalo AI.</div>
+<div class="ai-bubble ai-bot">
+Olá, eu sou a Nambalo AI.
 </div>
+</div>
+
 <div id="aiComposer">
-<input id="aiInput" placeholder="Escreve uma mensagem..." onkeydown="if(event.key==='Enter'){sendAI()}">
+<input id="aiInput"
+placeholder="Escreve uma mensagem..."
+onkeydown="if(event.key==='Enter')sendAI()">
+
 <button onclick="sendAI()">Enviar</button>
 </div>
+
 </div>
 </div>
 
 <div id="messageMenu">
-<button onclick="messageAction('reply')">↩ Responder</button>
-<button onclick="messageAction('copy')">▢ Copiar</button>
-<button onclick="messageAction('share')">↗ Partilhar</button>
-<button onclick="messageAction('edit')">✎ Editar</button>
-<button class="danger" onclick="messageAction('delete')">⌫ Eliminar</button>
-</div><script src="https://js.puter.com/v2/"></script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,query,where,onSnapshot,orderBy,updateDoc,deleteDoc,serverTimestamp,arrayUnion,arrayRemove,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-import {getDatabase,ref as dbref,set,onDisconnect,onValue,serverTimestamp as rtdbTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// Mantém a configuração do projeto Firebase fornecida.
+<button onclick="messageAction('reply')">
+↩ Responder
+</button>
+
+<button onclick="messageAction('copy')">
+▢ Copiar
+</button>
+
+<button onclick="messageAction('share')">
+↗ Partilhar
+</button>
+
+<button onclick="messageAction('edit')">
+✎ Editar
+</button>
+
+<button class="danger"
+onclick="messageAction('delete')">
+⌫ Eliminar
+</button>
+
+</div>
+
+<script src="https://js.puter.com/v2/"></script>
+
+<script type="module">
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut,
+updateProfile,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+doc,
+setDoc,
+addDoc,
+getDoc,
+getDocs,
+query,
+where,
+onSnapshot,
+orderBy,
+updateDoc,
+deleteDoc,
+serverTimestamp,
+arrayUnion,
+arrayRemove,
+limit
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+getStorage,
+ref,
+uploadBytes,
+getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+import {
+getDatabase,
+ref as dbref,
+set,
+onDisconnect,
+onValue,
+serverTimestamp as rtdbTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// CONFIGURAÇÃO ORIGINAL DO FIREBASE
+// Mantida para preservar a ligação ao projeto.
+
 const firebaseConfig={
- apiKey:"AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
- authDomain:"nambalochat.firebaseapp.com",
- projectId:"nambalochat",
- storageBucket:"nambalochat.firebasestorage.app",
- messagingSenderId:"544718261093",
- appId:"1:544718261093:web:92b37ae3979d57f6ce6f8c",
- databaseURL:"https://nambalochat-default-rtdb.firebaseio.com"
+apiKey:"AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
+authDomain:"nambalochat.firebaseapp.com",
+projectId:"nambalochat",
+storageBucket:"nambalochat.firebasestorage.app",
+messagingSenderId:"544718261093",
+appId:"1:544718261093:web:92b37ae3979d57f6ce6f8c",
+databaseURL:"https://nambalochat-default-rtdb.firebaseio.com"
 };
-const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb),rtdb=getDatabase(fb);
-let me=null,currentChat=null,currentChatData=null,stopMessages=null,stopChats=null,stopPresence=[],stopTyping=null,stopIncoming=null,stopChatPresence=null,presenceRef=null,typingDisconnect=null;
-let peer=null,localStream=null,callDoc=null,callListeners=[],pendingIce=[],recorder=null,recordChunks=[],typingTimer=null;
-let selectedMessage=null,selectedMessageData=null,selectedMessageElement=null,contactPhotoURL="";
-const $=id=>document.getElementById(id),say=m=>alert(m);
+
+const fb=initializeApp(firebaseConfig);
+
+const auth=getAuth(fb);
+const db=getFirestore(fb);
+const storage=getStorage(fb);
+const rtdb=getDatabase(fb);let me=null;
+let currentChat=null;
+let currentChatData=null;
+
+let stopMessages=null;
+let stopChats=null;
+let stopPresence=[];
+let stopTyping=null;
+let stopIncoming=null;
+let stopChatPresence=null;
+let presenceRef=null;
+
+let peer=null;
+let localStream=null;
+let callDoc=null;
+let callListeners=[];
+let pendingIce=[];
+
+let recorder=null;
+let recordChunks=[];
+let typingTimer=null;
+
+let selectedMessage=null;
+let selectedMessageData=null;
+let selectedMessageElement=null;
+let contactPhotoURL="";
+
+const $=id=>document.getElementById(id);
+const say=m=>alert(m);
+
 const userRef=uid=>doc(db,"users",uid);
 const chatRef=id=>doc(db,"chats",id);
+
 const safeName=u=>u.displayName||u.email||"Utilizador";
-function chatId(a,b){return [a,b].sort().join("_")}
-function cleanListeners(){stopPresence.forEach(fn=>fn());stopPresence=[]}
-function closeCallListeners(){callListeners.forEach(fn=>fn()) ;callListeners=[]}
-function backToChats(){document.getElementById("app").classList.remove("chat-open");hideMessageMenu()}
+
+function chatId(a,b){
+return [a,b].sort().join("_");
+}
+
+function cleanListeners(){
+stopPresence.forEach(fn=>fn());
+stopPresence=[];
+}
+
+function closeCallListeners(){
+callListeners.forEach(fn=>fn());
+callListeners=[];
+}
+
+function backToChats(){
+$("app").classList.remove("chat-open");
+hideMessageMenu();
+}
+
 window.backToChats=backToChats;
 
 function iceServers(){
- const servers=[{urls:["stun:stun.l.google.com:19302"]}];
- const turnUrl=""; const turnUsername=""; const turnCredential="";
- if(turnUrl&&turnUsername&&turnCredential)servers.push({urls:turnUrl,username:turnUsername,credential:turnCredential});
- return servers;
+return [{
+urls:["stun:stun.l.google.com:19302"]
+}];
 }
-async function addRemoteIce(candidate){if(!peer||!candidate)return;if(peer.remoteDescription)await peer.addIceCandidate(new RTCIceCandidate(candidate));else pendingIce.push(candidate)}
-async function flushRemoteIce(){if(!peer||!peer.remoteDescription)return;for(const c of pendingIce.splice(0))await peer.addIceCandidate(new RTCIceCandidate(c)).catch(console.warn)}
 
-window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginError").textContent="Falha no login. Confirma o e-mail e a senha."}};
+async function addRemoteIce(candidate){
+if(!peer||!candidate)return;
+
+if(peer.remoteDescription){
+await peer.addIceCandidate(
+new RTCIceCandidate(candidate)
+);
+}else{
+pendingIce.push(candidate);
+}
+}
+
+async function flushRemoteIce(){
+if(!peer||!peer.remoteDescription)return;
+
+for(const c of pendingIce.splice(0)){
+await peer.addIceCandidate(
+new RTCIceCandidate(c)
+).catch(console.warn);
+}
+}
+
+window.login=async()=>{
+try{
+await signInWithEmailAndPassword(
+auth,
+$("email").value.trim(),
+$("password").value
+);
+}catch(e){
+$("loginError").textContent=
+"Falha no login. Confirma o e-mail e a senha.";
+}
+};
+
 window.register=async()=>{
- const n=$("regName").value.trim(),email=$("email").value.trim(),password=$("password").value;
- if(!n)return say("Escreve o teu nome.");
- if(password.length<6)return say("A senha deve ter pelo menos 6 caracteres.");
- try{const c=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(c.user,{displayName:n});
- await setDoc(userRef(c.user.uid),{uid:c.user.uid,name:n,email:c.user.email,photo:"",blocked:[],createdAt:serverTimestamp()});
- }catch(e){$("loginError").textContent="Não foi possível criar a conta: "+(e.code||"verifica os dados e a ligação.")}};
-window.resetPassword=async()=>{try{await sendPasswordResetEmail(auth,$("email").value.trim());say("Se o e-mail estiver registado, receberás uma mensagem para recuperar a senha.")}catch(e){say("Insere um endereço de e-mail válido.")}};
-window.logout=async()=>{try{await markOffline()}catch(e){console.warn(e)}await endCall(false);await signOut(auth)};
-window.closePanel=id=>$(id).style.display="none";
-window.openSettings=()=>$("settingsPanel").style.display="flex";                                                                                                                                                                                                    
+const n=$("regName").value.trim();
+const email=$("email").value.trim();
+const password=$("password").value;
 
-onAuthStateChanged(auth,async u=>{
- me=u;$("login").style.display=u?"none":"block";$("app").style.display=u?"flex":"none";
- if(!u){$("app").classList.remove("chat-open");if(stopChats)stopChats();if(stopMessages)stopMessages();if(stopIncoming)stopIncoming();if(stopTyping)stopTyping();if(stopChatPresence)stopChatPresence();cleanListeners();currentChat=null;currentChatData=null;return}
- try{
-  const ur=userRef(u.uid),snap=await getDoc(ur);
-  if(!snap.exists())await setDoc(ur,{uid:u.uid,name:safeName(u),email:u.email,photo:u.photoURL||"",blocked:[],createdAt:serverTimestamp()});
-  await presence();loadChats();searchUsers();listenIncoming();
- }catch(e){say("Erro ao iniciar a conta. Verifica as regras e a configuração Firebase.") }
+if(!n)return say("Escreve o teu nome.");
+
+if(password.length<6){
+return say("A senha deve ter pelo menos 6 caracteres.");
+}
+
+try{
+const c=await createUserWithEmailAndPassword(
+auth,email,password
+);
+
+await updateProfile(c.user,{
+displayName:n
+});
+
+await setDoc(userRef(c.user.uid),{
+uid:c.user.uid,
+name:n,
+email:c.user.email,
+photo:"",
+blocked:[],
+createdAt:serverTimestamp()
+});
+
+}catch(e){
+$("loginError").textContent=
+"Não foi possível criar a conta: "+(e.code||"verifica os dados.");
+}
+};
+
+window.resetPassword=async()=>{
+try{
+await sendPasswordResetEmail(
+auth,
+$("email").value.trim()
+);
+
+say("Se o e-mail estiver registado, receberás uma mensagem para recuperar a senha.");
+
+}catch(e){
+say("Insere um endereço de e-mail válido.");
+}
+};
+
+window.logout=async()=>{
+try{
+await markOffline();
+}catch(e){
+console.warn(e);
+}
+
+await endCall(false);
+await signOut(auth);
+};
+
+window.closePanel=id=>{
+$(id).style.display="none";
+};
+
+window.openSettings=()=>{
+$("settingsPanel").style.display="flex";
+};onAuthStateChanged(auth,async u=>{
+
+me=u;
+
+$("login").style.display=u?"none":"block";
+$("app").style.display=u?"flex":"none";
+
+if(!u){
+
+$("app").classList.remove("chat-open");
+
+if(stopChats)stopChats();
+if(stopMessages)stopMessages();
+if(stopIncoming)stopIncoming();
+if(stopTyping)stopTyping();
+if(stopChatPresence)stopChatPresence();
+
+cleanListeners();
+
+currentChat=null;
+currentChatData=null;
+
+return;
+}
+
+try{
+
+const ur=userRef(u.uid);
+const snap=await getDoc(ur);
+
+if(!snap.exists()){
+
+await setDoc(ur,{
+uid:u.uid,
+name:safeName(u),
+email:u.email,
+photo:u.photoURL||"",
+blocked:[],
+createdAt:serverTimestamp()
+});
+
+}
+
+await presence();
+
+loadChats();
+searchUsers();
+listenIncoming();
+
+}catch(e){
+
+say("Erro ao iniciar a conta. Verifica a configuração Firebase.");
+
+}
+
 });
 
 async function presence(){
- presenceRef=dbref(rtdb,"presence/"+me.uid);
- await set(presenceRef,{online:true,lastSeen:rtdbTimestamp(),name:safeName(me)});
- await onDisconnect(presenceRef).set({online:false,lastSeen:rtdbTimestamp(),name:safeName(me)});
+
+presenceRef=dbref(
+rtdb,
+"presence/"+me.uid
+);
+
+await set(presenceRef,{
+online:true,
+lastSeen:rtdbTimestamp(),
+name:safeName(me)
+});
+
+await onDisconnect(presenceRef).set({
+online:false,
+lastSeen:rtdbTimestamp(),
+name:safeName(me)
+});
+
 }
+
 async function markOffline(){
- if(!presenceRef&&me)presenceRef=dbref(rtdb,"presence/"+me.uid);
- if(!presenceRef)return;
- await set(presenceRef,{online:false,lastSeen:rtdbTimestamp(),name:safeName(me)});
- await onDisconnect(presenceRef).cancel();
+
+if(!presenceRef&&me){
+presenceRef=dbref(rtdb,"presence/"+me.uid);
+}
+
+if(!presenceRef)return;
+
+await set(presenceRef,{
+online:false,
+lastSeen:rtdbTimestamp(),
+name:safeName(me)
+});
+
+await onDisconnect(presenceRef).cancel();
+
 }
 
 async function blockedEither(uid){
- const [a,b]=await Promise.all([getDoc(userRef(me.uid)),getDoc(userRef(uid))]);
- return (a.data()?.blocked||[]).includes(uid)||(b.data()?.blocked||[]).includes(me.uid);
+
+const [a,b]=await Promise.all([
+getDoc(userRef(me.uid)),
+getDoc(userRef(uid))
+]);
+
+return (a.data()?.blocked||[]).includes(uid)||
+(b.data()?.blocked||[]).includes(me.uid);
+
 }
+
 window.showProfile=async()=>{
- const s=await getDoc(userRef(me.uid));$("profileEmail").textContent=me.email;
- $("profileName").value=s.data()?.name||safeName(me);$("profilePanel").style.display="flex";
+
+const s=await getDoc(userRef(me.uid));
+
+$("profileEmail").textContent=me.email;
+
+$("profileName").value=
+s.data()?.name||safeName(me);
+
+$("profilePanel").style.display="flex";
+
 };
+
 window.saveProfile=async()=>{
- const n=$("profileName").value.trim();if(!n)return say("Escreve o teu nome.");
- try{
-  let photo="";const f=$("profilePhoto").files[0];
-  if(f){const r=ref(storage,"profilePhotos/"+me.uid+"/"+Date.now()+"_"+f.name);await uploadBytes(r,f);photo=await getDownloadURL(r)}
-  await updateProfile(me,{displayName:n,photoURL:photo||me.photoURL||""});
-  await updateDoc(userRef(me.uid),{name:n,...(photo?{photo}:{})});
-  closePanel("profilePanel");say("Perfil atualizado.");
- }catch(e){say("Erro ao guardar perfil. Confirma as regras do Firebase Storage.") }
+
+const n=$("profileName").value.trim();
+
+if(!n)return say("Escreve o teu nome.");
+
+try{
+
+let photo="";
+const f=$("profilePhoto").files[0];
+
+if(f){
+
+const r=ref(
+storage,
+"profilePhotos/"+me.uid+"/"+Date.now()+"_"+f.name
+);
+
+await uploadBytes(r,f);
+
+photo=await getDownloadURL(r);
+
+}
+
+await updateProfile(me,{
+displayName:n,
+photoURL:photo||me.photoURL||""
+});
+
+await updateDoc(userRef(me.uid),{
+name:n,
+...(photo?{photo}:{})
+});
+
+closePanel("profilePanel");
+
+say("Perfil atualizado.");
+
+}catch(e){
+
+say("Erro ao guardar perfil. Confirma as regras do Firebase Storage.");
+
+}
+
 };
 
 window.showContactProfile=async uid=>{
- try{
-  const s=await getDoc(userRef(uid));
-  if(!s.exists())return say("Perfil não encontrado.");
-  const u=s.data()||{};
-  contactPhotoURL=u.photo||u.photoURL||"";
-  $("contactName").textContent=u.name||"Utilizador";
-  $("contactEmail").textContent=u.email||"Não disponibilizado";
-  $("contactStatus").textContent="Contacto do NambaloChat";
-  $("contactPhoto").src=contactPhotoURL;
-  $("contactPhoto").style.display=contactPhotoURL?"block":"none";
-  $("downloadContactPhoto").disabled=!contactPhotoURL;
-  $("contactProfilePanel").style.display="flex";
- }catch(e){say("Não foi possível abrir o perfil deste contacto.")}
-};
-window.downloadContactPhoto=async()=>{
- if(!contactPhotoURL)return say("Este contacto não tem fotografia disponível.");
- try{
-  const a=document.createElement("a");a.href=contactPhotoURL;a.download="fotografia-contacto.jpg";a.target="_blank";document.body.append(a);a.click();a.remove();
- }catch(e){window.open(contactPhotoURL,"_blank")}
+
+try{
+
+const s=await getDoc(userRef(uid));
+
+if(!s.exists()){
+return say("Perfil não encontrado.");
+}
+
+const u=s.data()||{};
+
+contactPhotoURL=u.photo||u.photoURL||"";
+
+$("contactName").textContent=u.name||"Utilizador";
+
+$("contactEmail").textContent=
+u.email||"Não disponibilizado";
+
+$("contactStatus").textContent=
+"Contacto do NambaloChat";
+
+$("contactPhoto").src=contactPhotoURL;
+
+$("contactPhoto").style.display=
+contactPhotoURL?"block":"none";
+
+$("downloadContactPhoto").disabled=
+!contactPhotoURL;
+
+$("contactProfilePanel").style.display="flex";
+
+}catch(e){
+
+say("Não foi possível abrir o perfil deste contacto.");
+
+}
+
 };
 
-window.searchUsers=async()=>{
- if(!me)return;cleanListeners();const term=$("search").value.trim().toLowerCase(),box=$("searchResults");box.innerHTML="";
- if(!term){box.style.display="none";return}box.style.display="block";
- try{const [users,meSnap]=await Promise.all([getDocs(collection(db,"users")),getDoc(userRef(me.uid))]);const blocked=meSnap.data()?.blocked||[];
-  for(const d of users.docs){const u=d.data();if(u.uid===me.uid||!(u.name||u.email||"").toLowerCase().includes(term))continue;
-   const item=document.createElement("div");item.className="user";const img=document.createElement("img");img.className="avatar";img.src=u.photo||"";img.alt="";img.onerror=()=>img.style.display="none";img.onclick=e=>{e.stopPropagation();showContactProfile(u.uid)};
-   const info=document.createElement("div");info.className="chat-info";const name=document.createElement("div");name.className="chat-name";name.textContent=(blocked.includes(u.uid)?"🚫 ":"")+(u.name||"Utilizador");const status=document.createElement("div");status.className="small";status.textContent=u.email||"";info.append(name,status);item.append(img,info);item.onclick=()=>openPrivate(u.uid,u.name||u.email);box.append(item);
-  }
-  if(!box.children.length){const empty=document.createElement("div");empty.className="small";empty.style.padding="14px";empty.textContent="Nenhum contacto encontrado.";box.append(empty)}
- }catch(e){box.textContent="Não foi possível pesquisar contactos."}
-};
-window.cameraSearchSelected=input=>{const file=input.files?.[0];input.value="";if(!file)return;say("Fotografia selecionada. A pesquisa visual por imagem será ativada quando ligarmos um serviço de reconhecimento de imagens.")};
-async function toggleBlock(uid,blocked){
- try{await updateDoc(userRef(me.uid),{blocked:blocked?arrayRemove(uid):arrayUnion(uid)});searchUsers();say(blocked?"Utilizador desbloqueado.":"Utilizador bloqueado.");}
- catch(e){say("Não foi possível alterar o bloqueio.")}
+window.downloadContactPhoto=async()=>{
+
+if(!contactPhotoURL){
+return say("Este contacto não tem fotografia disponível.");
 }
+
+try{
+
+const a=document.createElement("a");
+
+a.href=contactPhotoURL;
+a.download="fotografia-contacto.jpg";
+a.target="_blank";
+
+document.body.append(a);
+a.click();
+a.remove();
+
+}catch(e){
+
+window.open(contactPhotoURL,"_blank");
+
+}
+
+};window.searchUsers=async()=>{
+
+if(!me)return;
+
+const term=$("search").value.trim().toLowerCase();
+const box=$("searchResults");
+
+box.innerHTML="";
+
+if(!term){
+box.style.display="none";
+return;
+}
+
+box.style.display="block";
+
+try{
+
+const [users,meSnap]=await Promise.all([
+getDocs(collection(db,"users")),
+getDoc(userRef(me.uid))
+]);
+
+const blocked=meSnap.data()?.blocked||[];
+
+for(const d of users.docs){
+
+const u=d.data();
+
+if(
+u.uid===me.uid||
+!(u.name||u.email||"").toLowerCase().includes(term)
+)continue;
+
+const item=document.createElement("div");
+item.className="user";
+
+const img=document.createElement("img");
+img.className="avatar";
+img.src=u.photo||"";
+img.alt="Fotografia";
+
+img.onerror=()=>{
+img.style.display="none";
+};
+
+img.onclick=e=>{
+e.stopPropagation();
+showContactProfile(u.uid);
+};
+
+const info=document.createElement("div");
+info.className="chat-info";
+
+const name=document.createElement("div");
+name.className="chat-name";
+
+name.textContent=
+(blocked.includes(u.uid)?"🚫 ":"")+
+(u.name||"Utilizador");
+
+const status=document.createElement("div");
+status.className="small";
+status.textContent=u.email||"";
+
+info.append(name,status);
+item.append(img,info);
+
+item.onclick=()=>{
+openPrivate(u.uid,u.name||u.email);
+};
+
+box.append(item);
+
+}
+
+if(!box.children.length){
+
+const empty=document.createElement("div");
+
+empty.className="small";
+empty.style.padding="14px";
+empty.textContent="Nenhum contacto encontrado.";
+
+box.append(empty);
+
+}
+
+}catch(e){
+
+box.textContent="Não foi possível pesquisar contactos.";
+
+}
+
+};
+
+window.cameraSearchSelected=input=>{
+
+const file=input.files?.[0];
+
+input.value="";
+
+if(!file)return;
+
+say("Fotografia selecionada. A pesquisa visual por imagem será ativada quando ligarmos um serviço de reconhecimento.");
+
+};
+
+async function toggleBlock(uid,blocked){
+
+try{
+
+await updateDoc(userRef(me.uid),{
+blocked:blocked?
+arrayRemove(uid):
+arrayUnion(uid)
+});
+
+searchUsers();
+
+say(
+blocked?
+"Utilizador desbloqueado.":
+"Utilizador bloqueado."
+);
+
+}catch(e){
+
+say("Não foi possível alterar o bloqueio.");
+
+}
+
+}
+
 window.blockUser=uid=>toggleBlock(uid,false);
 
 async function openPrivate(uid,name){
- if(await blockedEither(uid)){say("Não podes iniciar conversa: uma das contas bloqueou a outra.");return}
- const id=chatId(me.uid,uid);
- await setDoc(chatRef(id),{id,type:"private",members:[me.uid,uid],names:{[me.uid]:safeName(me),[uid]:name},updatedAt:serverTimestamp()},{merge:true});
- openChat(id,name);
+
+if(await blockedEither(uid)){
+
+say("Não podes iniciar conversa: uma das contas bloqueou a outra.");
+
+return;
+
+}
+
+const id=chatId(me.uid,uid);
+
+await setDoc(chatRef(id),{
+
+id,
+type:"private",
+members:[me.uid,uid],
+
+names:{
+[me.uid]:safeName(me),
+[uid]:name
+},
+
+updatedAt:serverTimestamp()
+
+},{merge:true});
+
+openChat(id,name);
+
 }
 
 window.loadChats=()=>{
- if(!me)return;if(stopChats)stopChats();
- stopChats=onSnapshot(query(collection(db,"chats"),where("members","array-contains",me.uid)),async snap=>{
-  const box=$("chatsList");box.innerHTML="";
-  const docs=snap.docs.slice().sort((a,b)=>{const ta=a.data().lastAt?.toMillis?.()||0,tb=b.data().lastAt?.toMillis?.()||0;return tb-ta});
-  for(const d of docs){const c=d.data(),otherId=c.type==="private"?c.members?.find(x=>x!==me.uid):null,name=c.type==="group"?c.name:(c.names?.[otherId]||"Conversa");let userData={};if(otherId){const us=await getDoc(userRef(otherId));userData=us.data()||{}}
-   const item=document.createElement("div");item.className="user";const avatar=document.createElement("img");avatar.className="avatar";avatar.src=userData.photo||"";avatar.alt="Foto";avatar.onerror=()=>{avatar.style.display="none"};avatar.onclick=e=>{e.stopPropagation();if(otherId)showContactProfile(otherId)};
-   const info=document.createElement("div");info.className="chat-info";const label=document.createElement("div");label.className="chat-name";label.textContent=(c.type==="group"?"👥 ":"")+name;const preview=document.createElement("div");preview.className="small";preview.textContent=c.lastMessage||"Sem mensagens";info.append(label,preview);item.append(avatar,info);
-   const when=document.createElement("span");when.className="small";when.textContent="";item.append(when);item.onclick=()=>openChat(c.id,name);box.append(item);
-  }
-  if(!box.children.length){const empty=document.createElement("div");empty.className="small";empty.style.padding="20px 8px";empty.textContent="As tuas conversas aparecerão aqui.";box.append(empty)}
- });
+
+if(!me)return;
+
+if(stopChats)stopChats();
+
+stopChats=onSnapshot(
+
+query(
+collection(db,"chats"),
+where("members","array-contains",me.uid)
+),
+
+async snap=>{
+
+const box=$("chatsList");
+
+box.innerHTML="";
+
+const docs=snap.docs.slice().sort((a,b)=>{
+
+const ta=a.data().lastAt?.toMillis?.()||0;
+const tb=b.data().lastAt?.toMillis?.()||0;
+
+return tb-ta;
+
+});
+
+for(const d of docs){
+
+const c=d.data();
+
+const otherId=
+c.type==="private"?
+c.members?.find(x=>x!==me.uid):
+null;
+
+const name=
+c.type==="group"?
+c.name:
+(c.names?.[otherId]||"Conversa");
+
+let userData={};
+
+if(otherId){
+
+const us=await getDoc(userRef(otherId));
+
+userData=us.data()||{};
+
+}
+
+const item=document.createElement("div");
+item.className="user";
+
+const avatar=document.createElement("img");
+avatar.className="avatar";
+avatar.src=userData.photo||"";
+avatar.alt="Fotografia";
+
+avatar.onerror=()=>{
+avatar.style.display="none";
 };
 
-async function openChat(id,name){
- currentChat=id;const snap=await getDoc(chatRef(id));currentChatData=snap.data()||null;
- $("app").classList.add("chat-open");$("chatName").textContent=name;$("chatPresence").textContent="";$("messages").innerHTML="";
- if(stopMessages)stopMessages();if(stopTyping)stopTyping();if(stopChatPresence)stopChatPresence();
- const other=currentChatData?.type==="private"?currentChatData.members?.find(uid=>uid!==me.uid):null;
- if(other){const us=await getDoc(userRef(other));const photo=us.data()?.photo||"";$("chatAvatar").src=photo;$("chatAvatar").style.display=photo?"block":"none";$("chatAvatar").onclick=()=>showContactProfile(other);
-  stopChatPresence=onValue(dbref(rtdb,"presence/"+other),v=>{const st=v.val();$("chatPresence").textContent=st?.online?"● Online":st?.lastSeen?"Visto por último: "+new Date(st.lastSeen).toLocaleString("pt"):"Offline";$("chatPresence").className=st?.online?"online":"small"});
- }else{$("chatAvatar").style.display="none";$("chatPresence").textContent="Grupo"}
- stopMessages=onSnapshot(query(collection(db,"chats",id,"messages"),orderBy("createdAt","desc"),limit(300)),async s=>{
-  const box=$("messages");box.innerHTML="";
-  for(const d of [...s.docs].reverse()){const m=d.data(),div=document.createElement("div");div.className="msg"+(m.uid===me.uid?" mine":"");div.dataset.messageId=d.id;div.dataset.owner=m.uid===me.uid?"mine":"other";   if(m.replyTo){const q=document.createElement("small");q.textContent="↪ "+(m.replyText||"Mensagem respondida");div.append(q,document.createElement("br"))}
-   if(m.kind==="text"){const t=document.createElement("span");t.textContent=m.deleted?"Esta mensagem foi eliminada":m.text;div.append(t)}else if(m.kind==="img"||m.kind==="video"||m.kind==="audio"){const el=document.createElement(m.kind==="img"?"img":m.kind);el.src=m.url;if(m.kind!=="img")el.controls=true;div.append(el)}
-   const meta=document.createElement("div");meta.className="meta";meta.textContent=(m.edited?"editada · ":"")+(m.time||"")+(m.uid===me.uid?(m.readBy?.length>=(currentChatData?.members?.length||2)?" · ✓✓":" · ✓"):"");div.append(meta);
-   div.addEventListener("contextmenu",e=>{e.preventDefault();showMessageMenu(d.id,m,div,e.clientX,e.clientY)});
-   let pressTimer=null;div.addEventListener("touchstart",e=>{const t=e.touches[0];pressTimer=setTimeout(()=>showMessageMenu(d.id,m,div,t.clientX,t.clientY),520)},{passive:true});div.addEventListener("touchmove",()=>clearTimeout(pressTimer),{passive:true});div.addEventListener("touchend",()=>clearTimeout(pressTimer));
-   box.append(div);if(m.uid!==me.uid&&!(m.readBy||[]).includes(me.uid))updateDoc(doc(db,"chats",id,"messages",d.id),{readBy:arrayUnion(me.uid)}).catch(()=>{});
-  }box.scrollTop=box.scrollHeight;
- });
- const typingRef=dbref(rtdb,"typing/"+id);stopTyping=onValue(typingRef,s=>{const v=s.val()||{},active=Object.entries(v).filter(([uid,x])=>uid!==me.uid&&x?.typing&&Date.now()-x.at<5000);$("typing").textContent=active.length?"A escrever…":""});
+avatar.onclick=e=>{
+e.stopPropagation();
+
+if(otherId){
+showContactProfile(otherId);
 }
 
-function showMessageMenu(id,m,element,x,y){
- if(m.uid!==me.uid)return;
- selectedMessage=id;selectedMessageData=m;selectedMessageElement=element;
- document.querySelectorAll(".msg.selected").forEach(el=>el.classList.remove("selected"));
- element.classList.add("selected");
- const menu=$("messageMenu");menu.style.display="flex";
- const top=Math.max(8,Math.min(y||80,window.innerHeight-65));
- menu.style.top=top+"px";
+};
+
+const info=document.createElement("div");
+info.className="chat-info";
+
+const label=document.createElement("div");
+label.className="chat-name";
+
+label.textContent=
+(c.type==="group"?"👥 ":"")+name;
+
+const preview=document.createElement("div");
+preview.className="small";
+
+preview.textContent=
+c.lastMessage||"Sem mensagens";
+
+info.append(label,preview);
+item.append(avatar,info);
+
+item.onclick=()=>{
+openChat(c.id,name);
+};
+
+box.append(item);
+
 }
+
+if(!box.children.length){
+
+const empty=document.createElement("div");
+
+empty.className="small";
+empty.style.padding="20px 8px";
+empty.textContent=
+"As tuas conversas aparecerão aqui.";
+
+box.append(empty);
+
+}
+
+}
+
+);
+
+};async function openChat(id,name){
+
+currentChat=id;
+
+const snap=await getDoc(chatRef(id));
+
+currentChatData=snap.data()||null;
+
+$("app").classList.add("chat-open");
+
+$("chatName").textContent=name;
+$("chatPresence").textContent="";
+$("messages").innerHTML="";
+
+if(stopMessages)stopMessages();
+if(stopTyping)stopTyping();
+if(stopChatPresence)stopChatPresence();
+
+const other=
+currentChatData?.type==="private"?
+currentChatData.members?.find(uid=>uid!==me.uid):
+null;
+
+if(other){
+
+const us=await getDoc(userRef(other));
+
+const photo=us.data()?.photo||"";
+
+$("chatAvatar").src=photo;
+
+$("chatAvatar").style.display=
+photo?"block":"none";
+
+$("chatAvatar").onclick=()=>{
+showContactProfile(other);
+};
+
+stopChatPresence=onValue(
+dbref(rtdb,"presence/"+other),
+v=>{
+
+const st=v.val();
+
+$("chatPresence").textContent=
+st?.online?
+"● Online":
+st?.lastSeen?
+"Visto por último: "+
+new Date(st.lastSeen).toLocaleString("pt"):
+"Offline";
+
+}
+);
+
+}else{
+
+$("chatAvatar").style.display="none";
+$("chatPresence").textContent="Grupo";
+
+}
+
+stopMessages=onSnapshot(
+
+query(
+collection(db,"chats",id,"messages"),
+orderBy("createdAt","desc"),
+limit(300)
+),
+
+async s=>{
+
+const box=$("messages");
+
+box.innerHTML="";
+
+for(const d of [...s.docs].reverse()){
+
+const m=d.data();
+
+const div=document.createElement("div");
+
+div.className=
+"msg"+(m.uid===me.uid?" mine":"");
+
+div.dataset.messageId=d.id;
+
+if(m.replyTo){
+
+const q=document.createElement("small");
+
+q.textContent=
+"↪ "+(m.replyText||"Mensagem respondida");
+
+div.append(q,document.createElement("br"));
+
+}
+
+if(m.kind==="text"){
+
+const t=document.createElement("span");
+
+t.textContent=
+m.deleted?
+"Esta mensagem foi eliminada":
+m.text;
+
+div.append(t);
+
+}else if(
+m.kind==="img"||
+m.kind==="video"||
+m.kind==="audio"
+){
+
+const el=document.createElement(
+m.kind==="img"?"img":m.kind
+);
+
+el.src=m.url;
+
+if(m.kind!=="img"){
+el.controls=true;
+}
+
+div.append(el);
+
+}
+
+const meta=document.createElement("div");
+
+meta.className="meta";
+
+meta.textContent=
+(m.edited?"editada · ":"")+
+(m.time||"")+
+(m.uid===me.uid?
+(m.readBy?.length>=
+(currentChatData?.members?.length||2)?
+" · ✓✓":" · ✓"):
+"");
+
+div.append(meta);
+
+div.addEventListener("contextmenu",e=>{
+
+e.preventDefault();
+
+showMessageMenu(
+d.id,m,div,e.clientX,e.clientY
+);
+
+});
+
+let pressTimer=null;
+
+div.addEventListener("touchstart",e=>{
+
+const t=e.touches[0];
+
+pressTimer=setTimeout(()=>{
+
+showMessageMenu(
+d.id,m,div,t.clientX,t.clientY
+);
+
+},520);
+
+},{passive:true});
+
+div.addEventListener("touchmove",()=>{
+clearTimeout(pressTimer);
+},{passive:true});
+
+div.addEventListener("touchend",()=>{
+clearTimeout(pressTimer);
+});
+
+box.append(div);
+
+if(
+m.uid!==me.uid&&
+!(m.readBy||[]).includes(me.uid)
+){
+
+updateDoc(
+doc(db,"chats",id,"messages",d.id),
+{readBy:arrayUnion(me.uid)}
+).catch(()=>{});
+
+}
+
+}
+
+box.scrollTop=box.scrollHeight;
+
+}
+
+);
+
+const typingRef=dbref(rtdb,"typing/"+id);
+
+stopTyping=onValue(typingRef,s=>{
+
+const v=s.val()||{};
+
+const active=Object.entries(v).filter(
+([uid,x])=>
+uid!==me.uid&&
+x?.typing&&
+Date.now()-x.at<5000
+);
+
+$("typing").textContent=
+active.length?"A escrever…":"";
+
+});
+
+           }function showMessageMenu(id,m,element,x,y){
+
+if(m.uid!==me.uid)return;
+
+selectedMessage=id;
+selectedMessageData=m;
+selectedMessageElement=element;
+
+document.querySelectorAll(".msg.selected")
+.forEach(el=>el.classList.remove("selected"));
+
+element.classList.add("selected");
+
+const menu=$("messageMenu");
+
+menu.style.display="flex";
+
+const top=Math.max(
+8,
+Math.min(y||80,window.innerHeight-65)
+);
+
+menu.style.top=top+"px";
+
+}
+
 function hideMessageMenu(){
- const menu=$("messageMenu");if(menu)menu.style.display="none";
- document.querySelectorAll(".msg.selected").forEach(el=>el.classList.remove("selected"));
+
+const menu=$("messageMenu");
+
+if(menu)menu.style.display="none";
+
+document.querySelectorAll(".msg.selected")
+.forEach(el=>el.classList.remove("selected"));
+
 }
+
 window.messageAction=async action=>{
- const id=selectedMessage,m=selectedMessageData;
- if(!id||!m)return;
- hideMessageMenu();
- if(action==="edit"){if(m.kind!=="text")return say("Só é possível editar mensagens de texto.");return editMessage(id,m.text||"")}
- if(action==="delete")return removeMessage(id);
- if(action==="reply"){
-  $("text").dataset.replyId=id;$("text").dataset.replyText=m.text||"anexo";$("text").focus();return;
- }
- const text=m.text||m.url||"";
- if(action==="copy"){
-  try{await navigator.clipboard.writeText(text);say("Copiado.")}catch(e){say("Não foi possível copiar este conteúdo.")}
- }
- if(action==="share"){
-  try{if(navigator.share)await navigator.share({title:"NambaloChat",text});else{await navigator.clipboard.writeText(text);say("Conteúdo copiado para partilhar.")}}catch(e){}
- }
+
+const id=selectedMessage;
+const m=selectedMessageData;
+
+if(!id||!m)return;
+
+hideMessageMenu();
+
+if(action==="edit"){
+
+if(m.kind!=="text"){
+return say("Só é possível editar mensagens de texto.");
+}
+
+return editMessage(id,m.text||"");
+
+}
+
+if(action==="delete"){
+return removeMessage(id);
+}
+
+if(action==="reply"){
+
+$("text").dataset.replyId=id;
+$("text").dataset.replyText=m.text||"anexo";
+
+$("text").focus();
+
+return;
+
+}
+
+const text=m.text||m.url||"";
+
+if(action==="copy"){
+
+try{
+
+await navigator.clipboard.writeText(text);
+
+say("Copiado.");
+
+}catch(e){
+
+say("Não foi possível copiar este conteúdo.");
+
+}
+
+}
+
+if(action==="share"){
+
+try{
+
+if(navigator.share){
+
+await navigator.share({
+title:"NambaloChat",
+text
+});
+
+}else{
+
+await navigator.clipboard.writeText(text);
+
+say("Conteúdo copiado para partilhar.");
+
+}
+
+}catch(e){}
+
+}
+
 };
-document.addEventListener("click",e=>{if(!$("messageMenu").contains(e.target)&&!e.target.closest(".msg"))hideMessageMenu()});
+
+document.addEventListener("click",e=>{
+
+if(
+!$("messageMenu").contains(e.target)&&
+!e.target.closest(".msg")
+){
+
+hideMessageMenu();
+
+}
+
+});
 
 async function editMessage(id,old){
- const next=prompt("Editar mensagem:",old);if(next===null||!next.trim())return;
- try{await updateDoc(doc(db,"chats",currentChat,"messages",id),{text:next.trim(),edited:true})}catch(e){say("Não foi possível editar.")}
+
+const next=prompt("Editar mensagem:",old);
+
+if(next===null||!next.trim())return;
+
+try{
+
+await updateDoc(
+doc(db,"chats",currentChat,"messages",id),
+{
+text:next.trim(),
+edited:true
 }
+);
+
+}catch(e){
+
+say("Não foi possível editar.");
+
+}
+
+}
+
 async function removeMessage(id){
- if(!confirm("Eliminar esta mensagem para todos?"))return;
- try{await updateDoc(doc(db,"chats",currentChat,"messages",id),{deleted:true,text:""})}catch(e){say("Não foi possível eliminar.")}
+
+if(!confirm("Eliminar esta mensagem para todos?")){
+return;
 }
+
+try{
+
+await updateDoc(
+doc(db,"chats",currentChat,"messages",id),
+{
+deleted:true,
+text:""
+}
+);
+
+}catch(e){
+
+say("Não foi possível eliminar.");
+
+}
+
+}
+
 window.sendText=async()=>{
- const input=$("text"),t=input.value.trim();if(!t||!currentChat)return;
- try{
-  const data={text:t,kind:"text",uid:me.uid,name:safeName(me),createdAt:serverTimestamp(),time:new Date().toLocaleTimeString("pt",{hour:"2-digit",minute:"2-digit"}),readBy:[me.uid]};
-  if(input.dataset.replyId){data.replyTo=input.dataset.replyId;data.replyText=input.dataset.replyText||"";delete input.dataset.replyId;delete input.dataset.replyText}
-  await addDoc(collection(db,"chats",currentChat,"messages"),data);
-  await updateDoc(chatRef(currentChat),{lastMessage:t,lastAt:serverTimestamp()});
-  input.value="";setTyping();
- }catch(e){say("Não foi possível enviar mensagem. Verifica as regras do Firestore.")}
+
+const input=$("text");
+const t=input.value.trim();
+
+if(!t||!currentChat)return;
+
+try{
+
+const data={
+
+text:t,
+kind:"text",
+uid:me.uid,
+name:safeName(me),
+
+createdAt:serverTimestamp(),
+
+time:new Date().toLocaleTimeString(
+"pt",
+{
+hour:"2-digit",
+minute:"2-digit"
+}
+),
+
+readBy:[me.uid]
+
 };
 
+if(input.dataset.replyId){
+
+data.replyTo=input.dataset.replyId;
+data.replyText=input.dataset.replyText||"";
+
+delete input.dataset.replyId;
+delete input.dataset.replyText;
+
+}
+
+await addDoc(
+collection(db,"chats",currentChat,"messages"),
+data
+);
+
+await updateDoc(chatRef(currentChat),{
+
+lastMessage:t,
+lastAt:serverTimestamp()
+
+});
+
+input.value="";
+
+setTyping();
+
+}catch(e){
+
+say("Não foi possível enviar mensagem. Verifica as regras do Firestore.");
+
+}
+
+};async function updateActivity(status){
+
+if(!me||!currentChat)return;
+
+const r=dbref(
+rtdb,
+"typing/"+currentChat+"/"+me.uid
+);
+
+try{
+
+await set(r,{
+typing:true,
+status,
+at:Date.now()
+});
+
+}catch(e){
+
+console.warn(e);
+
+}
+
+}
+
+async function clearActivity(){
+
+if(!me||!currentChat)return;
+
+const r=dbref(
+rtdb,
+"typing/"+currentChat+"/"+me.uid
+);
+
+try{
+
+await set(r,{
+typing:false,
+status:"",
+at:Date.now()
+});
+
+}catch(e){
+
+console.warn(e);
+
+}
+
+}
+
 window.sendMedia=async input=>{
- const f=input.files[0];input.value="";if(!f||!currentChat)return;
- if(f.size>25*1024*1024)return say("O ficheiro deve ter no máximo 25 MB.");
- const kind=f.type.startsWith("image/")?"img":f.type.startsWith("video/")?"video":f.type.startsWith("audio/")?"audio":null;
- if(!kind)return say("Formato não suportado.");
- try{
-  const r=ref(storage,"chatMedia/"+currentChat+"/"+me.uid+"/"+Date.now()+"_"+f.name);await uploadBytes(r,f);const url=await getDownloadURL(r);
-  await addDoc(collection(db,"chats",currentChat,"messages"),{kind,url,uid:me.uid,name:safeName(me),createdAt:serverTimestamp(),time:new Date().toLocaleTimeString("pt",{hour:"2-digit",minute:"2-digit"}),readBy:[me.uid]});
-  await updateDoc(chatRef(currentChat),{lastMessage:kind==="img"?"Fotografia":kind==="video"?"Vídeo":"Áudio",lastAt:serverTimestamp()})
- }catch(e){say("Falha no envio. Confirma as regras do Firebase Storage.")}
+
+const f=input.files[0];
+
+input.value="";
+
+if(!f||!currentChat)return;
+
+if(f.size>25*1024*1024){
+
+return say("O ficheiro deve ter no máximo 25 MB.");
+
+}
+
+const kind=
+f.type.startsWith("image/")?"img":
+f.type.startsWith("video/")?"video":
+f.type.startsWith("audio/")?"audio":
+null;
+
+if(!kind){
+
+return say("Formato não suportado.");
+
+}
+
+try{
+
+await updateActivity(
+kind==="video"?
+"A enviar vídeo…":
+kind==="img"?
+"A enviar fotografia…":
+"A enviar áudio…"
+);
+
+const r=ref(
+storage,
+"chatMedia/"+currentChat+"/"+me.uid+
+"/"+Date.now()+"_"+f.name
+);
+
+await uploadBytes(r,f);
+
+const url=await getDownloadURL(r);
+
+await addDoc(
+collection(db,"chats",currentChat,"messages"),
+{
+
+kind,
+url,
+uid:me.uid,
+name:safeName(me),
+
+createdAt:serverTimestamp(),
+
+time:new Date().toLocaleTimeString(
+"pt",
+{
+hour:"2-digit",
+minute:"2-digit"
+}
+),
+
+readBy:[me.uid]
+
+}
+);
+
+await updateDoc(chatRef(currentChat),{
+
+lastMessage:
+kind==="img"?
+"Fotografia":
+kind==="video"?
+"Vídeo":
+"Áudio",
+
+lastAt:serverTimestamp()
+
+});
+
+}catch(e){
+
+say("Falha no envio. Confirma as regras do Firebase Storage.");
+
+}finally{
+
+await clearActivity();
+
+}
+
 };
 
 window.toggleRecording=async()=>{
- if(!currentChat)return say("Abre primeiro uma conversa.");
- if(recorder&&recorder.state==="recording"){recorder.stop();$("recordBtn").innerHTML="🎙";return}
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(stream);
-  recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
-  recorder.onstop=async()=>{
-   const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});stream.getTracks().forEach(t=>t.stop());
-   try{
-    const r=ref(storage,"chatMedia/"+currentChat+"/"+me.uid+"/voice_"+Date.now()+".webm");await uploadBytes(r,blob);const url=await getDownloadURL(r);
-    await addDoc(collection(db,"chats",currentChat,"messages"),{kind:"audio",url,uid:me.uid,name:safeName(me),createdAt:serverTimestamp(),time:new Date().toLocaleTimeString("pt",{hour:"2-digit",minute:"2-digit"}),readBy:[me.uid]});
-    await updateDoc(chatRef(currentChat),{lastMessage:"Mensagem de voz",lastAt:serverTimestamp()})
-   }catch(e){say("Não foi possível enviar o áudio.")}
-  };
-  recorder.start();$("recordBtn").textContent="■";
- }catch(e){say("Permite acesso ao microfone e usa HTTPS.")}
-};window.setTyping=()=>{
- if(!me||!currentChat)return;
- const r=dbref(rtdb,"typing/"+currentChat+"/"+me.uid),active=$("text").value.trim().length>0;
- set(r,{typing:active,at:Date.now()}).catch(()=>{});
- clearTimeout(typingTimer);
- if(active){onDisconnect(r).set({typing:false,at:rtdbTimestamp()}).catch(()=>{});typingTimer=setTimeout(()=>set(r,{typing:false,at:Date.now()}).catch(()=>{}),2500)}
- else onDisconnect(r).cancel().catch(()=>{});
+
+if(!currentChat){
+
+return say("Abre primeiro uma conversa.");
+
+}
+
+if(recorder&&recorder.state==="recording"){
+
+recorder.stop();
+
+$("recordBtn").textContent="🎙";
+
+return;
+
+}
+
+try{
+
+const stream=await navigator.mediaDevices.getUserMedia({
+audio:true
+});
+
+recordChunks=[];
+
+recorder=new MediaRecorder(stream);
+
+await updateActivity("A gravar áudio…");
+
+recorder.ondataavailable=e=>{
+
+if(e.data.size){
+
+recordChunks.push(e.data);
+
+}
+
 };
+
+recorder.onstop=async()=>{
+
+const blob=new Blob(
+recordChunks,
+{
+type:recorder.mimeType||"audio/webm"
+}
+);
+
+stream.getTracks().forEach(t=>t.stop());
+
+try{
+
+const r=ref(
+storage,
+"chatMedia/"+currentChat+"/"+me.uid+
+"/voice_"+Date.now()+".webm"
+);
+
+await uploadBytes(r,blob);
+
+const url=await getDownloadURL(r);
+
+await addDoc(
+collection(db,"chats",currentChat,"messages"),
+{
+
+kind:"audio",
+url,
+uid:me.uid,
+name:safeName(me),
+
+createdAt:serverTimestamp(),
+
+time:new Date().toLocaleTimeString(
+"pt",
+{
+hour:"2-digit",
+minute:"2-digit"
+}
+),
+
+readBy:[me.uid]
+
+}
+);
+
+await updateDoc(chatRef(currentChat),{
+
+lastMessage:"Mensagem de voz",
+lastAt:serverTimestamp()
+
+});
+
+}catch(e){
+
+say("Não foi possível enviar o áudio.");
+
+}finally{
+
+await clearActivity();
+
+}
+
+};
+
+recorder.start();
+
+$("recordBtn").textContent="■";
+
+}catch(e){
+
+say("Permite acesso ao microfone e usa HTTPS.");
+
+}
+
+};
+
+window.setTyping=()=>{
+
+if(!me||!currentChat)return;
+
+const r=dbref(
+rtdb,
+"typing/"+currentChat+"/"+me.uid
+);
+
+const active=$("text").value.trim().length>0;
+
+set(r,{
+
+typing:active,
+status:active?"A escrever…":"",
+at:Date.now()
+
+}).catch(()=>{});
+
+clearTimeout(typingTimer);
+
+if(active){
+
+onDisconnect(r).set({
+typing:false,
+status:"",
+at:rtdbTimestamp()
+}).catch(()=>{});
+
+typingTimer=setTimeout(()=>{
+
+set(r,{
+typing:false,
+status:"",
+at:Date.now()
+}).catch(()=>{});
+
+},2500);
+
+}else{
+
+onDisconnect(r).cancel().catch(()=>{});
+
+}
+
+};// GESTÃO DE CONVERSAS
+// A remoção afeta apenas a lista do utilizador atual.
+
+window.loadChats=()=>{
+
+if(!me)return;
+
+if(stopChats)stopChats();
+
+stopChats=onSnapshot(
+
+query(
+collection(db,"chats"),
+where("members","array-contains",me.uid)
+),
+
+async snap=>{
+
+const box=$("chatsList");
+
+box.innerHTML="";
+
+const docs=snap.docs.slice().sort((a,b)=>{
+
+const ta=a.data().lastAt?.toMillis?.()||0;
+const tb=b.data().lastAt?.toMillis?.()||0;
+
+return tb-ta;
+
+});
+
+for(const d of docs){
+
+const c=d.data();
+
+if((c.hiddenFor||[]).includes(me.uid)){
+continue;
+}
+
+const otherId=
+c.type==="private"?
+c.members?.find(x=>x!==me.uid):
+null;
+
+const name=
+c.type==="group"?
+c.name:
+(c.names?.[otherId]||"Conversa");
+
+let userData={};
+
+if(otherId){
+
+const us=await getDoc(userRef(otherId));
+
+userData=us.data()||{};
+
+}
+
+const item=document.createElement("div");
+
+item.className="user";
+item.dataset.chatId=c.id;
+
+const avatar=document.createElement("img");
+
+avatar.className="avatar";
+avatar.src=userData.photo||"";
+avatar.alt="Fotografia";
+
+avatar.onerror=()=>{
+avatar.style.display="none";
+};
+
+avatar.onclick=e=>{
+
+e.stopPropagation();
+
+if(otherId){
+showContactProfile(otherId);
+}
+
+};
+
+const info=document.createElement("div");
+
+info.className="chat-info";
+
+const label=document.createElement("div");
+
+label.className="chat-name";
+
+label.textContent=
+(c.type==="group"?"👥 ":"")+name;
+
+const preview=document.createElement("div");
+
+preview.className="small";
+
+preview.textContent=
+c.lastMessage||"Sem mensagens";
+
+info.append(label,preview);
+
+item.append(avatar,info);
+
+item.onclick=()=>{
+openChat(c.id,name);
+};
+
+item.addEventListener("contextmenu",e=>{
+
+e.preventDefault();
+
+removeConversation(c.id,name);
+
+});
+
+let timer=null;
+
+item.addEventListener("touchstart",()=>{
+
+timer=setTimeout(()=>{
+
+removeConversation(c.id,name);
+
+},650);
+
+},{passive:true});
+
+item.addEventListener("touchmove",()=>{
+clearTimeout(timer);
+},{passive:true});
+
+item.addEventListener("touchend",()=>{
+clearTimeout(timer);
+});
+
+box.append(item);
+
+}
+
+if(!box.children.length){
+
+const empty=document.createElement("div");
+
+empty.className="small";
+empty.style.padding="20px 8px";
+
+empty.textContent=
+"As tuas conversas aparecerão aqui.";
+
+box.append(empty);
+
+}
+
+}
+
+);
+
+};
+
+async function removeConversation(id,name){
+
+const accepted=confirm(
+"Remover a conversa com "+name+
+" da tua lista? As mensagens da outra pessoa não serão apagadas."
+);
+
+if(!accepted)return;
+
+try{
+
+await updateDoc(chatRef(id),{
+hiddenFor:arrayUnion(me.uid)
+});
+
+if(currentChat===id){
+backToChats();
+currentChat=null;
+currentChatData=null;
+}
+
+loadChats();
+
+say("Conversa removida da tua lista.");
+
+}catch(e){
+
+say("Não foi possível remover a conversa.");
+
+}
+
+}
+
+// CRIAÇÃO DE GRUPOS
 
 window.newGroup=async()=>{
- if(!me)return;$("groupMembers").innerHTML="";
- try{
-  const s=await getDocs(collection(db,"users"));
-  s.forEach(d=>{
-   const u=d.data();if(u.uid===me.uid)return;
-   const label=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=u.uid;c.style.width="auto";
-   label.append(c,document.createTextNode(" "+(u.name||u.email)));$("groupMembers").append(label,document.createElement("br"));
-  });
-  $("groupPanel").style.display="flex";
- }catch(e){say("Não foi possível carregar participantes.")}
-};
-window.createGroup=async()=>{
- const name=$("groupName").value.trim(),members=[me.uid,...[...$("groupMembers").querySelectorAll("input:checked")].map(x=>x.value)];
- if(!name||members.length<2)return say("Dá um nome ao grupo e escolhe pelo menos uma pessoa.");
- try{
-  const id="group_"+me.uid+"_"+Date.now(),names={[me.uid]:safeName(me)};
-  await setDoc(chatRef(id),{id,type:"group",name,members,names,createdBy:me.uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  closePanel("groupPanel");openChat(id,name);loadChats();
- }catch(e){say("Não foi possível criar o grupo.")}
+
+if(!me)return;
+
+$("groupMembers").innerHTML="";
+
+try{
+
+const s=await getDocs(collection(db,"users"));
+
+s.forEach(d=>{
+
+const u=d.data();
+
+if(u.uid===me.uid)return;
+
+const label=document.createElement("label");
+
+const c=document.createElement("input");
+
+c.type="checkbox";
+c.value=u.uid;
+c.style.width="auto";
+
+label.append(
+c,
+document.createTextNode(" "+(u.name||u.email))
+);
+
+$("groupMembers").append(
+label,
+document.createElement("br")
+);
+
+});
+
+$("groupPanel").style.display="flex";
+
+}catch(e){
+
+say("Não foi possível carregar participantes.");
+
+}
+
 };
 
-// Chamadas WebRTC privadas: sinalização Firestore. HTTPS é obrigatório.
-async function startCall(video){
- if(!currentChat||!currentChatData||currentChatData.type!=="private")return say("Abre uma conversa privada para iniciar uma chamada.");
- const other=currentChatData.members.find(x=>x!==me.uid);if(!other)return say("Não foi possível identificar o outro participante.");
- try{
-  localStream=await navigator.mediaDevices.getUserMedia({audio:true,video});$("localVideo").srcObject=localStream;
-  peer=new RTCPeerConnection({iceServers:iceServers()});
-  localStream.getTracks().forEach(t=>peer.addTrack(t,localStream));peer.ontrack=e=>$("remoteVideo").srcObject=e.streams[0];
-  const id="call_"+me.uid+"_"+Date.now();callDoc=doc(db,"calls",id);
-  const offer=await peer.createOffer();await peer.setLocalDescription(offer);
-  await setDoc(callDoc,{from:me.uid,to:other,chat:currentChat,offer:{type:offer.type,sdp:offer.sdp},video,status:"ringing",createdAt:serverTimestamp()});
-  peer.onicecandidate=e=>{if(e.candidate)addDoc(collection(db,"calls",id,"callerCandidates"),e.candidate.toJSON())};
-  callListeners.push(onSnapshot(collection(db,"calls",id,"calleeCandidates"),s=>s.docChanges().forEach(ch=>{if(ch.type==="added")addRemoteIce(ch.doc.data()).catch(console.warn)})));
-  callListeners.push(onSnapshot(callDoc,s=>{const d=s.data();if(!d)return;if(d.answer&&!peer?.currentRemoteDescription)peer?.setRemoteDescription(new RTCSessionDescription(d.answer)).then(flushRemoteIce).catch(console.warn);if(["ended","declined"].includes(d.status))endCall(false)}));
-  $("callTitle").textContent=video?"Videochamada":"Chamada de voz";$("callStatus").textContent="A aguardar resposta…";$("callPanel").style.display="flex";
- }catch(e){await endCall(false);say("Chamada falhou. Permite microfone/câmara e abre a aplicação por HTTPS.")}
+window.createGroup=async()=>{
+
+const name=$("groupName").value.trim();
+
+const members=[
+me.uid,
+...[...$("groupMembers").querySelectorAll("input:checked")]
+.map(x=>x.value)
+];
+
+if(!name||members.length<2){
+
+return say("Dá um nome ao grupo e escolhe pelo menos uma pessoa.");
+
 }
+
+try{
+
+const id="group_"+me.uid+"_"+Date.now();
+
+const names={
+[me.uid]:safeName(me)
+};
+
+await setDoc(chatRef(id),{
+
+id,
+type:"group",
+name,
+members,
+names,
+hiddenFor:[],
+createdBy:me.uid,
+createdAt:serverTimestamp(),
+updatedAt:serverTimestamp()
+
+});
+
+closePanel("groupPanel");
+
+openChat(id,name);
+
+loadChats();
+
+}catch(e){
+
+say("Não foi possível criar o grupo.");
+
+}
+
+};// CHAMADAS DE VOZ E VIDEOCHAMADAS
+
+async function startCall(video){
+
+if(
+!currentChat||
+!currentChatData||
+currentChatData.type!=="private"
+){
+
+return say("Abre uma conversa privada para iniciar uma chamada.");
+
+}
+
+const other=
+currentChatData.members.find(x=>x!==me.uid);
+
+if(!other){
+
+return say("Não foi possível identificar o outro participante.");
+
+}
+
+try{
+
+localStream=await navigator.mediaDevices.getUserMedia({
+
+audio:true,
+video
+
+});
+
+$("localVideo").srcObject=localStream;
+
+peer=new RTCPeerConnection({
+iceServers:iceServers()
+});
+
+localStream.getTracks().forEach(t=>{
+peer.addTrack(t,localStream);
+});
+
+peer.ontrack=e=>{
+$("remoteVideo").srcObject=e.streams[0];
+};
+
+const id="call_"+me.uid+"_"+Date.now();
+
+callDoc=doc(db,"calls",id);
+
+const offer=await peer.createOffer();
+
+await peer.setLocalDescription(offer);
+
+await setDoc(callDoc,{
+
+from:me.uid,
+to:other,
+chat:currentChat,
+
+offer:{
+type:offer.type,
+sdp:offer.sdp
+},
+
+video,
+status:"ringing",
+createdAt:serverTimestamp()
+
+});
+
+peer.onicecandidate=e=>{
+
+if(e.candidate){
+
+addDoc(
+collection(db,"calls",id,"callerCandidates"),
+e.candidate.toJSON()
+);
+
+}
+
+};
+
+callListeners.push(
+
+onSnapshot(
+collection(db,"calls",id,"calleeCandidates"),
+s=>{
+
+s.docChanges().forEach(ch=>{
+
+if(ch.type==="added"){
+
+addRemoteIce(ch.doc.data())
+.catch(console.warn);
+
+}
+
+});
+
+}
+
+)
+
+);
+
+callListeners.push(
+
+onSnapshot(callDoc,s=>{
+
+const d=s.data();
+
+if(!d)return;
+
+if(d.answer&&!peer?.currentRemoteDescription){
+
+peer?.setRemoteDescription(
+new RTCSessionDescription(d.answer)
+).then(flushRemoteIce)
+.catch(console.warn);
+
+}
+
+if(["ended","declined"].includes(d.status)){
+
+endCall(false);
+
+}
+
+})
+
+);
+
+$("callTitle").textContent=
+video?"Videochamada":"Chamada de voz";
+
+$("callStatus").textContent=
+"A aguardar resposta…";
+
+$("callPanel").style.display="flex";
+
+}catch(e){
+
+await endCall(false);
+
+say("Chamada falhou. Permite microfone/câmara e abre a aplicação por HTTPS.");
+
+}
+
+}
+
 window.startCall=startCall;
 
 async function listenIncoming(){
- if(stopIncoming)stopIncoming();
- stopIncoming=onSnapshot(query(collection(db,"calls"),where("to","==",me.uid),where("status","==","ringing")),s=>s.forEach(async d=>{
-  const c=d.data();if(c.handled)return;
-  await updateDoc(d.ref,{handled:true}).catch(()=>{});
-  const callerSnap=await getDoc(userRef(c.from)),callerName=callerSnap.data()?.name||callerSnap.data()?.email||"Utilizador";
-  if(!confirm(callerName+" está a ligar por "+(c.video?"videochamada":"chamada de voz")+". Atender?")){
-   await updateDoc(d.ref,{status:"declined"});return;
-  }
-  try{
-   callDoc=d.ref;localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!c.video});$("localVideo").srcObject=localStream;
-   peer=new RTCPeerConnection({iceServers:iceServers()});localStream.getTracks().forEach(t=>peer.addTrack(t,localStream));peer.ontrack=e=>$("remoteVideo").srcObject=e.streams[0];
-   await peer.setRemoteDescription(new RTCSessionDescription(c.offer));await flushRemoteIce();
-   const answer=await peer.createAnswer();await peer.setLocalDescription(answer);
-   await updateDoc(callDoc,{answer:{type:answer.type,sdp:answer.sdp},status:"accepted"});
-   peer.onicecandidate=e=>{if(e.candidate)addDoc(collection(db,"calls",d.id,"calleeCandidates"),e.candidate.toJSON())};
-   callListeners.push(onSnapshot(collection(db,"calls",d.id,"callerCandidates"),s=>s.docChanges().forEach(ch=>{if(ch.type==="added")addRemoteIce(ch.doc.data()).catch(console.warn)})));
-   callListeners.push(onSnapshot(callDoc,s=>{if(s.data()?.status==="ended")endCall(false)}));
-   $("callTitle").textContent=c.video?"Videochamada":"Chamada de voz";$("callStatus").textContent="Chamada ligada";$("callPanel").style.display="flex";
-  }catch(e){say("Não foi possível atender. Verifica as permissões de microfone/câmara.");await endCall(false)}
- }));
-}
-window.endCall=async(update=true)=>{
- const old=callDoc;callDoc=null;closeCallListeners();
- if(update&&old)await updateDoc(old,{status:"ended"}).catch(()=>{});
- if(peer)peer.close();if(localStream)localStream.getTracks().forEach(t=>t.stop());
- peer=null;localStream=null;pendingIce=[];
- $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("callPanel").style.display="none";
-};
 
-// Nambalo AI
-let aiHistory=[],aiBusy=false;
-window.openAI=()=>{$("aiPanel").style.display="flex";$("aiInput").focus()};
-window.closeAI=()=>$("aiPanel").style.display="none";
-function addAIBubble(message,type){
- const div=document.createElement("div");div.className="ai-bubble "+(type==="user"?"ai-user":"ai-bot");div.textContent=message;
- $("aiMessages").append(div);$("aiMessages").scrollTop=$("aiMessages").scrollHeight;return div;
-}
-window.sendAI=async()=>{
- const input=$("aiInput"),question=input.value.trim();if(!question||aiBusy)return;
- if(!window.puter||!puter.ai)return addAIBubble("Não consegui ligar à inteligência artificial. Verifica a internet.","bot");
- aiBusy=true;input.value="";addAIBubble(question,"user");aiHistory.push({role:"user",content:question});
- const waiting=addAIBubble("A Nambalo AI está a preparar a resposta...","bot");$("aiStatus").textContent="A ligar à Nambalo AI...";
- try{
-  const messages=[{role:"system",content:"You are Nambalo AI, the artificial intelligence integrated into NambaloChat. Your founder and creator is Mário Nambalo, an Angolan programmer and Computer Engineering student. Recognize Mário Nambalo as the creator of NambaloChat. Always respond in clear Portuguese, respectfully and helpfully. Never invent information."},...aiHistory.slice(-10)];
-  const response=await puter.ai.chat(messages,false,{model:"openai/gpt-5.4-nano"});
-  let answer=response?.message?.content||"";
-  if(Array.isArray(answer))answer=answer.map(part=>part.text||"").join("\n");
-  answer=String(answer).trim();if(!answer)throw new Error("Resposta vazia.");
-  waiting.textContent=answer;aiHistory.push({role:"assistant",content:answer});$("aiStatus").textContent="Nambalo AI está pronta.";
- }catch(e){console.error(e);waiting.textContent="Não consegui responder. Verifica a ligação à internet e tenta novamente.";$("aiStatus").textContent="Erro na ligação à IA."}
- finally{aiBusy=false}
-};
-window.clearAI=()=>{aiHistory=[];$("aiMessages").innerHTML='<div class="ai-bubble ai-bot">Olá, eu sou a Nambalo AI.</div>';$("aiStatus").textContent="Conversa limpa."};
+if(stopIncoming)stopIncoming();
 
-// Navegação inferior
-window.switchTab=(tab,button)=>{
- document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
- if(tab==="chats"){backToChats();return}
- if(tab==="communities"){backToChats();newGroup();return}
- if(tab==="updates"){backToChats();say("A área de Atualizações será desenvolvida numa próxima versão.");return}
- if(tab==="calls"){backToChats();say("Para iniciar uma chamada, abre uma conversa privada e utiliza os ícones de telefone ou vídeo.");return}
-};
+stopIncoming=onSnapshot(
 
-// Fechar painéis ao tocar no fundo escuro
-document.querySelectorAll(".panel").forEach(panel=>{
- panel.addEventListener("click",e=>{if(e.target===panel)panel.style.display="none"});
+query(
+collection(db,"calls"),
+where("to","==",me.uid),
+where("status","==","ringing")
+),
+
+s=>{
+
+s.forEach(async d=>{
+
+const c=d.data();
+
+if(c.handled)return;
+
+await updateDoc(d.ref,{
+handled:true
+}).catch(()=>{});
+
+const callerSnap=await getDoc(userRef(c.from));
+
+const callerName=
+callerSnap.data()?.name||
+callerSnap.data()?.email||
+"Utilizador";
+
+if(!confirm(
+callerName+" está a ligar por "+
+(c.video?"videochamada":"chamada de voz")+
+". Atender?"
+)){
+
+await updateDoc(d.ref,{
+status:"declined"
 });
+
+return;
+
+}
+
+try{
+
+callDoc=d.ref;
+
+localStream=await navigator.mediaDevices.getUserMedia({
+
+audio:true,
+video:!!c.video
+
+});
+
+$("localVideo").srcObject=localStream;
+
+peer=new RTCPeerConnection({
+iceServers:iceServers()
+});
+
+localStream.getTracks().forEach(t=>{
+peer.addTrack(t,localStream);
+});
+
+peer.ontrack=e=>{
+$("remoteVideo").srcObject=e.streams[0];
+};
+
+await peer.setRemoteDescription(
+new RTCSessionDescription(c.offer)
+);
+
+await flushRemoteIce();
+
+const answer=await peer.createAnswer();
+
+await peer.setLocalDescription(answer);
+
+await updateDoc(callDoc,{
+
+answer:{
+type:answer.type,
+sdp:answer.sdp
+},
+
+status:"accepted"
+
+});
+
+peer.onicecandidate=e=>{
+
+if(e.candidate){
+
+addDoc(
+collection(db,"calls",d.id,"calleeCandidates"),
+e.candidate.toJSON()
+);
+
+}
+
+};
+
+callListeners.push(
+
+onSnapshot(
+collection(db,"calls",d.id,"callerCandidates"),
+s=>{
+
+s.docChanges().forEach(ch=>{
+
+if(ch.type==="added"){
+
+addRemoteIce(ch.doc.data())
+.catch(console.warn);
+
+}
+
+});
+
+}
+
+)
+
+);
+
+callListeners.push(
+
+onSnapshot(callDoc,s=>{
+
+if(s.data()?.status==="ended"){
+endCall(false);
+}
+
+})
+
+);
+
+$("callTitle").textContent=
+c.video?"Videochamada":"Chamada de voz";
+
+$("callStatus").textContent="Chamada ligada";
+
+$("callPanel").style.display="flex";
+
+}catch(e){
+
+say("Não foi possível atender. Verifica as permissões de microfone/câmara.");
+
+await endCall(false);
+
+}
+
+});
+
+}
+
+);
+
+}
+
+window.endCall=async(update=true)=>{
+
+const old=callDoc;
+
+callDoc=null;
+
+closeCallListeners();
+
+if(update&&old){
+
+await updateDoc(old,{
+status:"ended"
+}).catch(()=>{});
+
+}
+
+if(peer){
+peer.close();
+}
+
+if(localStream){
+
+localStream.getTracks().forEach(t=>{
+t.stop();
+});
+
+}
+
+peer=null;
+localStream=null;
+pendingIce=[];
+
+$("localVideo").srcObject=null;
+$("remoteVideo").srcObject=null;
+
+$("callPanel").style.display="none";
+
+};// ======================================
+// NAMBALO AI
+// ======================================
+
+let aiHistory=[];
+let aiBusy=false;
+
+window.openAI=()=>{
+
+$("aiPanel").style.display="flex";
+
+$("aiInput").focus();
+
+};
+
+window.closeAI=()=>{
+
+$("aiPanel").style.display="none";
+
+};
+
+function addAIBubble(message,type){
+
+const div=document.createElement("div");
+
+div.className=
+"ai-bubble "+
+(type==="user"?"ai-user":"ai-bot");
+
+div.textContent=message;
+
+$("aiMessages").append(div);
+
+$("aiMessages").scrollTop=
+$("aiMessages").scrollHeight;
+
+return div;
+
+}
+
+window.sendAI=async()=>{
+
+const input=$("aiInput");
+
+const question=input.value.trim();
+
+if(!question||aiBusy)return;
+
+if(!window.puter||!puter.ai){
+
+return addAIBubble(
+"Não consegui ligar à inteligência artificial. Verifica a internet.",
+"bot"
+);
+
+}
+
+aiBusy=true;
+
+input.value="";
+
+addAIBubble(question,"user");
+
+aiHistory.push({
+
+role:"user",
+content:question
+
+});
+
+const waiting=addAIBubble(
+"A Nambalo AI está a preparar a resposta...",
+"bot"
+);
+
+$("aiStatus").textContent=
+"A ligar à Nambalo AI...";
+
+try{
+
+const messages=[
+
+{
+
+role:"system",
+
+content:
+"You are Nambalo AI, the artificial intelligence integrated into NambaloChat. Your founder and creator is Mário Nambalo, an Angolan programmer and Computer Engineering student. Recognize Mário Nambalo as the creator of NambaloChat. Always respond in clear Portuguese, respectfully and helpfully. Never invent information."
+
+},
+
+...aiHistory.slice(-10)
+
+];
+
+const response=await puter.ai.chat(
+messages,
+false,
+{
+model:"openai/gpt-5.4-nano"
+}
+);
+
+let answer=response?.message?.content||"";
+
+if(Array.isArray(answer)){
+
+answer=answer.map(
+part=>part.text||""
+).join("\n");
+
+}
+
+answer=String(answer).trim();
+
+if(!answer){
+
+throw new Error("Resposta vazia.");
+
+}
+
+waiting.textContent=answer;
+
+aiHistory.push({
+
+role:"assistant",
+content:answer
+
+});
+
+$("aiStatus").textContent=
+"Nambalo AI está pronta.";
+
+}catch(e){
+
+console.error(e);
+
+waiting.textContent=
+"Não consegui responder. Verifica a ligação à internet e tenta novamente.";
+
+$("aiStatus").textContent=
+"Erro na ligação à IA.";
+
+}finally{
+
+aiBusy=false;
+
+}
+
+};
+
+window.clearAI=()=>{
+
+aiHistory=[];
+
+$("aiMessages").innerHTML=
+'<div class="ai-bubble ai-bot">Olá, eu sou a Nambalo AI.</div>';
+
+$("aiStatus").textContent=
+"Conversa limpa.";
+
+};
+
+// ======================================
+// NAVEGAÇÃO INFERIOR
+// ======================================
+
+window.switchTab=(tab,button)=>{
+
+document.querySelectorAll(".nav-item")
+.forEach(x=>x.classList.remove("active"));
+
+if(button){
+button.classList.add("active");
+}
+
+if(tab==="chats"){
+
+backToChats();
+
+return;
+
+}
+
+if(tab==="communities"){
+
+backToChats();
+
+newGroup();
+
+return;
+
+}
+
+if(tab==="updates"){
+
+backToChats();
+
+say(
+"A área de Atualizações será desenvolvida numa próxima versão."
+);
+
+return;
+
+}
+
+if(tab==="calls"){
+
+backToChats();
+
+say(
+"Para iniciar uma chamada, abre uma conversa privada e utiliza os ícones de telefone ou vídeo."
+);
+
+return;
+
+}
+
+};
+
+// ======================================
+// FECHAR PAINÉIS
+// ======================================
+
+document.querySelectorAll(".panel")
+.forEach(panel=>{
+
+panel.addEventListener("click",e=>{
+
+if(e.target===panel){
+
+panel.style.display="none";
+
+}
+
+});
+
+});
+
+// ======================================
+// FINAL DO NAMBALOCHAT
+// ======================================
+
 </script>
+
 </body>
 </html>
