@@ -21,10 +21,11 @@
 #composer{display:flex;gap:5px;padding:9px;background:var(--panel);align-items:center;border-top:1px solid var(--line);flex-shrink:0}#composer input[type=text],#composer input:not([type]){flex:1;margin:0;min-width:0;border-radius:24px}#composer .icon-btn{width:39px;height:39px;flex:0 0 39px;color:#d7e0e4}#composer .send-btn{background:var(--green);color:#062016;width:40px;height:40px;border-radius:50%;padding:0}#composer .send-btn svg{width:20px;height:20px}
 .bottom-nav{height:76px;flex-shrink:0;display:flex;justify-content:space-around;align-items:center;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.nav-item{background:transparent;color:#9cabb2;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px;font-size:12px;font-weight:500;min-width:65px}.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}.nav-item.active{color:var(--green)}.nav-item.active:after{content:"";height:3px;width:32px;border-radius:3px;background:var(--green);position:absolute;transform:translateY(34px)}
 .ai-float{position:fixed;right:18px;bottom:92px;z-index:4;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0}.ai-float span{font-size:13px;font-weight:700;color:#fff}.ai-orb{width:58px;height:58px;border-radius:50%;background:#20d568;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 18px #0008}.ai-orb-in{width:42px;height:42px;border-radius:50%;background:#2477ee;border:2px solid #72b7ff;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:800}
-.panel{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.box{background:#12212a;border:1px solid var(--line);color:var(--white);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90dvh;overflow:auto}.box h3{margin-top:0}.row{display:flex;gap:8px}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}#callPanel{color:#fff;text-align:center}#callPanel video{width:100%;max-height:30vh;background:#05090c;border-radius:10px}.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.profile-photo-large{width:124px;height:124px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 14px;cursor:pointer}.profile-line{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.profile-line b{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}#messageMenu{position:fixed;z-index:30;display:none;left:50%;top:12px;transform:translateX(-50%);background:#1b2b34;border:1px solid #3b515c;border-radius:16px;padding:7px;box-shadow:0 8px 28px #0009;gap:4px;max-width:96vw;white-space:nowrap}#messageMenu button{background:transparent;color:#fff;padding:9px 10px;font-size:12px;display:flex;align-items:center;gap:5px}#messageMenu button.danger{color:#ff8585}#messageMenu svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}#searchResults{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-15px 0 15px;max-height:220px;overflow:auto}#searchResults .user{min-height:58px}
+.panel{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.box{background:#12212a;border:1px solid var(--line);color:var(--white);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90dvh;overflow:auto}.box h3{margin-top:0}.row{display:flex;gap:8px}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}#callPanel{color:#fff;text-align:center}#callPanel video{width:100%;max-height:30vh;background:#05090c;border-radius:10px}.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.profile-photo-large{width:124px;height:124px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 14px;cursor:pointer}.profile-line{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere} .profile-line b{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}#messageMenu{position:fixed;z-index:30;display:none;left:50%;top:12px;transform:translateX(-50%);background:#1b2b34;border:1px solid #3b515c;border-radius:16px;padding:7px;box-shadow:0 8px 28px #0009;gap:4px;max-width:96vw;white-space:nowrap}#messageMenu button{background:transparent;color:#fff;padding:9px 10px;font-size:12px;display:flex;align-items:center;gap:5px}#messageMenu button.danger{color:#ff8585}#messageMenu svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}#searchResults{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-15px 0 15px;max-height:220px;overflow:auto}#searchResults .user{min-height:58px}
 #aiPanel .box{height:min(78dvh,650px);display:flex;flex-direction:column}#aiMessages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:8px 0}.ai-bubble{max-width:88%;padding:11px 13px;border-radius:14px;background:#1b303b;overflow-wrap:anywhere}.ai-user{align-self:flex-end;background:#075e4b}.ai-bot{align-self:flex-start}#aiComposer{display:flex;gap:7px}#aiComposer input{flex:1;min-width:0}.ai-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}.ai-header strong{color:var(--green)}
-@media(min-width:760px){#layout{max-width:1100px;width:100%;margin:auto}aside{max-width:none;width:390px;border-right:1px solid var(--line)}#main{display:flex!important}#app.chat-open #sidebar{display:block}#app.chat-open #main{display:flex}#backBtn{display:none!important}.bottom-nav{display:none}.ai-float{bottom:24px}}
+@media(min-width:760px){#layout{max-width:1100px;width:100%;margin:auto}aside{max-width:none;width:390px;border-right:1px solid var(--line)}#main{display:flex!important}#app.chat-open #sidebar{display:block}#app.chat-open #main{display:flex}#backBtn{display:none!important}.bottom-nav{display:flex}.ai-float{bottom:92px}}
 @media(max-width:759px){#app:not(.chat-open) #main{display:none}#app.chat-open #sidebar{display:none}#app.chat-open #main{display:flex}#app.chat-open .bottom-nav{display:none}header{height:64px}header strong{font-size:21px}aside{padding-bottom:95px}.msg{max-width:90%}}
+ .chat-open .ai-float{display:none}
 </style>
 </head>
 <body>
@@ -42,10 +43,13 @@
 <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
 </button>
 <strong>Nambalo Chat</strong>
-<button class="icon-btn" aria-label="Perfil" onclick="showProfile()">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg>
+<button class="icon-btn" aria-label="Pesquisar" onclick="document.getElementById('search').focus()">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
 </button>
-<button class="icon-btn" aria-label="Terminar sessão" onclick="logout()">➜</button>
+<label class="icon-btn" aria-label="Abrir câmara" title="Abrir câmara">
+<svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+<input type="file" accept="image/*" capture="environment" hidden onchange="cameraSearchSelected(this)">
+</label>
 </header>
 
 <div id="layout">
@@ -154,7 +158,8 @@
 <div class="box">
 <h3>Definições</h3>
 <button style="width:100%;margin-bottom:8px" onclick="showProfile()">Editar perfil</button>
-<button style="width:100%;background:#52616a;color:white" onclick="closePanel('settingsPanel')">Fechar</button>
+<button style="width:100%;background:#52616a;color:white;margin-bottom:8px" onclick="closePanel('settingsPanel')">Fechar</button>
+<button style="width:100%;background:#b3261e;color:white" onclick="logout()">Terminar sessão</button>
 </div>
 </div>
 
@@ -204,7 +209,8 @@
 <button onclick="messageAction('share')">↗ Partilhar</button>
 <button onclick="messageAction('edit')">✎ Editar</button>
 <button class="danger" onclick="messageAction('delete')">⌫ Eliminar</button>
-</div><script type="module">
+</div><script src="https://js.puter.com/v2/"></script>
+<script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,query,where,onSnapshot,orderBy,updateDoc,deleteDoc,serverTimestamp,arrayUnion,arrayRemove,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -255,7 +261,7 @@ window.register=async()=>{
 window.resetPassword=async()=>{try{await sendPasswordResetEmail(auth,$("email").value.trim());say("Se o e-mail estiver registado, receberás uma mensagem para recuperar a senha.")}catch(e){say("Insere um endereço de e-mail válido.")}};
 window.logout=async()=>{try{await markOffline()}catch(e){console.warn(e)}await endCall(false);await signOut(auth)};
 window.closePanel=id=>$(id).style.display="none";
-window.openSettings=()=>$("settingsPanel").style.display="flex";
+window.openSettings=()=>$("settingsPanel").style.display="flex";                                                                                                                                                                                                    
 
 onAuthStateChanged(auth,async u=>{
  me=u;$("login").style.display=u?"none":"block";$("app").style.display=u?"flex":"none";
@@ -345,7 +351,7 @@ async function openPrivate(uid,name){
  openChat(id,name);
 }
 
-<script src="https://js.puter.com/v2/"></script>window.loadChats=()=>{
+window.loadChats=()=>{
  if(!me)return;if(stopChats)stopChats();
  stopChats=onSnapshot(query(collection(db,"chats"),where("members","array-contains",me.uid)),async snap=>{
   const box=$("chatsList");box.innerHTML="";
@@ -369,8 +375,7 @@ async function openChat(id,name){
  }else{$("chatAvatar").style.display="none";$("chatPresence").textContent="Grupo"}
  stopMessages=onSnapshot(query(collection(db,"chats",id,"messages"),orderBy("createdAt","desc"),limit(300)),async s=>{
   const box=$("messages");box.innerHTML="";
-  for(const d of [...s.docs].reverse()){const m=d.data(),div=document.createElement("div");div.className="msg"+(m.uid===me.uid?" mine":"");div.dataset.messageId=d.id;div.dataset.owner=m.uid===me.uid?"mine":"other";
-   if(m.replyTo){const q=document.createElement("small");q.textContent="↪ "+(m.replyText||"Mensagem respondida");div.append(q,document.createElement("br"))}
+  for(const d of [...s.docs].reverse()){const m=d.data(),div=document.createElement("div");div.className="msg"+(m.uid===me.uid?" mine":"");div.dataset.messageId=d.id;div.dataset.owner=m.uid===me.uid?"mine":"other";   if(m.replyTo){const q=document.createElement("small");q.textContent="↪ "+(m.replyText||"Mensagem respondida");div.append(q,document.createElement("br"))}
    if(m.kind==="text"){const t=document.createElement("span");t.textContent=m.deleted?"Esta mensagem foi eliminada":m.text;div.append(t)}else if(m.kind==="img"||m.kind==="video"||m.kind==="audio"){const el=document.createElement(m.kind==="img"?"img":m.kind);el.src=m.url;if(m.kind!=="img")el.controls=true;div.append(el)}
    const meta=document.createElement("div");meta.className="meta";meta.textContent=(m.edited?"editada · ":"")+(m.time||"")+(m.uid===me.uid?(m.readBy?.length>=(currentChatData?.members?.length||2)?" · ✓✓":" · ✓"):"");div.append(meta);
    div.addEventListener("contextmenu",e=>{e.preventDefault();showMessageMenu(d.id,m,div,e.clientX,e.clientY)});
