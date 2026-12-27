@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#075e54">
+<meta name="theme-color" content="#071117">
 <meta name="description" content="NambaloChat é uma plataforma de comunicação criada por Mário Nambalo. Envia mensagens, partilha fotos e áudios, cria grupos, faz chamadas de voz e vídeo e conversa com a inteligência artificial Nambalo AI.">
 <meta name="author" content="Mário Nambalo">
 <meta property="og:title" content="NambaloChat">
@@ -23,16 +23,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
 input,textarea,select{padding:11px;border:1px solid #ccc;border-radius:8px;width:100%;margin:5px 0;font:inherit}
 #login{max-width:380px;margin:35px auto;background:#fff;padding:22px;border-radius:14px;box-shadow:0 2px 12px #0001}
 #app{display:none;height:100dvh;flex-direction:column}
-header{background:#fff;color:#111b21;box-shadow:0 1px 4px #0001;padding:12px 16px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-header strong{flex:1;font-size:22px;color:#1da851}
+header{background:#071117;color:#fff;box-shadow:0 1px 4px #0005;padding:13px 16px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+header strong{flex:1;font-size:23px;color:#25d366}
 header button{padding:8px 10px;font-size:13px}
-#layout{display:flex;flex:1;min-height:0;background:#fff}
-aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px solid #ddd}
-#main{flex:1;display:flex;flex-direction:column;min-width:0}
-#chatTitle{padding:11px;background:#f6f6f6;font-weight:bold}
-#messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:82%;background:#fff;padding:10px;border-radius:12px;overflow-wrap:anywhere;position:relative;border:1px solid #eee}
-.msg.mine{align-self:flex-end;background:#dcf8c6}
+.top-header .header-actions{display:flex;gap:7px}
+.top-header .header-actions button{background:transparent;color:#fff;font-size:20px}
+#layout{display:flex;flex:1;min-height:0;background:#071117;color:#fff}
+aside{width:100%;background:#071117;color:#fff;overflow:auto;padding:10px 14px;border:0}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;background:#071117;color:#fff}
+#sidebar h4{color:#25d366}
+#search{background:#17232b;color:#fff;border:1px solid #26343b}
+#search::placeholder{color:#aab7bf}
+#chatsList .user,#people .user{color:#fff;border-bottom:1px solid #26343b;padding:13px 8px}
+#chatsList .user:hover,#people .user:hover{background:#14232b}
+#chatsList .small,#people .small{color:#aab7bf}
+#chatTitle{padding:11px;background:#101c24;color:#fff;font-weight:bold}
+#messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#071117}
+.msg{max-width:82%;background:#17252d;color:#fff;padding:10px;border-radius:12px;overflow-wrap:anywhere;position:relative;border:1px solid #26343b}
+.msg.mine{align-self:flex-end;background:#075e43;border-color:#087d59;color:#fff}
 .msg img,.msg video{max-width:260px;width:100%;border-radius:8px}
 .msg audio{max-width:250px;width:100%}
 .meta{font-size:11px;color:#26766b;margin-top:5px;text-align:right}
@@ -40,8 +48,9 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
 .user:hover{background:#e5f5ef}
 .online{color:#16833b;font-size:11px}
 .offline{color:#777;font-size:11px}
-#composer{display:flex;gap:5px;padding:8px;background:#f2f2f2;align-items:center}
-#composer input{flex:1;margin:0;min-width:0}
+#composer{display:flex;gap:5px;padding:8px;background:#101c24;align-items:center}
+#composer input{flex:1;margin:0;min-width:0;background:#17252d;color:#fff;border:1px solid #33434c}
+#composer button{color:#071117}
 .panel{display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:15px}
 .box{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:440px;max-height:90%;overflow:auto;color:#111}
 .row{display:flex;gap:6px}
@@ -54,7 +63,7 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
 .actions button{font-size:11px;padding:6px}
 #typing{font-size:12px;color:#26766b;padding:0 12px 5px}
 #search{width:100%;background:#f0f2f5;border:0;border-radius:24px;padding:12px 16px;font-size:15px}
-#sidebar h4{margin:14px 10px 6px;color:#667781}
+#sidebar h4{margin:14px 10px 6px;color:#9eafb8}
 #chatsList,#people{padding-bottom:12px}
 #backBtn{display:none;background:#777;color:#fff;margin-right:7px}
 #aiPanel .box{height:85vh;display:flex;flex-direction:column}
@@ -66,19 +75,37 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
 #aiComposer input{flex:1;min-width:0}
 #aiStatus{font-size:12px;color:#667781;padding:5px 0}
 @media(max-width:650px){
- #layout{position:relative}
- aside{width:100%;padding:8px}
+ #layout{position:relative;min-height:0}
+ aside{width:100%;padding:8px 10px}
  #main{display:none;width:100%}
  #app.chat-open #sidebar{display:none}
  #app.chat-open #main{display:flex}
+ #app.chat-open #bottomNav{display:none}
  #backBtn{display:inline-block}
  header{font-size:12px}
  header button{padding:7px 5px;font-size:11px}
  #composer{gap:3px}
  #composer button{padding:8px 6px}
  .msg{max-width:92%}
- .user{font-size:13px;padding:9px 5px}
+ .user{font-size:13px;padding:9px 5px}}
+.ai-shortcut{display:flex;align-items:center;gap:12px;padding:12px;margin:14px 2px 9px;border:1px solid #087f70;border-radius:16px;background:linear-gradient(110deg,#102c31,#111c2a);color:#fff;cursor:pointer}
+.ai-icon{font-size:31px}
+.ai-description{flex:1;display:flex;flex-direction:column;gap:4px}
+.ai-description small{font-size:11px;color:#bdc9d0}
+.new-chat-button{width:100%;padding:15px;margin:5px 0 12px;border-radius:28px;background:#00c853;color:#fff;font-size:16px;font-weight:bold}
+#bottomNav{display:flex;align-items:center;justify-content:space-around;gap:2px;background:#071117;border-top:1px solid #26343b;padding:7px 2px max(7px,env(safe-area-inset-bottom));flex-shrink:0;z-index:20}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;color:#c6d0d5;border-radius:0;padding:7px 2px;font-size:12px}
+.nav-item span{font-size:22px;line-height:1.2}
+.nav-item.active{color:#25d366;font-weight:bold}
+.nav-item.active:after{content:"";width:75%;height:3px;background:#25d366;border-radius:5px;margin-top:2px}
+#app.chat-open #bottomNav{display:none}
+@media(min-width:651px){
+ #layout{flex-direction:row}
+ aside{width:360px;border-right:1px solid #26343b}
+ #bottomNav{width:100%}
 }
+#search{background:#17232b!important;color:#fff!important;border:1px solid #26343b!important}
+#search::placeholder{color:#aab7bf}
 </style>
 
 <!-- SEO DO NAMbALOCHAT -->
@@ -117,7 +144,7 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
 
 <section id="login">
  <h2 style="color:#1da851">NambaloChat 💬</h2>
- 
+
 <div class="nambalo-intro">
   <h3>Comunicação e inteligência artificial numa só plataforma.</h3>
 
@@ -162,12 +189,12 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
 </section>
 
 <section id="app">
- <header>
-  <strong id="greeting">NambaloChat</strong>
-  <button onclick="openAI()">🤖 Nambalo AI</button>
-  <button onclick="showProfile()">👤 Perfil</button>
-  <button onclick="newGroup()">👥 Grupo</button>
-  <button onclick="logout()">Sair</button>
+ <header class="top-header">
+  <strong id="greeting">NambaloChat 💬</strong>
+  <div class="header-actions">
+   <button onclick="showProfile()" title="Perfil">👤</button>
+   <button onclick="logout()" title="Sair">⋮</button>
+  </div>
  </header>
 
  <div id="layout">
@@ -179,6 +206,16 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
    <h4>Pessoas</h4>
    <div id="people"></div>
    <button style="width:100%;margin-top:8px" onclick="loadChats()">Atualizar conversas</button>
+
+   <div class="ai-shortcut" onclick="openAI()" role="button" tabindex="0"
+        onkeydown="if(event.key==='Enter'||event.key===' '){openAI()}">
+    <div class="ai-icon">🤖</div>
+    <div class="ai-description">
+     <strong>Falar com a Nambalo AI ✓</strong>
+     <small>Faça perguntas e converse comigo!</small>
+    </div>
+    <span>❯</span>
+   </div>   <button class="new-chat-button" onclick="startNewChat()">💬 Iniciar conversa</button>
   </aside>
 
   <div id="main">
@@ -201,6 +238,21 @@ aside{width:300px;background:#fff;overflow:auto;padding:10px;border-right:1px so
    </div>
   </div>
  </div>
+
+ <nav id="bottomNav" aria-label="Navegação principal">
+  <button class="nav-item active" onclick="switchTab('chats',this)">
+   <span>💬</span>Conversas
+  </button>
+  <button class="nav-item" onclick="switchTab('updates',this)">
+   <span>◉</span>Atualizações
+  </button>
+  <button class="nav-item" onclick="switchTab('communities',this)">
+   <span>👥</span>Comunidades
+  </button>
+  <button class="nav-item" onclick="switchTab('calls',this)">
+   <span>📞</span>Chamadas
+  </button>
+ </nav>
 </section>
 
 <div class="panel" id="profilePanel">
@@ -297,8 +349,7 @@ let stopPresence=[];
 let stopTyping=null;
 let stopIncoming=null;
 let stopChatPresence=null;
-let presenceRef=null;
-let peer=null;
+let presenceRef=null;let peer=null;
 let localStream=null;
 let callDoc=null;
 let callListeners=[];
@@ -511,8 +562,7 @@ window.saveProfile=async()=>{
   const [users,meSnap]=await Promise.all([
    getDocs(collection(db,"users")),
    getDoc(userRef(me.uid))
-  ]);
-  const blocked=meSnap.data()?.blocked||[];
+  ]);  const blocked=meSnap.data()?.blocked||[];
 
   for(const d of users.docs){
    const u=d.data();
@@ -876,8 +926,7 @@ async function editMessage(id,old){
  try{
   if(currentChatData?.type==="legacy"){
    await updateDoc(doc(db,"mensagens",id),{
-    texto:next.trim(),
-    editada:true
+    texto:next.trim(),    editada:true
    });
   }else{
    await updateDoc(doc(db,"chats",currentChat,"messages",id),{
@@ -1100,9 +1149,7 @@ window.toggleRecording=async()=>{
  const active=$("text").value.trim().length>0;
 
  set(r,{typing:active,at:Date.now()}).catch(()=>{});
- clearTimeout(typingTimer);
-
- if(active){
+ clearTimeout(typingTimer); if(active){
   onDisconnect(r).set({typing:false,at:rtdbTimestamp()}).catch(()=>{});
   typingTimer=setTimeout(()=>{
    set(r,{typing:false,at:Date.now()}).catch(()=>{});
@@ -1320,9 +1367,7 @@ async function listenIncoming(){
        }
       });
      })
-    );
-
-    callListeners.push(
+    );    callListeners.push(
      onSnapshot(callDoc,s=>{
       if(s.data()?.status==="ended")endCall(false);
      })
@@ -1424,7 +1469,7 @@ window.sendAI = async () => {
       {
         role: "system",
         content:
-          
+
 " You are Nambalo AI, the artificial intelligence integrated into NambaloChat. " +
 "Your founder, creator, and original author is Mário Nambalo, a 25-year-old Angolan young man. " +
 "He is a first-year university student studying Computer Engineering in Angola. " +
@@ -1489,6 +1534,48 @@ window.clearAI = () => {
 };
 
 
-</script>
+
+/* Navegação inferior da interface */
+window.startNewChat = () => {
+  const search = $("search");
+  if (search) {
+    search.focus();
+    search.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  $("app").classList.remove("chat-open");
+};
+
+window.switchTab = (tab, button) => {
+  document.querySelectorAll("#bottomNav .nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+  if (button) button.classList.add("active");
+
+  if (tab === "chats") {
+    backToChats();
+    return;
+  }
+
+  if (tab === "communities") {
+    backToChats();
+    newGroup();
+    return;
+  }
+
+  if (tab === "updates") {
+    backToChats();
+    say("A área de Atualizações ainda será desenvolvida. As conversas e os dados atuais continuam preservados.");
+    return;
+  }
+
+  if (tab === "calls") {
+    if (currentChat && currentChatData && currentChatData.type === "private") {
+      say("Para iniciar uma chamada, abre a conversa e escolhe o ícone de telefone ou vídeo.");
+    } else {
+      backToChats();
+      say("Abre uma conversa privada para iniciar uma chamada de voz ou vídeo.");
+    }
+  }
+};</script>
 </body>
 </html>
