@@ -6679,6 +6679,31 @@ setInterval(function(){
   };
   document.body.appendChild(btn);
 })();
+            </script><script>
+(function(){
+  var frases = ["bem-vindo ao nambalochat","supabase ligado",
+                "ligado a","publicações carregadas"];
+  function limpar(){
+    document.querySelectorAll("body *").forEach(function(el){
+      if(el.children.length) return;
+      var t = (el.textContent||"").trim().toLowerCase();
+      for(var i=0;i<frases.length;i++){
+        if(t.indexOf(frases[i]) > -1){
+          var caixa = el;
+          for(var j=0;j<4 && caixa.parentElement;j++){
+            var s = getComputedStyle(caixa);
+            if(s.position==="fixed" || s.position==="absolute") break;
+            caixa = caixa.parentElement;
+          }
+          caixa.style.display = "none";
+        }
+      }
+    });
+  }
+  new MutationObserver(limpar).observe(document.body,
+    {childList:true, subtree:true});
+  limpar();
+})();
             </script></body>
 </html>
 
