@@ -2176,7 +2176,16 @@ commentBtn.addEventListener("click", async function () {
 });
 
 actions.append(likeBtn, commentBtn);
-Promise.resolve().then(function () { card.appendChild(actions); });card.appendChild(actions);
+Promise.resolve().then(function () { card.appendChild(actions); });card.appendChild(actions);const commentList = el("div", "ncx-comment-list");
+Promise.resolve().then(function () { card.appendChild(commentList); });
+sb.from("comments").select("content, created_at")
+  .eq("post_id", post.id)
+  .order("created_at", { ascending: true })
+  .then(function (r) {
+    (r.data || []).forEach(function (c) {
+      commentList.appendChild(el("div", "ncx-comment", "💬 " + c.content));
+    });
+  });
       }
 
       card.append(head, el("p", "ncx-post-content", post.content));
