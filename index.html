@@ -2137,9 +2137,9 @@ window.addEventListener("load", function () {
           NCX.renderFeed();
         });
         head.appendChild(del);
-        const actions = o("div", "ncx-post-actions");
-const likeBtn = o("button", "", "❤ 0");
-const commentBtn = o("button", "", "💬 0");
+        const actions = el("div", "ncx-post-actions");
+const likeBtn = el("button", "ncx-btn", "❤ 0");
+const commentBtn = el("button", "ncx-btn", "💬 0");
 likeBtn.type = "button";
 commentBtn.type = "button";
 
