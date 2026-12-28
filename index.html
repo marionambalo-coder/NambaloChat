@@ -6501,7 +6501,33 @@ NCX.finalizeApplication();
 })();
 </script>
 
-</body>
+<script>
+window.NCX_SUPABASE_URL = "https://cbcciudivwxjawvvnzlp.supabase.co";
+window.NCX_SUPABASE_KEY = "sb_publishable__IJE8bsioa0p_uD_ITeoVQ_7D6AhjOU";
+window.ncxDb = async function (path, options) {
+  options = options || {};
+  const r = await fetch(window.NCX_SUPABASE_URL + "/rest/v1/" + path, {
+    method: options.method || "GET",
+    headers: {
+      "apikey": window.NCX_SUPABASE_KEY,
+      "Authorization": "Bearer " + window.NCX_SUPABASE_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.status === 204 ? null : r.json();
+};
+window.addEventListener("load", async function () {
+  try {
+    const posts = await window.ncxDb("posts?select=*&order=created_at.desc");
+    if (window.NCX && NCX.toast) NCX.toast("Supabase ligado: " + posts.length + " publicações", "success");
+  } catch (e) {
+    if (window.NCX && NCX.toast) NCX.toast("Erro Supabase: " + e.message, "error");
+  }
+});
+    </script></body>
 </html>
 
 
