@@ -6574,7 +6574,37 @@ window.addEventListener("load", async function () {
   window.addEventListener("load", function(){ setTimeout(syncPosts,1000); });
   setInterval(syncPosts, 20000);
 })();
-    </script></body>
+    </script><script>
+(function(){
+  var orig = window.ncxDb;
+  if(!orig) return;
+  window.ncxDb = async function(path, options){
+    if(options && options.method === "POST" && path === "posts" &&
+       options.body && options.body.author){
+      return [];
+    }
+    var data = await orig(path, options);
+    if(path.indexOf("posts?select=*") === 0 && Array.isArray(data)){
+      try{
+        var profs = await orig("profiles?select=id,name");
+        var names = {};
+        profs.forEach(function(p){ names[p.id] = p.name; });
+        data.forEach(function(r){ r.author = names[r.author_id] || "Utilizador"; });
+      }catch(e){}
+      var seen = [];
+      data = data.filter(function(r){
+        var dup = seen.some(function(s){
+          return s.author_id === r.author_id && s.content === r.content &&
+            Math.abs(Date.parse(s.created_at) - Date.parse(r.created_at)) < 600000;
+        });
+        if(!dup) seen.push(r);
+        return !dup;
+      });
+    }
+    return data;
+  };
+})();
+            </script></body>
 </html>
 
 
