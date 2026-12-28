@@ -6604,6 +6604,32 @@ window.addEventListener("load", async function () {
     return data;
   };
 })();
+            </script><script>
+setInterval(function(){
+  var els = Array.prototype.slice.call(
+    document.querySelectorAll("article, div, li"));
+  var cards = els.filter(function(el){
+    var t = el.innerText || "";
+    return t.indexOf("Gostar") > -1 &&
+           t.indexOf("Comentar") > -1 &&
+           t.indexOf("Partilhar") > -1 &&
+           t.length < 600;
+  });
+  cards = cards.filter(function(el){
+    return !cards.some(function(o){
+      return o !== el && el.contains(o);
+    });
+  });
+  var seen = {};
+  cards.forEach(function(el){
+    var lines = (el.innerText || "").split("\n")
+      .map(function(s){ return s.trim(); })
+      .filter(Boolean);
+    var key = lines.slice(0, 4).join("|");
+    if(seen[key]){ el.remove(); }
+    else { seen[key] = true; }
+  });
+}, 800);
             </script></body>
 </html>
 
