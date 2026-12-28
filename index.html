@@ -6681,7 +6681,301 @@ setInterval(function(){
 })();
             </script><script>
 
-            </script></body>
+            </script>
+<script>
+(function(){
+  var origFetch = window.fetch;
+  window.fetch = function(url, options){
+    try{
+      var u = new URL(url, location.href);
+      if(u.pathname.indexOf("/auth/v1/") > -1){
+        u.searchParams.set("redirect_to",
+          "https://marionambalo-coder.github.io/NambaloChat/");
+        url = u.toString();
+      }
+    }catch(e){}
+    return origFetch(url, options);
+  };
+  document.documentElement.style.opacity = "0";
+  setTimeout(function(){
+    document.documentElement.style.transition = "opacity .25s";
+    document.documentElement.style.opacity = "1";
+  }, 500);
+  function avisoPublicado(){
+    var d = document.createElement("div");
+    d.textContent = "Publicado";
+    d.style.cssText = "position:fixed;bottom:90px;left:50%;" +
+      "transform:translateX(-50%);z-index:2147483647;background:#1f2c34;" +
+      "color:#fff;padding:8px 18px;border-radius:20px;font-size:14px;" +
+      "font-family:sans-serif";
+    document.body.appendChild(d);
+    setTimeout(function(){ d.remove(); }, 1800);
+  }
+  var frases = ["bem-vindo ao nambalochat","supabase ligado",
+    "ligado a","publicações carregadas","publicada com sucesso",
+    "publicado com sucesso"];
+  var jaAvisou = 0;
+  function tratarAvisos(){
+    document.querySelectorAll("body *").forEach(function(el){
+      if(el.children.length) return;
+      var t = (el.textContent||"").trim().toLowerCase();
+      for(var i=0;i<frases.length;i++){
+        if(t.indexOf(frases[i]) === -1) continue;
+        var caixa = el;
+        for(var j=0;j<5 && caixa.parentElement;j++){
+          var r = caixa.getBoundingClientRect();
+          var s = getComputedStyle(caixa);
+          if(s.position==="fixed" && r.height>0 && r.height<140 &&
+             r.width<window.innerWidth){
+            caixa.style.display = "none";
+            if(frases[i].indexOf("sucesso")>-1 &&
+               Date.now()-jaAvisou>3000){
+              jaAvisou = Date.now(); avisoPublicado();
+            }
+            break;
+          }
+          caixa = caixa.parentElement;
+        }
+      }
+    });
+  }
+  function tirarDuplicadas(){
+    var vistos = {};
+    document.querySelectorAll("[data-id],[data-post-id]")
+      .forEach(function(el){
+        var id = el.getAttribute("data-post-id") ||
+                 el.getAttribute("data-id");
+        if(!id) return;
+        if(vistos[id]) el.style.display = "none";
+        else vistos[id] = true;
+      });
+  }
+  function tudo(){ tratarAvisos(); tirarDuplicadas(); }
+  new MutationObserver(tudo).observe(document.body,
+    {childList:true, subtree:true});
+  tudo();
+})();
+</script>
+<script>
+(function(){
+  var hist=[];
+  try{hist=JSON.parse(localStorage.getItem("nambalo_ai_hist")||"[]");}
+  catch(e){}
+  function guardar(){
+    localStorage.setItem("nambalo_ai_hist",JSON.stringify(hist));
+  }
+  var ico={
+    voltar:"<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#e9edef' stroke-width='2'><path d='M19 12H5M12 19l-7-7 7-7'/></svg>",
+    emoji:"<svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='#8696a0' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8'/><circle cx='9' cy='9.5' r='.6' fill='#8696a0'/><circle cx='15' cy='9.5' r='.6' fill='#8696a0'/></svg>",
+    clip:"<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#8696a0' stroke-width='1.8'><path d='M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.85 1.85 0 0 1-2.6-2.6L14.5 8.7'/></svg>",
+    camera:"<svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='#8696a0' stroke-width='1.8'><path d='M4 8h3l2-3h6l2 3h3v11H4z'/><circle cx='12' cy='13' r='3.5'/></svg>",
+    mic:"<svg width='24' height='24' viewBox='0 0 24 24' fill='#111b21'><path d='M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3z'/><path d='M19 11a7 7 0 0 1-14 0H3a9 9 0 0 0 8 8.9V22h2v-2.1A9 9 0 0 0 21 11z'/></svg>",
+    enviar:"<svg width='22' height='22' viewBox='0 0 24 24' fill='#fff'><path d='M3 20v-6l8-2-8-2V4l19 8z'/></svg>"
+  };
+  var tela=document.createElement("div");
+  tela.style.cssText="position:fixed;inset:0;z-index:2147483646;"+
+    "background:#0b141a;display:none;flex-direction:column;"+
+    "font-family:sans-serif";
+  tela.innerHTML=
+    "<div style='display:flex;align-items:center;gap:12px;"+
+    "padding:10px 14px;background:#1f2c34'>"+
+    "<span id='ai-voltar' style='cursor:pointer'>"+ico.voltar+"</span>"+
+    "<div style='width:42px;height:42px;border-radius:50%;"+
+    "background:linear-gradient(135deg,#00a884,#53bdeb);color:#fff;"+
+    "display:flex;align-items:center;justify-content:center;"+
+    "font-size:20px'>✦</div>"+
+    "<div><div style='color:#e9edef;font-size:16px'>"+
+    "Assistente inteligente</div>"+
+    "<div style='color:#8696a0;font-size:13px'>Nambalo AI · online"+
+    "</div></div></div>"+
+    "<div id='ai-msgs' style='flex:1;overflow-y:auto;padding:16px;"+
+    "display:flex;flex-direction:column;gap:8px'></div>"+
+    "<div style='display:flex;align-items:center;gap:8px;padding:8px'>"+
+    "<div style='flex:1;display:flex;align-items:center;gap:10px;"+
+    "background:#1f2c34;border-radius:28px;padding:6px 14px'>"+
+    "<span id='ai-emoji' style='cursor:pointer'>"+ico.emoji+"</span>"+
+    "<input id='ai-texto' placeholder='Mensagem' style='flex:1;"+
+    "background:none;border:none;outline:none;color:#e9edef;"+
+    "font-size:16px;padding:8px 0;min-width:0'>"+
+    "<span id='ai-clip' style='cursor:pointer'>"+ico.clip+"</span>"+
+    "<span id='ai-camera' style='cursor:pointer'>"+ico.camera+"</span>"+
+    "</div>"+
+    "<button id='ai-acao' style='width:52px;height:52px;"+
+    "border-radius:50%;border:none;background:#fff;display:flex;"+
+    "align-items:center;justify-content:center'>"+ico.mic+"</button>"+
+    "</div>"+
+    "<input type='file' id='ai-foto' accept='image/*' "+
+    "capture='environment' style='display:none'>"+
+    "<input type='file' id='ai-ficheiro' style='display:none'>";
+  document.body.appendChild(tela);
+  var msgs=tela.querySelector("#ai-msgs"),
+      texto=tela.querySelector("#ai-texto"),
+      acao=tela.querySelector("#ai-acao");
+  function bolha(m){
+    var d=document.createElement("div");
+    d.style.cssText="max-width:78%;padding:8px 12px;"+
+      "border-radius:10px;color:#e9edef;font-size:15px;"+
+      "white-space:pre-wrap;"+(m.eu?
+      "align-self:flex-end;background:#005c4b":
+      "align-self:flex-start;background:#1f2c34");
+    if(m.foto){
+      var img=document.createElement("img");
+      img.src=m.foto;
+      img.style.cssText="max-width:100%;border-radius:8px";
+      d.appendChild(img);
+    }else if(m.audio){
+      var au=document.createElement("audio");
+      au.controls=true;au.src=m.audio;d.appendChild(au);
+    }else d.textContent=m.texto;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
+  hist.forEach(bolha);
+  if(!hist.length)
+    bolha({texto:"Olá! Sou a Nambalo AI. Como posso ajudar?"});
+  function responder(){
+    setTimeout(function(){
+      var m={texto:"Recebi a tua mensagem."};
+      hist.push(m);guardar();bolha(m);
+    },800);
+  }
+  function enviarTexto(){
+    var t=texto.value.trim();if(!t)return;
+    var m={eu:true,texto:t};
+    hist.push(m);guardar();bolha(m);
+    texto.value="";acao.innerHTML=ico.mic;
+    acao.style.background="#fff";responder();
+  }
+  texto.oninput=function(){
+    if(texto.value.trim()){
+      acao.innerHTML=ico.enviar;acao.style.background="#00a884";
+    }else{acao.innerHTML=ico.mic;acao.style.background="#fff";}
+  };
+  texto.onkeydown=function(e){
+    if(e.key==="Enter")enviarTexto();
+  };
+  var gravador=null,partes=[];
+  acao.onclick=function(){
+    if(texto.value.trim()){enviarTexto();return;}
+    if(gravador&&gravador.state==="recording"){
+      gravador.stop();return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true})
+    .then(function(s){
+      gravador=new MediaRecorder(s);partes=[];
+      gravador.ondataavailable=function(e){partes.push(e.data);};
+      gravador.onstop=function(){
+        s.getTracks().forEach(function(t){t.stop();});
+        bolha({eu:true,audio:URL.createObjectURL(
+          new Blob(partes,{type:"audio/webm"}))});
+        responder();
+      };
+      gravador.start();
+    }).catch(function(){
+      alert("Sem permissão para o microfone.");
+    });
+  };
+  var foto=tela.querySelector("#ai-foto"),
+      ficheiro=tela.querySelector("#ai-ficheiro");
+  tela.querySelector("#ai-camera").onclick=function(){foto.click();};
+  tela.querySelector("#ai-clip").onclick=function(){
+    ficheiro.click();
+  };
+  tela.querySelector("#ai-emoji").onclick=function(){
+    texto.value+="😊";texto.focus();texto.oninput();
+  };
+  foto.onchange=function(){
+    var f=foto.files[0];if(!f)return;
+    var leitor=new FileReader();
+    leitor.onload=function(){
+      bolha({eu:true,foto:leitor.result});responder();
+    };
+    leitor.readAsDataURL(f);
+  };
+  ficheiro.onchange=function(){
+    var f=ficheiro.files[0];if(!f)return;
+    var m={eu:true,texto:"📎 "+f.name};
+    hist.push(m);guardar();bolha(m);responder();
+  };
+  tela.querySelector("#ai-voltar").onclick=function(){
+    tela.style.display="none";
+  };
+  var iaOriginal=null;
+  function arrumarIA(){
+    if(document.getElementById("nambalo-ai-linha"))return;
+    var alvo=null,historias=null;
+    document.querySelectorAll("body *").forEach(function(el){
+      if(el.children.length)return;
+      var t=(el.textContent||"").trim();
+      if(t==="A tua história")historias=el;
+      if(/assistente inteligente|nambalo ai/i.test(t)&&!alvo&&
+         !tela.contains(el))alvo=el;
+    });
+    if(!historias||!alvo)return;
+    var bloco=alvo;
+    for(var j=0;j<6&&bloco.parentElement;j++){
+      if(bloco.getBoundingClientRect().height>60)break;
+      bloco=bloco.parentElement;
+    }
+    iaOriginal=bloco;bloco.style.display="none";
+    var fila=historias;
+    for(var k=0;k<5&&fila.parentElement;k++){
+      if(fila.getBoundingClientRect().width>
+         window.innerWidth*0.8)break;
+      fila=fila.parentElement;
+    }
+    var linha=document.createElement("div");
+    linha.id="nambalo-ai-linha";
+    linha.style.cssText="display:flex;align-items:center;gap:12px;"+
+      "padding:10px 16px;cursor:pointer;font-family:sans-serif";
+    linha.innerHTML=
+      "<div style='width:56px;height:56px;border-radius:50%;"+
+      "background:linear-gradient(135deg,#00a884,#53bdeb);color:#fff;"+
+      "display:flex;align-items:center;justify-content:center;"+
+      "font-size:26px'>✦</div>"+
+      "<div><div style='color:#e9edef;font-size:16px'>"+
+      "Assistente inteligente</div>"+
+      "<div style='color:#8696a0;font-size:14px'>Nambalo AI</div></div>";
+    linha.onclick=function(){
+      tela.style.display="flex";
+      msgs.scrollTop=msgs.scrollHeight;
+    };
+    fila.parentNode.insertBefore(linha,fila.nextSibling);
+  }
+  new MutationObserver(arrumarIA).observe(document.body,
+    {childList:true,subtree:true});
+  arrumarIA();
+})();
+      </script>
+<script>
+(function(){
+var lista=document.createElement("div");
+lista.style.cssText="position:fixed;top:56px;right:10px;z-index:99999;background:#233138;border-radius:12px;padding:6px 0;display:none;min-width:190px;font-family:sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)";
+lista.innerHTML="<div id='m-atualizar' style='padding:12px 18px;color:#e9edef;font-size:15px'>Atualizar</div><div id='m-sair' style='padding:12px 18px;color:#f15c6d;font-size:15px'>Terminar sessão</div>";
+document.body.appendChild(lista);
+var btn=document.createElement("button");
+btn.textContent="☰";
+btn.style.cssText="position:fixed;top:10px;right:10px;z-index:99998;width:42px;height:42px;border-radius:50%;border:none;background:#1f2c34;color:#fff;font-size:20px";
+btn.onclick=function(e){e.stopPropagation();lista.style.display=lista.style.display==="none"?"block":"none";};
+document.body.appendChild(btn);
+document.addEventListener("click",function(){lista.style.display="none";});
+lista.querySelector("#m-atualizar").onclick=function(){location.reload();};
+lista.querySelector("#m-sair").onclick=function(){if(confirm("Terminar sessão?")){localStorage.clear();sessionStorage.clear();location.reload();}};
+function arrumarComentarios(){
+document.querySelectorAll("textarea,input").forEach(function(el){
+var p=(el.placeholder||"").toLowerCase();
+if(p.indexOf("coment")>-1){el.style.height="42px";el.style.borderRadius="24px";el.style.padding="10px 16px";el.style.resize="none";}
+});
+var grupos={};
+document.querySelectorAll("[class*='comment'],[class*='coment']").forEach(function(el){
+var pai=el.parentElement;if(!pai)return;
+grupos[pai]=(grupos[pai]||0)+1;
+if(grupos[pai]>2)el.style.display="none";
+});
+}
+new MutationObserver(arrumarComentarios).observe(document.body,{childList:true,subtree:true});
+arrumarComentarios();
+})();
+             </script></body>
 </html>
 
 
