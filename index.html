@@ -1,1005 +1,3128 @@
-
 <!DOCTYPE html>
 <html lang="pt-AO">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06101b">
-
-<title>NambaloChat — Conecta. Partilha. Cresce.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="NambaloChat — Conecta, partilha, conversa e cresce.">
+<title>NambaloChat</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --bg:#06101b;
-  --surface:#0b1928;
-  --card:#102238;
-  --green:#00e69a;
-  --blue:#278cff;
-  --white:#f5f9ff;
-  --muted:#91a6bb;
-  --border:rgba(255,255,255,.09);
+:root{
+  --bg:#101114;
+  --surface:#18191d;
+  --surface2:#202126;
+  --border:#303137;
+  --text:#f5f5f7;
+  --muted:#92939b;
+  --accent:#0095f6;
+  --green:#00d68f;
+  --danger:#ed4956;
+  --radius:14px;
 }
 
-* {
+*{
   box-sizing:border-box;
   margin:0;
   padding:0;
 }
 
-body {
+html{
   background:var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-  min-height:100vh;
+  color:var(--text);
+  scroll-behavior:smooth;
+  -webkit-tap-highlight-color:transparent;
 }
 
-button,input,textarea {
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  font-size:14px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,input,textarea,select{
   font:inherit;
 }
 
-button {
+button{
+  color:inherit;
   cursor:pointer;
+  border:0;
+  background:none;
 }
 
-[hidden] {
+input,textarea,select{
+  color:var(--text);
+}
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+[hidden]{
   display:none!important;
 }
 
-#authScreen {
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
+/* ÍCONES DESENHADOS */
+
+.icon{
+  width:25px;
+  height:25px;
+  display:inline-flex;
   align-items:center;
-  padding:20px;
+  justify-content:center;
+  flex-shrink:0;
 }
 
-.auth-card {
+.icon svg{
   width:100%;
-  max-width:430px;
-  padding:30px 24px;
-  background:var(--surface);
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* AUTENTICAÇÃO */
+
+#authScreen{
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:#101114;
+}
+
+.auth-card{
+  width:100%;
+  max-width:390px;
+  padding:32px 24px;
   border:1px solid var(--border);
-  border-radius:24px;
+  border-radius:20px;
+  background:var(--surface);
 }
 
-.logo {
-  text-align:center;
-  font-size:27px;
-  font-weight:900;
-  margin-bottom:28px;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:center;
+  margin-bottom:32px;
 }
 
-.logo span {
-  color:var(--green);
+.brand-logo{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#0095f6,#00d68f);
+  color:white;
+  font-size:23px;
+  font-weight:800;
 }
 
-.auth-title {
+.brand-name{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.auth-title{
   text-align:center;
   font-size:22px;
-  margin-bottom:10px;
+  font-weight:700;
+  margin-bottom:9px;
 }
 
-.auth-description {
-  color:var(--muted);
+.auth-subtitle{
   text-align:center;
+  color:var(--muted);
   line-height:1.6;
   margin-bottom:25px;
 }
 
-.field {
-  margin-bottom:16px;
-}
-
-.field label {
-  display:block;
-  font-size:12px;
-  margin-bottom:8px;
-  font-weight:700;
-}
-
-.field input {
+.auth-field{
   width:100%;
   height:49px;
-  padding:12px;
-  background:#071421;
+  padding:0 15px;
+  background:var(--surface2);
   border:1px solid var(--border);
-  border-radius:12px;
-  color:white;
+  border-radius:11px;
+  margin-bottom:12px;
+  outline:none;
 }
 
-.primary-button {
+.auth-field:focus{
+  border-color:var(--accent);
+}
+
+.auth-button{
   width:100%;
-  min-height:49px;
-  border:0;
-  border-radius:12px;
-  background:var(--green);
-  color:#03170e;
-  font-weight:900;
+  height:48px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  border-radius:11px;
+  margin-top:8px;
 }
 
-.primary-button:disabled {
-  opacity:.5;
-}
-
-.auth-message {
-  min-height:20px;
-  margin:12px 0;
-  color:var(--green);
-  font-size:12px;
-  text-align:center;
-}
-
-.auth-links {
+.auth-links{
   display:flex;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:20px;
-  font-size:12px;
+  flex-direction:column;
+  gap:17px;
+  text-align:center;
+  margin-top:22px;
+  color:var(--muted);
 }
 
-.auth-links button {
-  background:none;
-  border:0;
-  color:var(--green);
+.auth-links button{
+  color:var(--accent);
 }
 
-#app {
-  min-height:100vh;
+.auth-message{
+  color:var(--muted);
+  text-align:center;
+  line-height:1.5;
+  margin-top:14px;
 }
 
-.app-header {
+/* APLICAÇÃO PRINCIPAL */
+
+#app{
+  display:none;
+  min-height:100dvh;
+}
+
+#app.active{
+  display:block;
+}
+
+.app-header{
+  height:62px;
   position:sticky;
   top:0;
-  z-index:20;
-  padding:16px;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
+  z-index:100;
   display:flex;
+  align-items:center;
   justify-content:space-between;
+  padding:0 16px;
+  background:rgba(16,17,20,.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+
+.header-brand{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.8px;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:19px;
+}
+
+.header-button{
+  width:29px;
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CONTEÚDO */
+
+.app-layout{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,650px) 300px;
+  justify-content:center;
+  gap:35px;
+  padding:24px 16px 100px;
+}
+
+.main-feed{
+  width:100%;
+  min-width:0;
+}
+
+.side-panel{
+  position:sticky;
+  top:85px;
+  height:max-content;
+}
+
+/* HISTÓRIAS */
+
+.stories{
+  display:flex;
+  gap:17px;
+  overflow-x:auto;
+  padding:12px 3px 20px;
+  scrollbar-width:none;
+}
+
+.stories::-webkit-scrollbar{
+  display:none;
+}
+
+.story{
+  width:67px;
+  flex-shrink:0;
+  text-align:center;
+  cursor:pointer;
+}
+
+.story-ring{
+  width:65px;
+  height:65px;
+  padding:3px;
+  border-radius:50%;
+  background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+.story-avatar{
+  width:100%;
+  height:100%;
+  border:3px solid var(--bg);
+  border-radius:50%;
+  background:var(--surface2);
+  overflow:hidden;
+}
+
+.story-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.story-name{
+  display:block;
+  font-size:11px;
+  margin-top:7px;
+  color:#c9c9ce;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ASSISTENTE INTELIGENTE */
+
+.ai-shortcut{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+  margin-bottom:20px;
+  cursor:pointer;
+}
+
+.ai-avatar{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#176bff,#a44bff,#00d5c0);
+  flex-shrink:0;
+}
+
+.ai-avatar svg{
+  width:25px;
+  height:25px;
+  stroke:white;
+  fill:none;
+  stroke-width:1.7;
+}
+
+.ai-label{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.ai-label strong{
+  font-size:13px;
+  font-weight:600;
+}
+
+.ai-label small{
+  font-size:12px;
+  color:#b6b6c0;
+}
+
+/* CRIAR PUBLICAÇÃO */
+
+.composer{
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+  padding:15px;
+  margin-bottom:22px;
+}
+
+.composer-top{
+  display:flex;
+  gap:12px;
   align-items:center;
 }
 
-.app-logo {
-  font-size:21px;
-  font-weight:900;
+.user-avatar{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--surface2);
+  flex-shrink:0;
 }
 
-.app-logo span {
-  color:var(--green);
+.user-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
-#mainContent {
-  padding:16px;
-  padding-bottom:100px;
+.composer-input{
+  flex:1;
+  min-width:0;
+  height:43px;
+  padding:0 15px;
+  border-radius:25px;
+  background:var(--surface2);
+  border:1px solid transparent;
+  outline:none;
 }
 
-.bottom-nav {
+.composer-input:focus{
+  border-color:var(--border);
+}
+
+.composer-tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:15px;
+  padding-top:13px;
+  border-top:1px solid var(--border);
+}
+
+.composer-tool{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* PUBLICAÇÕES */
+
+.feed-post{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+.post-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px;
+}
+
+.post-user{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.post-user-info{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.post-user-info strong{
+  font-size:13px;
+}
+
+.post-user-info small{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.post-content{
+  padding:0 15px 15px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+
+.post-media{
+  width:100%;
+  background:#08090b;
+}
+
+.post-media img,
+.post-media video{
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+}
+
+.post-actions{
+  display:flex;
+  align-items:center;
+  gap:21px;
+  padding:14px 15px;
+}
+
+.post-action{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#dedee3;
+}
+
+.post-action .icon{
+  width:23px;
+  height:23px;
+}
+
+.post-action.liked{
+  color:var(--danger);
+}
+
+.post-count{
+  padding:0 15px 12px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* COMENTÁRIOS */
+
+.comment-area{
+  padding:12px 15px 15px;
+  border-top:1px solid var(--border);
+}
+
+.comment-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:13px;
+}
+
+.comment-item{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+}
+
+.comment-avatar{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  background:var(--surface2);
+  flex-shrink:0;
+}
+
+.comment-text{
+  line-height:1.55;
+  font-size:12px;
+}
+
+.comment-text strong{
+  margin-right:6px;
+}
+
+.comment-input-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.comment-input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:none;
+  background:transparent;
+  padding:10px 0;
+}
+
+.comment-send{
+  color:var(--accent);
+  font-weight:700;
+  font-size:12px;
+}
+
+/* NAVEGAÇÃO INFERIOR */
+
+.bottom-nav{
   position:fixed;
+  z-index:150;
   bottom:0;
   left:0;
   right:0;
-  z-index:30;
+  height:65px;
+  padding-bottom:env(safe-area-inset-bottom);
   display:flex;
+  align-items:center;
   justify-content:space-around;
-  background:var(--surface);
+  background:rgba(16,17,20,.97);
   border-top:1px solid var(--border);
-  padding:12px 4px;
+  backdrop-filter:blur(15px);
 }
 
-.bottom-nav button {
-  border:0;
-  background:none;
-  color:var(--muted);
-  font-size:11px;
+.nav-item{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#a6a6ae;
 }
 
-.bottom-nav button.active {
-  color:var(--green);
+.nav-item.active{
+  color:white;
 }
 
-.logout-button {
-  background:none;
-  color:var(--red,#ff5570);
-  border:0;
-  font-size:12px;
+.nav-item .icon{
+  width:25px;
+  height:25px;
+}
+
+/* RESPONSIVO */
+
+@media(min-width:900px){
+  .bottom-nav{
+    display:none;
+  }
+}
+
+@media(max-width:899px){
+  .app-layout{
+    display:block;
+    max-width:650px;
+    padding:12px 10px 90px;
+  }
+
+  .side-panel{
+    display:none;
+  }
+
+  .feed-post{
+    border-radius:12px;
+  }
+
+  .stories{
+    padding-top:10px;
+  }
+}
+
+@media(max-width:400px){
+  .header-brand{
+    font-size:19px;
+  }
+
+  .stories{
+    gap:13px;
+  }
+
+  .composer-tool{
+    font-size:11px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- AUTENTICAÇÃO -->
+<!-- A PARTE 2 CONTINUA AQUI --><!-- AUTENTICAÇÃO E ECRÃ PRINCIPAL -->
 
 <section id="authScreen">
   <div class="auth-card">
 
-    <div class="logo">Nambalo<span>Chat</span></div>
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div class="brand-name">NambaloChat</div>
+    </div>
 
-    <h1 class="auth-title" id="authTitle">
-      Bem-vindo ao NambaloChat
-    </h1>
+    <h2 class="auth-title">Conecta. Partilha. Cresce.</h2>
 
-    <p class="auth-description" id="authDescription">
-      Conecta. Partilha. Compra. Vende. Cresce.
+    <p class="auth-subtitle">
+      A tua comunidade, os teus amigos e o teu mundo num só lugar.
     </p>
 
-    <form id="authForm">
+    <form id="loginForm">
+      <input class="auth-field" id="authName"
+        placeholder="Nome" autocomplete="name">
 
-      <div class="field" id="nameField">
-        <label>Nome completo</label>
-        <input id="authName" type="text"
-          placeholder="O teu nome" autocomplete="name">
-      </div>
+      <input class="auth-field" id="authEmail"
+        type="email" placeholder="E-mail" required autocomplete="email">
 
-      <div class="field">
-        <label>E-mail</label>
-        <input id="authEmail" type="email"
-          placeholder="nome@email.com"
-          autocomplete="email" required>
-      </div>
+      <input class="auth-field" id="authPassword"
+        type="password" placeholder="Senha" required autocomplete="current-password">
 
-      <div class="field">
-        <label>Senha</label>
-        <input id="authPassword" type="password"
-          placeholder="Mínimo 8 caracteres"
-          autocomplete="current-password"
-          minlength="8" required>
-      </div>
-
-      <p class="auth-message" id="authMessage"
-        role="status" aria-live="polite"></p>
-
-      <button class="primary-button"
-        id="authSubmit" type="submit">
+      <button class="auth-button" type="submit">
         Entrar no NambaloChat
       </button>
-
     </form>
 
     <div class="auth-links">
-      <button id="toggleAuth">Criar conta</button>
-      <button id="recoverPassword">Recuperar senha</button>
+      <button id="createAccountBtn">Criar conta</button>
+      <button id="forgotPasswordBtn">Recuperar senha</button>
     </div>
+
+    <p id="authMessage" class="auth-message"></p>
 
   </div>
 </section>
 
-<!-- APLICAÇÃO -->
-
-<div id="app" hidden>
+<section id="app">
 
   <header class="app-header">
-    <div class="app-logo">
-      Nambalo<span>Chat</span>
+
+    <button class="header-brand" id="homeLogo">
+      NambaloChat
+    </button>
+
+    <div class="header-actions">
+
+      <button class="header-button" id="searchBtn" aria-label="Pesquisar">
+        <span class="icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="7.2"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="header-button" id="notificationsBtn" aria-label="Notificações">
+        <span class="icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="header-button" id="profileHeaderBtn" aria-label="Perfil">
+        <span class="icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </span>
+      </button>
+
     </div>
 
-    <button class="logout-button" id="logoutButton">
-      Terminar sessão
-    </button>
   </header>
 
-  <main id="mainContent">
-    <div id="pageContent"></div>
-  </main>
+  <div class="app-layout">
+
+    <main class="main-feed" id="mainFeed">
+
+      <div class="stories" id="storiesContainer">
+
+        <button class="story" id="addStoryBtn">
+
+          <div class="story-ring">
+            <div class="story-avatar" id="myStoryAvatar">
+            </div>
+          </div>
+
+          <span class="story-name">A tua história</span>
+
+        </button>
+
+      </div>
+
+      <button class="ai-shortcut" id="openAI">
+
+        <div class="ai-avatar">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v4"/>
+            <path d="M12 18v4"/>
+            <path d="M2 12h4"/>
+            <path d="M18 12h4"/>
+            <circle cx="12" cy="12" r="5"/>
+            <path d="m10 12 1.5 1.5L14 10"/>
+          </svg>
+        </div>
+
+        <div class="ai-label">
+          <strong>Assistente inteligente</strong>
+          <small>Nambalo AI</small>
+        </div>
+
+      </button>
+
+      <section class="composer">
+
+        <div class="composer-top">
+
+          <div class="user-avatar" id="composerAvatar">
+          </div>
+
+          <input
+            class="composer-input"
+            id="postText"
+            placeholder="O que estás a pensar?"
+            autocomplete="off"
+          >
+
+        </div>
+
+        <div class="composer-tools">
+
+          <button class="composer-tool" id="selectPhotoBtn">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <circle cx="8.5" cy="9" r="1.5"/>
+                <path d="m3 16 5-5 4 4 3-3 6 6"/>
+              </svg>
+            </span>
+            Foto
+          </button>
+
+          <button class="composer-tool" id="selectVideoBtn">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="13" height="14" rx="2"/>
+                <path d="m16 10 5-3v10l-5-3"/>
+              </svg>
+            </span>
+            Vídeo
+          </button>
+
+          <button class="composer-tool" id="publishBtn">
+            Publicar
+          </button>
+
+        </div>
+
+        <input id="postPhotoFile" type="file"
+          accept="image/*" hidden>
+
+        <input id="postVideoFile" type="file"
+          accept="video/*" hidden>
+
+      </section>
+
+      <div id="feedPosts"></div>
+
+    </main>
+
+    <aside class="side-panel" id="sidePanel">
+
+      <div class="ai-shortcut" id="sideProfileBtn">
+        <div class="user-avatar" id="sideAvatar"></div>
+
+        <div class="ai-label">
+          <strong id="sideUserName">O teu perfil</strong>
+          <small>Ver perfil</small>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
 
   <nav class="bottom-nav">
 
-    <button class="active" data-page="home">
-      ⌂<br>Início
+    <button class="nav-item active" id="navHome">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"/>
+          <path d="M5 9v12h14V9"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+      </span>
     </button>
 
-    <button data-page="shop">
-      ▣<br>Loja
+    <button class="nav-item" id="navShop">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h18l-2 12H5L3 9Z"/>
+          <path d="M7 9 9 3h6l2 6"/>
+          <path d="M8 13v4M16 13v4"/>
+        </svg>
+      </span>
     </button>
 
-    <button data-page="tools">
-      ▤<br>Ferramentas
+    <button class="nav-item" id="navCreate">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <path d="M12 7v10M7 12h10"/>
+        </svg>
+      </span>
     </button>
 
-    <button data-page="social">
-      ◎<br>Social
+    <button class="nav-item" id="navMessages">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.5-4A8.5 8.5 0 1 1 21 11.5Z"/>
+        </svg>
+      </span>
     </button>
 
-    <button data-page="chats">
-      ✉<br>Conversas
-    </button>
-
-    <button data-page="contacts">
-      ♙<br>Contactos
+    <button class="nav-item" id="navProfile">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+      </span>
     </button>
 
   </nav>
 
+</section><!-- TELAS E JANELAS DO NAM BALOCHAT -->
+
+<section id="searchScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeSearch">←</button>
+    <input id="searchInput" type="search" placeholder="Pesquisar pessoas e publicações">
+  </header>
+  <div id="searchResults"></div>
+</section>
+
+<section id="profileScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeProfile">←</button>
+    <h2>Meu perfil</h2>
+    <button class="iconBtn" id="openSettings">⚙</button>
+  </header>
+
+  <div class="profileDetails">
+    <label for="profilePhotoFile" class="profilePhotoEdit">
+      <img id="profileAvatar" src="" alt="Foto de perfil">
+      <span>Alterar foto</span>
+    </label>
+    <input type="file" id="profilePhotoFile" accept="image/*" hidden>
+
+    <h2 id="profileName">Utilizador</h2>
+    <p id="profilePhone">Contacto não disponível</p>
+    <p id="profileEmail"></p>
+
+    <div class="profileStats">
+      <span><strong id="profilePostsCount">0</strong> publicações</span>
+    </div>
+
+    <button class="primaryBtn" id="editProfileBtn">Editar perfil</button>
+    <div id="profilePosts"></div>
+  </div>
+</section>
+
+<section id="settingsScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeSettings">←</button>
+    <h2>Definições</h2>
+  </header>
+
+  <div class="settingsList">
+    <button class="settingItem" id="editAccountBtn">
+      <span>Dados da conta</span><span>›</span>
+    </button>
+    <button class="settingItem" id="privacyBtn">
+      <span>Privacidade</span><span>›</span>
+    </button>
+    <button class="settingItem" id="securityBtn">
+      <span>Segurança</span><span>›</span>
+    </button>
+    <button class="settingItem" id="aboutBtn">
+      <span>Sobre o NambaloChat</span><span>›</span>
+    </button>
+    <button class="settingItem dangerText" id="logoutBtn">
+      <span>Sair da conta</span>
+    </button>
+  </div>
+</section>
+
+<section id="messagesScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeMessages">←</button>
+    <h2>Mensagens</h2>
+    <button class="iconBtn" id="newMessageBtn">＋</button>
+  </header>
+  <input id="messageSearch" type="search" placeholder="Pesquisar conversas">
+  <div id="conversationList"></div>
+</section>
+
+<section id="chatScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="backToMessages">←</button>
+    <img id="chatUserAvatar" class="smallAvatar" src="" alt="">
+    <div>
+      <strong id="chatUserName">Conversa</strong>
+      <small id="chatUserStatus">Mensagens privadas</small>
+    </div>
+  </header>
+
+  <div id="chatMessages"></div>
+
+  <form id="chatForm">
+    <button type="button" class="iconBtn" id="chatAttachBtn">＋</button>
+    <input id="chatInput" placeholder="Escreve uma mensagem..." autocomplete="off">
+    <button type="submit" class="iconBtn" id="sendMessageBtn">➤</button>
+  </form>
+  <input type="file" id="chatFileInput" hidden>
+</section>
+
+<section id="notificationsScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeNotifications">←</button>
+    <h2>Notificações</h2>
+  </header>
+  <div id="notificationsList"></div>
+</section>
+
+<section id="shopScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeShop">←</button>
+    <h2>Mercado</h2>
+  </header>
+  <div id="shopProducts"></div>
+</section>
+
+<section id="aiScreen" class="screen hidden">
+  <header class="screenHeader">
+    <button class="iconBtn" id="closeAI">←</button>
+    <h2>Nambalo AI</h2>
+  </header>
+
+  <div id="aiConversation">
+    <p>Assistente inteligente Nambalo AI</p>
+  </div>
+
+  <form id="aiForm">
+    <input id="aiInput" placeholder="Como posso ajudar?">
+    <button type="submit" class="iconBtn">➤</button>
+  </form>
+</section>
+
+<div id="editProfileModal" class="modal hidden">
+  <div class="modalContent">
+    <h3>Editar perfil</h3>
+    <label>Nome</label>
+    <input id="editNameInput" placeholder="O teu nome">
+    <label>Contacto telefónico</label>
+    <input id="editPhoneInput" placeholder="Número de telefone">
+    <label>Biografia</label>
+    <textarea id="editBioInput" placeholder="Sobre ti"></textarea>
+    <div class="modalActions">
+      <button id="cancelEditProfile">Cancelar</button>
+      <button id="saveEditProfile" class="primaryBtn">Guardar</button>
+    </div>
+  </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="storyViewer" class="modal hidden">
+  <div class="storyViewerContent">
+    <button id="closeStoryViewer" class="iconBtn">×</button>
+    <img id="storyViewerImage" src="" alt="História">
+    <div id="storyViewerCaption"></div>
+  </div>
+</div>
 
-<script>
-"use strict";
+<div id="globalMessage" class="globalMessage hidden"></div><script>
+/* CONFIGURAÇÃO E INÍCIO DO NAM BALOCHAT */
 
-/* CONFIGURAÇÃO SUPABASE */
-
-const SUPABASE_URL =
-"https://cbcciudivwxjawvvnzlp.supabase.co";
-
-const SUPABASE_ANON_KEY =
-"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiY2NpdWRpdnd4amF3dnZuemxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MDI1NTAsImV4cCI6MjExMzk3ODU1MH0.b-9jEdg2JR2GFwwPgp1xp1lfuzI1yiu5VVNUe3UosTY";
+const SUPABASE_URL = "COLOCA_AQUI_O_TEU_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "COLOCA_AQUI_A_TUA_SUPABASE_ANON_KEY";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY,
-  {
-    auth: {
-      persistSession:true,
-      autoRefreshToken:true,
-      detectSessionInUrl:true,
-      flowType:"pkce"
-    }
-  }
+  SUPABASE_ANON_KEY
 );
 
-window.NAMBALO = {
-  supabase:supabaseClient,
-  user:null,
-  profile:null,
-  currentPage:"home"
-};
-
-const sb = supabaseClient;
+let currentUser = null;
+let currentProfile = null;
+let activeChatUser = null;
+let activeChatId = null;
+let feedChannel = null;
+let messageChannel = null;
+let commentChannels = {};
+let currentPosts = [];
+let selectedPostFiles = [];
+let selectedChatFile = null;
+let activeScreen = "home";
 
 const $ = id => document.getElementById(id);
 
-let authMode = "login";
-let authBusy = false;
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.add("hidden");
+  });
 
-/* MENSAGENS */
+  $("app").classList.add("hidden");
+  $("authScreen")?.classList.add("hidden");
 
-function showAuthMessage(message, error=false) {
-  $("authMessage").textContent = message;
-  $("authMessage").style.color =
-    error ? "#ff5570" : "#00e69a";
+  const screen = $(screenId);
+  if (screen) screen.classList.remove("hidden");
+
+  activeScreen = screenId;
 }
 
-/* MOSTRAR APLICAÇÃO */
+function showMessage(message) {
+  const box = $("globalMessage");
+  if (!box) return;
 
-function showApplication(user) {
-  window.NAMBALO.user = user;
+  box.textContent = message;
+  box.classList.remove("hidden");
 
-  $("authScreen").hidden = true;
-  $("app").hidden = false;
+  clearTimeout(box.hideTimer);
+  box.hideTimer = setTimeout(() => {
+    box.classList.add("hidden");
+  }, 3500);
+}
 
-  $("authMessage").textContent = "";
+function setLoading(button, loading, text = "Aguarda...") {
+  if (!button) return;
 
-  if (typeof window.loadNambaloHome === "function") {
-    window.loadNambaloHome();
+  if (loading) {
+    button.dataset.originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = text;
+  } else {
+    button.disabled = false;
+    button.textContent = button.dataset.originalText || button.textContent;
   }
 }
 
-/* MOSTRAR LOGIN */
-
-function showAuthentication() {
-  window.NAMBALO.user = null;
-
-  $("app").hidden = true;
-  $("authScreen").hidden = false;
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-/* ALTERNAR LOGIN E REGISTO */
+function formatDate(dateValue) {
+  if (!dateValue) return "";
 
-$("toggleAuth").addEventListener("click", () => {
+  const date = new Date(dateValue);
 
-  authMode = authMode === "login" ? "signup" : "login";
+  return date.toLocaleString("pt-AO", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
 
-  $("nameField").hidden = authMode !== "signup";
+function getAvatar(profile) {
+  return profile?.avatar_url ||
+    "https://ui-avatars.com/api/?name=User&background=26272b&color=fff";
+}
 
-  $("authTitle").textContent =
-    authMode === "signup"
-      ? "Criar conta"
-      : "Bem-vindo ao NambaloChat";
+async function checkSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
 
-  $("authSubmit").textContent =
-    authMode === "signup"
-      ? "Criar conta"
-      : "Entrar no NambaloChat";
+  if (error) {
+    console.error(error);
+    return;
+  }
 
-  $("toggleAuth").textContent =
-    authMode === "signup"
-      ? "Já tenho conta"
-      : "Criar conta";
+  if (data.session) {
+    currentUser = data.session.user;
+    await loadProfile();
+    await enterApp();
+  } else {
+    $("authScreen")?.classList.remove("hidden");
+    $("app")?.classList.add("hidden");
+  }
+}
 
-  $("authPassword").autocomplete =
-    authMode === "signup"
-      ? "new-password"
-      : "current-password";
+async function loadProfile() {
+  if (!currentUser) return;
 
-  showAuthMessage("");
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id", currentUser.id)
+    .maybeSingle();
 
+  if (error) {
+    console.error("Erro ao carregar perfil:", error);
+    return;
+  }
+
+  currentProfile = data || {
+    id: currentUser.id,
+    name: currentUser.user_metadata?.name || "Utilizador",
+    phone: currentUser.phone || "",
+    avatar_url: ""
+  };
+}
+
+async function enterApp() {
+  $("authScreen")?.classList.add("hidden");
+  $("app")?.classList.remove("hidden");
+
+  updateUserInterface();
+  await loadFeed();
+  subscribeFeed();
+}
+
+function updateUserInterface() {
+  const name = currentProfile?.name || "Utilizador";
+  const avatar = getAvatar(currentProfile);
+
+  if ($("userName")) $("userName").textContent = name;
+  if ($("profileName")) $("profileName").textContent = name;
+  if ($("profilePhone")) $("profilePhone").textContent =
+    currentProfile?.phone || "Contacto não disponível";
+
+  if ($("profileEmail")) $("profileEmail").textContent =
+    currentUser?.email || "";
+
+  if ($("profileAvatar")) $("profileAvatar").src = avatar;
+  if ($("composerAvatar")) $("composerAvatar").src = avatar;
+  if ($("myStoryAvatar")) $("myStoryAvatar").src = avatar;
+}
+
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_IN" && session?.user) {
+    currentUser = session.user;
+  }
+
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentProfile = null;
+    $("app")?.classList.add("hidden");
+    $("authScreen")?.classList.remove("hidden");
+  }
 });
+</script><script>
+/* AUTENTICAÇÃO: ENTRAR, REGISTAR E RECUPERAR SENHA */
 
-/* CRIAR CONTA E ENTRAR */
-
-$("authForm").addEventListener("submit", async event => {
-
+$("loginForm")?.addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (authBusy) return;
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const button = event.submitter;
 
+  if (!email || !password) {
+    $("authMessage").textContent = "Preenche o email e a senha.";
+    return;
+  }
+
+  setLoading(button, true, "A entrar...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  setLoading(button, false);
+
+  if (error) {
+    $("authMessage").textContent = error.message;
+    return;
+  }
+
+  currentUser = data.user;
+  await loadProfile();
+  await enterApp();
+});
+
+$("createAccountBtn")?.addEventListener("click", async () => {
   const name = $("authName").value.trim();
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
 
-  if (authMode === "signup" && !name) {
-    showAuthMessage("Introduz o teu nome.", true);
+  if (!name || !email || !password) {
+    $("authMessage").textContent =
+      "Preenche o nome, email e senha para criar a conta.";
     return;
   }
 
-  if (password.length < 8) {
-    showAuthMessage("A senha deve ter pelo menos 8 caracteres.", true);
+  if (password.length < 6) {
+    $("authMessage").textContent =
+      "A senha deve ter pelo menos 6 caracteres.";
     return;
   }
 
-  authBusy = true;
+  setLoading($("createAccountBtn"), true, "A criar conta...");
 
-  const button = $("authSubmit");
-  button.disabled = true;
-  button.textContent = "A processar...";
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { name },
+      emailRedirectTo: window.location.origin
+    }
+  });
 
-  try {
+  setLoading($("createAccountBtn"), false);
 
-    if (authMode === "signup") {
+  if (error) {
+    $("authMessage").textContent = error.message;
+    return;
+  }
 
-      const {data,error} = await sb.auth.signUp({
+  if (data.user && data.session) {
+    currentUser = data.user;
+
+    const { error: profileError } = await supabaseClient
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        name,
         email,
-        password,
-        options:{
-          data:{
-            name:name
-          },
-          emailRedirectTo:window.location.origin +
-            window.location.pathname
-        }
+        avatar_url: "",
+        created_at: new Date().toISOString()
       });
 
-      if (error) throw error;
+    if (profileError) {
+      console.error(profileError);
+    }
 
-      if (!data.session) {
+    await loadProfile();
+    await enterApp();
+  } else {
+    $("authMessage").textContent =
+      "Conta criada. Confirma o email para poderes entrar.";
+  }
+});
 
-        showAuthMessage(
-          "Conta criada! Confirma o teu e-mail através do link que recebeste. Depois regressa ao NambaloChat."
+$("forgotPasswordBtn")?.addEventListener("click", async () => {
+  const email = $("authEmail").value.trim();
+
+  if (!email) {
+    $("authMessage").textContent =
+      "Escreve o teu email para recuperar a senha.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  $("authMessage").textContent = error
+    ? error.message
+    : "Se o email estiver registado, receberás as instruções de recuperação.";
+});
+
+/* SAIR DA CONTA */
+
+$("logoutBtn")?.addEventListener("click", async () => {
+  if (feedChannel) {
+    await supabaseClient.removeChannel(feedChannel);
+    feedChannel = null;
+  }
+
+  if (messageChannel) {
+    await supabaseClient.removeChannel(messageChannel);
+    messageChannel = null;
+  }
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+  currentPosts = [];
+
+  $("feedPosts").innerHTML = "";
+  $("authScreen")?.classList.remove("hidden");
+  $("app")?.classList.add("hidden");
+  $("settingsScreen")?.classList.add("hidden");
+});
+
+/* NAVEGAÇÃO */
+
+$("homeLogo")?.addEventListener("click", () => {
+  $("app").classList.remove("hidden");
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.add("hidden");
+  });
+  loadFeed();
+});
+
+$("navHome")?.addEventListener("click", () => {
+  $("app").classList.remove("hidden");
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.add("hidden");
+  });
+  loadFeed();
+});
+
+$("navProfile")?.addEventListener("click", async () => {
+  showScreen("profileScreen");
+  await loadProfilePosts();
+});
+
+$("profileHeaderBtn")?.addEventListener("click", async () => {
+  showScreen("profileScreen");
+  await loadProfilePosts();
+});
+
+$("openSettings")?.addEventListener("click", () => {
+  showScreen("settingsScreen");
+});
+
+$("closeProfile")?.addEventListener("click", () => {
+  $("profileScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+$("closeSettings")?.addEventListener("click", () => {
+  showScreen("profileScreen");
+});
+
+$("navMessages")?.addEventListener("click", async () => {
+  showScreen("messagesScreen");
+  await loadConversations();
+});
+
+$("closeMessages")?.addEventListener("click", () => {
+  $("messagesScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+$("navShop")?.addEventListener("click", async () => {
+  showScreen("shopScreen");
+  await loadShop();
+});
+
+$("closeShop")?.addEventListener("click", () => {
+  $("shopScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+$("searchBtn")?.addEventListener("click", () => {
+  showScreen("searchScreen");
+  $("searchInput").focus();
+});
+
+$("closeSearch")?.addEventListener("click", () => {
+  $("searchScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+$("notificationsBtn")?.addEventListener("click", async () => {
+  showScreen("notificationsScreen");
+  await loadNotifications();
+});
+
+$("closeNotifications")?.addEventListener("click", () => {
+  $("notificationsScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+$("openAI")?.addEventListener("click", () => {
+  showScreen("aiScreen");
+});
+
+$("closeAI")?.addEventListener("click", () => {
+  $("aiScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+});
+
+      </script><script>
+/* PUBLICAÇÕES REAIS DO SUPABASE */
+
+async function loadFeed() {
+  if (!currentUser) return;
+
+  const container = $("feedPosts");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .select(`
+      id,
+      user_id,
+      content,
+      image_url,
+      video_url,
+      created_at,
+      profiles(name, avatar_url)
+    `)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error("Erro ao carregar publicações:", error);
+    container.textContent = "Não foi possível carregar as publicações.";
+    return;
+  }
+
+  currentPosts = data || [];
+
+  if (!currentPosts.length) {
+    container.innerHTML =
+      '<div class="emptyFeed">Ainda não existem publicações. Sê o primeiro a publicar!</div>';
+    return;
+  }
+
+  for (const post of currentPosts) {
+    container.appendChild(createPostElement(post));
+    await loadPostInteractions(post.id);
+  }
+}
+
+function createPostElement(post) {
+  const article = document.createElement("article");
+  article.className = "post";
+  article.dataset.postId = post.id;
+
+  const profile = post.profiles || {};
+  const avatar = getAvatar(profile);
+  const name = escapeHTML(profile.name || "Utilizador");
+  const content = escapeHTML(post.content || "");
+
+  let media = "";
+
+  if (post.image_url) {
+    media += `
+      <img class="postMedia"
+        src="${escapeHTML(post.image_url)}"
+        alt="Imagem da publicação"
+        loading="lazy">
+    `;
+  }
+
+  if (post.video_url) {
+    media += `
+      <video class="postMedia"
+        src="${escapeHTML(post.video_url)}"
+        controls
+        playsinline>
+      </video>
+    `;
+  }
+
+  article.innerHTML = `
+    <div class="postHeader">
+      <img class="smallAvatar" src="${escapeHTML(avatar)}" alt="">
+      <div class="postUserInfo">
+        <strong>${name}</strong>
+        <small>${formatDate(post.created_at)}</small>
+      </div>
+      <button class="postMenuBtn" aria-label="Opções">⋯</button>
+    </div>
+
+    <div class="postText">${content}</div>
+    ${media}
+
+    <div class="postActions">
+      <button class="likeBtn" data-post-id="${post.id}">♡ <span>Gostar</span></button>
+      <button class="commentToggle" data-post-id="${post.id}">▢ <span>Comentar</span></button>
+      <button class="sharePostBtn" data-post-id="${post.id}">↗ <span>Partilhar</span></button>
+    </div>
+
+    <div class="postStats">
+      <span class="likeCount">0 gostos</span>
+      <span class="commentCount">0 comentários</span>
+    </div>
+
+    <div class="commentsArea hidden" id="comments-${post.id}">
+      <div class="commentsList"></div>
+      <form class="commentForm" data-post-id="${post.id}">
+        <input class="commentInput"
+          placeholder="Escreve um comentário..."
+          autocomplete="off">
+        <button type="submit">Publicar</button>
+      </form>
+    </div>
+  `;
+
+  article.querySelector(".postMenuBtn").addEventListener("click", () => {
+    if (post.user_id === currentUser.id) {
+      deletePost(post.id);
+    } else {
+      showMessage("Publicação de " + (profile.name || "utilizador"));
+    }
+  });
+
+  article.querySelector(".likeBtn").addEventListener("click", () => {
+    toggleLike(post.id);
+  });
+
+  article.querySelector(".commentToggle").addEventListener("click", () => {
+    const area = $("comments-" + post.id);
+    area.classList.toggle("hidden");
+  });
+
+  article.querySelector(".sharePostBtn").addEventListener("click", async () => {
+    const url = location.origin + location.pathname + "?post=" + post.id;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "NambaloChat", url });
+      } catch (e) {}
+    } else {
+      await navigator.clipboard.writeText(url);
+      showMessage("Ligação copiada.");
+    }
+  });
+
+  article.querySelector(".commentForm").addEventListener("submit", event => {
+    event.preventDefault();
+    submitComment(post.id, event.currentTarget);
+  });
+
+  return article;
+}
+
+/* PUBLICAR */
+
+$("publishBtn")?.addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const content = $("postText").value.trim();
+  const photo = $("postPhotoFile").files[0];
+  const video = $("postVideoFile").files[0];
+
+  if (!content && !photo && !video) {
+    showMessage("Escreve algo ou escolhe uma imagem ou vídeo.");
+    return;
+  }
+
+  setLoading($("publishBtn"), true, "A publicar...");
+
+  let imageUrl = null;
+  let videoUrl = null;
+
+  try {
+    if (photo) {
+      imageUrl = await uploadMedia(photo, "posts");
+    }
+
+    if (video) {
+      videoUrl = await uploadMedia(video, "posts");
+    }
+
+    const { error } = await supabaseClient
+      .from("posts")
+      .insert({
+        user_id: currentUser.id,
+        content,
+        image_url: imageUrl,
+        video_url: videoUrl
+      });
+
+    if (error) throw error;
+
+    $("postText").value = "";
+    $("postPhotoFile").value = "";
+    $("postVideoFile").value = "";
+
+    await loadFeed();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("Erro ao publicar: " + error.message);
+  }
+
+  setLoading($("publishBtn"), false);
+});
+
+/* ESCOLHER IMAGEM E VÍDEO */
+
+$("selectPhotoBtn")?.addEventListener("click", () => {
+  $("postPhotoFile").click();
+});
+
+$("selectVideoBtn")?.addEventListener("click", () => {
+  $("postVideoFile").click();
+});
+
+/* APAGAR PUBLICAÇÃO */
+
+async function deletePost(postId) {
+  if (!confirm("Queres apagar esta publicação?")) return;
+
+  const { error } = await supabaseClient
+    .from("posts")
+    .delete()
+    .eq("id", postId)
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    showMessage("Não foi possível apagar a publicação.");
+    return;
+  }
+
+  await loadFeed();
+}
+
+/* PUBLICAÇÕES DO PERFIL */
+
+async function loadProfilePosts() {
+  if (!currentUser) return;
+
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  $("profilePostsCount").textContent = (data || []).length;
+  $("profilePosts").innerHTML = "";
+
+  for (const post of data || []) {
+    $("profilePosts").appendChild(createPostElement({
+      ...post,
+      profiles: currentProfile
+    }));
+  }
+}
+      </script><script>
+/* CARREGAMENTO DE FOTOS E VÍDEOS PARA O SUPABASE STORAGE */
+
+async function uploadMedia(file, folder = "posts") {
+  if (!currentUser) throw new Error("Sessão não iniciada.");
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "video/mp4",
+    "video/webm"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Formato de ficheiro não suportado.");
+  }
+
+  const maxSize = file.type.startsWith("video/")
+    ? 100 * 1024 * 1024
+    : 10 * 1024 * 1024;
+
+  if (file.size > maxSize) {
+    throw new Error("O ficheiro ultrapassa o tamanho permitido.");
+  }
+
+  const extension = file.name.split(".").pop();
+  const filePath =
+    `${currentUser.id}/${folder}/${Date.now()}_${crypto.randomUUID()}.${extension}`;
+
+  const { error } = await supabaseClient.storage
+    .from("media")
+    .upload(filePath, file, {
+      cacheControl: "3600",
+      upsert: false
+    });
+
+  if (error) throw error;
+
+  const { data } = supabaseClient.storage
+    .from("media")
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
+
+/* PRÉ-VISUALIZAÇÃO DE IMAGENS */
+
+$("postPhotoFile")?.addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const preview = $("postPreview");
+  if (!preview) return;
+
+  const url = URL.createObjectURL(file);
+
+  preview.innerHTML = `
+    <div class="mediaPreview">
+      <img src="${url}" alt="Pré-visualização">
+      <button type="button" id="removePostPreview">Remover</button>
+    </div>
+  `;
+
+  $("removePostPreview").onclick = () => {
+    event.target.value = "";
+    preview.innerHTML = "";
+    URL.revokeObjectURL(url);
+  };
+});
+
+/* PRÉ-VISUALIZAÇÃO DE VÍDEOS */
+
+$("postVideoFile")?.addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const preview = $("postPreview");
+  if (!preview) return;
+
+  const url = URL.createObjectURL(file);
+
+  preview.innerHTML = `
+    <div class="mediaPreview">
+      <video src="${url}" controls playsinline></video>
+      <button type="button" id="removePostPreview">Remover</button>
+    </div>
+  `;
+
+  $("removePostPreview").onclick = () => {
+    event.target.value = "";
+    preview.innerHTML = "";
+    URL.revokeObjectURL(url);
+  };
+});
+
+/* ATUALIZAR FOTO DE PERFIL */
+
+$("profilePhotoFile")?.addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file || !currentUser) return;
+
+  try {
+    const avatarUrl = await uploadMedia(file, "avatars");
+
+    const { error } = await supabaseClient
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        name: currentProfile?.name || "Utilizador",
+        avatar_url: avatarUrl,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) throw error;
+
+    await loadProfile();
+    updateUserInterface();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("Não foi possível atualizar a foto.");
+  }
+});
+
+/* EDITAR PERFIL */
+
+$("editProfileBtn")?.addEventListener("click", () => {
+  $("editNameInput").value = currentProfile?.name || "";
+  $("editPhoneInput").value = currentProfile?.phone || "";
+  $("editBioInput").value = currentProfile?.bio || "";
+
+  $("editProfileModal").classList.remove("hidden");
+});
+
+$("cancelEditProfile")?.addEventListener("click", () => {
+  $("editProfileModal").classList.add("hidden");
+});
+
+$("saveEditProfile")?.addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const name = $("editNameInput").value.trim();
+  const phone = $("editPhoneInput").value.trim();
+  const bio = $("editBioInput").value.trim();
+
+  if (!name) {
+    showMessage("O nome não pode ficar vazio.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert({
+      id: currentUser.id,
+      name,
+      phone,
+      bio,
+      avatar_url: currentProfile?.avatar_url || "",
+      updated_at: new Date().toISOString()
+    });
+
+  if (error) {
+    showMessage("Erro ao guardar perfil.");
+    return;
+  }
+
+  await loadProfile();
+  updateUserInterface();
+
+  $("editProfileModal").classList.add("hidden");
+});
+
+/* DEFINIÇÕES */
+
+$("editAccountBtn")?.addEventListener("click", () => {
+  $("editProfileBtn").click();
+  showScreen("profileScreen");
+});
+
+$("privacyBtn")?.addEventListener("click", () => {
+  showMessage("Configurações de privacidade.");
+});
+
+$("securityBtn")?.addEventListener("click", async () => {
+  const email = currentUser?.email || "";
+
+  const newPassword = prompt(
+    "Introduz a nova senha (mínimo 6 caracteres):"
+  );
+
+  if (!newPassword) return;
+
+  if (newPassword.length < 6) {
+    showMessage("A senha deve ter pelo menos 6 caracteres.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  showMessage("Senha atualizada.");
+});
+
+$("aboutBtn")?.addEventListener("click", () => {
+  showMessage("NambaloChat — Rede social de comunicação.");
+});
+  </script><script>
+/* GOSTOS E COMENTÁRIOS REAIS */
+
+async function toggleLike(postId) {
+  if (!currentUser) return;
+
+  const { data: existing, error: searchError } = await supabaseClient
+    .from("likes")
+    .select("id")
+    .eq("post_id", postId)
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (searchError) {
+    console.error(searchError);
+    showMessage("Não foi possível verificar o gosto.");
+    return;
+  }
+
+  if (existing) {
+    const { error } = await supabaseClient
+      .from("likes")
+      .delete()
+      .eq("id", existing.id)
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      showMessage("Não foi possível retirar o gosto.");
+      return;
+    }
+  } else {
+    const { error } = await supabaseClient
+      .from("likes")
+      .insert({
+        post_id: postId,
+        user_id: currentUser.id
+      });
+
+    if (error) {
+      showMessage("Não foi possível gostar desta publicação.");
+      return;
+    }
+  }
+
+  await loadPostInteractions(postId);
+}
+
+async function loadPostInteractions(postId) {
+  const article = document.querySelector(
+    `.post[data-post-id="${postId}"]`
+  );
+
+  if (!article) return;
+
+  const { data: likes, error: likesError } = await supabaseClient
+    .from("likes")
+    .select("id,user_id")
+    .eq("post_id", postId);
+
+  if (likesError) {
+    console.error(likesError);
+    return;
+  }
+
+  const count = likes?.length || 0;
+  const liked = likes?.some(
+    like => like.user_id === currentUser.id
+  );
+
+  const likeBtn = article.querySelector(".likeBtn");
+  likeBtn.innerHTML = liked
+    ? `♥ <span>Gostaste</span>`
+    : `♡ <span>Gostar</span>`;
+
+  likeBtn.classList.toggle("liked", !!liked);
+
+  article.querySelector(".likeCount").textContent =
+    `${count} ${count === 1 ? "gosto" : "gostos"}`;
+
+  await loadComments(postId, article);
+}
+
+/* COMENTÁRIOS */
+
+async function loadComments(postId, article) {
+  const { data, error } = await supabaseClient
+    .from("comments")
+    .select(`
+      id,
+      post_id,
+      user_id,
+      content,
+      created_at,
+      profiles(name,avatar_url)
+    `)
+    .eq("post_id", postId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const commentsList = article.querySelector(".commentsList");
+  commentsList.innerHTML = "";
+
+  for (const comment of data || []) {
+    const item = document.createElement("div");
+    item.className = "commentItem";
+
+    item.innerHTML = `
+      <img class="smallAvatar"
+        src="${escapeHTML(getAvatar(comment.profiles))}" alt="">
+      <div class="commentBubble">
+        <strong>${escapeHTML(comment.profiles?.name || "Utilizador")}</strong>
+        <p>${escapeHTML(comment.content)}</p>
+        <small>${formatDate(comment.created_at)}</small>
+      </div>
+    `;
+
+    commentsList.appendChild(item);
+  }
+
+  article.querySelector(".commentCount").textContent =
+    `${data?.length || 0} comentários`;
+}
+
+async function submitComment(postId, form) {
+  if (!currentUser) return;
+
+  const input = form.querySelector(".commentInput");
+  const content = input.value.trim();
+
+  if (!content) return;
+
+  const button = form.querySelector("button");
+  setLoading(button, true, "A enviar...");
+
+  const { error } = await supabaseClient
+    .from("comments")
+    .insert({
+      post_id: postId,
+      user_id: currentUser.id,
+      content
+    });
+
+  setLoading(button, false);
+
+  if (error) {
+    console.error(error);
+    showMessage("Erro ao publicar comentário.");
+    return;
+  }
+
+  input.value = "";
+
+  const article = document.querySelector(
+    `.post[data-post-id="${postId}"]`
+  );
+
+  await loadComments(postId, article);
+}
+
+/* ATUALIZAÇÃO EM TEMPO REAL */
+
+function subscribeFeed() {
+  if (!currentUser) return;
+
+  if (feedChannel) {
+    supabaseClient.removeChannel(feedChannel);
+  }
+
+  feedChannel = supabaseClient
+    .channel("nambalo-feed-" + currentUser.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "posts"
+      },
+      async () => {
+        await loadFeed();
+      }
+    )
+    .subscribe();
+}
+  </script><script>
+/* PESQUISA DE UTILIZADORES E PUBLICAÇÕES */
+
+let searchTimer = null;
+
+$("searchInput")?.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+
+  searchTimer = setTimeout(async () => {
+    const query = $("searchInput").value.trim();
+    const results = $("searchResults");
+
+    results.innerHTML = "";
+
+    if (query.length < 2) return;
+
+    const { data: profiles, error } = await supabaseClient
+      .from("profiles")
+      .select("id,name,avatar_url")
+      .ilike("name", `%${query}%`)
+      .limit(20);
+
+    if (error) {
+      console.error(error);
+      results.textContent = "Erro na pesquisa.";
+      return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Pessoas";
+    results.appendChild(heading);
+
+    for (const profile of profiles || []) {
+      const item = document.createElement("div");
+      item.className = "searchUserItem";
+
+      item.innerHTML = `
+        <img class="smallAvatar"
+          src="${escapeHTML(getAvatar(profile))}" alt="">
+        <strong>${escapeHTML(profile.name || "Utilizador")}</strong>
+        <button class="messageUserBtn">Mensagem</button>
+      `;
+
+      item.querySelector(".messageUserBtn").onclick = () => {
+        openChatWithUser(profile);
+      };
+
+      results.appendChild(item);
+    }
+
+    const { data: posts, error: postError } = await supabaseClient
+      .from("posts")
+      .select("id,user_id,content,created_at")
+      .ilike("content", `%${query}%`)
+      .order("created_at", { ascending: false })
+      .limit(20);
+
+    if (postError) {
+      console.error(postError);
+      return;
+    }
+
+    const postHeading = document.createElement("h3");
+    postHeading.textContent = "Publicações";
+    results.appendChild(postHeading);
+
+    for (const post of posts || []) {
+      const item = document.createElement("div");
+      item.className = "searchPostItem";
+
+      item.innerHTML = `
+        <p>${escapeHTML(post.content || "")}</p>
+        <small>${formatDate(post.created_at)}</small>
+      `;
+
+      item.onclick = () => {
+        $("searchScreen").classList.add("hidden");
+        $("app").classList.remove("hidden");
+
+        const target = document.querySelector(
+          `.post[data-post-id="${post.id}"]`
         );
 
-      } else {
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+      };
 
-        showAuthMessage("Conta criada com sucesso!");
+      results.appendChild(item);
+    }
+  }, 400);
+});
 
+/* PESQUISA DE CONVERSAS */
+
+$("messageSearch")?.addEventListener("input", event => {
+  const query = event.target.value.toLowerCase();
+
+  document.querySelectorAll(".conversationItem").forEach(item => {
+    const name = item.dataset.name || "";
+
+    item.style.display = name.includes(query)
+      ? ""
+      : "none";
+  });
+});
+
+/* ABRIR CONVERSA COM UTILIZADOR */
+
+async function openChatWithUser(profile) {
+  if (!currentUser || !profile?.id) return;
+
+  activeChatUser = profile;
+
+  const { data: existing, error } = await supabaseClient
+    .from("conversations")
+    .select("id")
+    .contains("participant_ids", [
+      currentUser.id,
+      profile.id
+    ])
+    .limit(1);
+
+  if (error) {
+    console.error(error);
+    showMessage("Não foi possível abrir a conversa.");
+    return;
+  }
+
+  if (existing?.length) {
+    activeChatId = existing[0].id;
+  } else {
+    const { data, error: createError } = await supabaseClient
+      .from("conversations")
+      .insert({
+        participant_ids: [currentUser.id, profile.id]
+      })
+      .select("id")
+      .single();
+
+    if (createError) {
+      console.error(createError);
+      showMessage("Não foi possível criar a conversa.");
+      return;
+    }
+
+    activeChatId = data.id;
+  }
+
+  $("chatUserName").textContent = profile.name || "Utilizador";
+  $("chatUserAvatar").src = getAvatar(profile);
+
+  showScreen("chatScreen");
+
+  await loadChatMessages();
+  subscribeMessages();
+}
+
+$("newMessageBtn")?.addEventListener("click", () => {
+  showScreen("searchScreen");
+  $("searchInput").focus();
+});
+
+$("backToMessages")?.addEventListener("click", async () => {
+  showScreen("messagesScreen");
+  await loadConversations();
+});
+  </script><script>
+/* SISTEMA DE MENSAGENS PRIVADAS */
+
+async function loadConversations() {
+  if (!currentUser) return;
+
+  const container = $("conversationList");
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("conversations")
+    .select("id,participant_ids,created_at")
+    .contains("participant_ids", [currentUser.id])
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    container.textContent = "Não foi possível carregar as conversas.";
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="emptyState">Ainda não tens conversas.</div>';
+    return;
+  }
+
+  for (const conversation of data) {
+    const otherId = conversation.participant_ids.find(
+      id => id !== currentUser.id
+    );
+
+    if (!otherId) continue;
+
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("id,name,avatar_url")
+      .eq("id", otherId)
+      .maybeSingle();
+
+    if (!profile) continue;
+
+    const item = document.createElement("div");
+    item.className = "conversationItem";
+    item.dataset.name = (profile.name || "").toLowerCase();
+
+    item.innerHTML = `
+      <img class="smallAvatar"
+        src="${escapeHTML(getAvatar(profile))}" alt="">
+      <div class="conversationInfo">
+        <strong>${escapeHTML(profile.name || "Utilizador")}</strong>
+        <small>Conversa privada</small>
+      </div>
+    `;
+
+    item.onclick = async () => {
+      activeChatId = conversation.id;
+      activeChatUser = profile;
+
+      $("chatUserName").textContent = profile.name || "Utilizador";
+      $("chatUserAvatar").src = getAvatar(profile);
+
+      showScreen("chatScreen");
+
+      await loadChatMessages();
+      subscribeMessages();
+    };
+
+    container.appendChild(item);
+  }
+}
+
+/* CARREGAR MENSAGENS */
+
+async function loadChatMessages() {
+  if (!activeChatId) return;
+
+  const container = $("chatMessages");
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("messages")
+    .select(`
+      id,
+      conversation_id,
+      sender_id,
+      content,
+      file_url,
+      created_at
+    `)
+    .eq("conversation_id", activeChatId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    container.textContent = "Erro ao carregar mensagens.";
+    return;
+  }
+
+  for (const message of data || []) {
+    renderMessage(message);
+  }
+
+  container.scrollTop = container.scrollHeight;
+}
+
+/* MOSTRAR MENSAGEM */
+
+function renderMessage(message) {
+  const container = $("chatMessages");
+  const item = document.createElement("div");
+
+  item.className = message.sender_id === currentUser.id
+    ? "messageBubble ownMessage"
+    : "messageBubble otherMessage";
+
+  item.innerHTML = `
+    <p>${escapeHTML(message.content || "")}</p>
+    ${
+      message.file_url
+        ? `<a href="${escapeHTML(message.file_url)}" target="_blank" rel="noopener">Abrir ficheiro</a>`
+        : ""
+    }
+    <small>${formatDate(message.created_at)}</small>
+  `;
+
+  container.appendChild(item);
+}
+
+/* ENVIAR MENSAGEM */
+
+$("chatForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser || !activeChatId) return;
+
+  const content = $("chatInput").value.trim();
+
+  if (!content && !selectedChatFile) return;
+
+  let fileUrl = null;
+
+  try {
+    if (selectedChatFile) {
+      fileUrl = await uploadMedia(selectedChatFile, "messages");
+    }
+
+    const { error } = await supabaseClient
+      .from("messages")
+      .insert({
+        conversation_id: activeChatId,
+        sender_id: currentUser.id,
+        content,
+        file_url: fileUrl
+      });
+
+    if (error) throw error;
+
+    $("chatInput").value = "";
+    selectedChatFile = null;
+
+    await loadChatMessages();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("Não foi possível enviar a mensagem.");
+  }
+});
+
+/* ANEXAR FICHEIRO */
+
+$("chatAttachBtn")?.addEventListener("click", () => {
+  $("chatFileInput").click();
+});
+
+$("chatFileInput")?.addEventListener("change", event => {
+  selectedChatFile = event.target.files[0] || null;
+
+  if (selectedChatFile) {
+    $("chatInput").placeholder =
+      "Ficheiro selecionado: " + selectedChatFile.name;
+  }
+});
+
+/* MENSAGENS EM TEMPO REAL */
+
+function subscribeMessages() {
+  if (!activeChatId) return;
+
+  if (messageChannel) {
+    supabaseClient.removeChannel(messageChannel);
+  }
+
+  messageChannel = supabaseClient
+    .channel("chat-" + activeChatId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
+        filter: "conversation_id=eq." + activeChatId
+      },
+      async payload => {
+        if (payload.new.sender_id !== currentUser.id) {
+          await loadChatMessages();
+        }
       }
+    )
+    .subscribe();
+}
+  </script><script>
+/* NOTIFICAÇÕES REAIS */
 
-    } else {
+async function loadNotifications() {
+  if (!currentUser) return;
 
-      const {data,error} =
-        await sb.auth.signInWithPassword({
-          email,
-          password
+  const container = $("notificationsList");
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("notifications")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    container.textContent = "Não foi possível carregar notificações.";
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="emptyState">Não tens notificações.</div>';
+    return;
+  }
+
+  for (const notification of data) {
+    const item = document.createElement("div");
+    item.className = "notificationItem";
+
+    item.innerHTML = `
+      <div class="notificationContent">
+        <p>${escapeHTML(notification.content || "Nova notificação")}</p>
+        <small>${formatDate(notification.created_at)}</small>
+      </div>
+    `;
+
+    if (!notification.read) {
+      item.classList.add("unread");
+    }
+
+    item.onclick = async () => {
+      await supabaseClient
+        .from("notifications")
+        .update({ read: true })
+        .eq("id", notification.id)
+        .eq("user_id", currentUser.id);
+
+      item.classList.remove("unread");
+    };
+
+    container.appendChild(item);
+  }
+}
+
+/* CRIAR NOTIFICAÇÃO PARA OUTRO UTILIZADOR */
+
+async function createNotification(userId, content, postId = null) {
+  if (!userId || userId === currentUser.id) return;
+
+  const { error } = await supabaseClient
+    .from("notifications")
+    .insert({
+      user_id: userId,
+      sender_id: currentUser.id,
+      content,
+      post_id: postId,
+      read: false
+    });
+
+  if (error) {
+    console.error("Erro ao criar notificação:", error);
+  }
+}
+
+/* NOTIFICAÇÃO DE GOSTO */
+
+async function notifyPostLike(postId) {
+  const post = currentPosts.find(item => item.id === postId);
+
+  if (!post) return;
+
+  await createNotification(
+    post.user_id,
+    `${currentProfile?.name || "Alguém"} gostou da tua publicação.`,
+    postId
+  );
+}
+
+/* NOTIFICAÇÃO DE COMENTÁRIO */
+
+async function notifyPostComment(postId, content) {
+  const post = currentPosts.find(item => item.id === postId);
+
+  if (!post) return;
+
+  await createNotification(
+    post.user_id,
+    `${currentProfile?.name || "Alguém"} comentou: ${content}`,
+    postId
+  );
+}
+
+/* CARREGAR PRODUTOS DO MERCADO */
+
+async function loadShop() {
+  const container = $("shopProducts");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    container.textContent = "Não foi possível carregar os produtos.";
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="emptyState">Ainda não existem produtos no mercado.</div>';
+    return;
+  }
+
+  for (const product of data) {
+    const card = document.createElement("div");
+    card.className = "productCard";
+
+    card.innerHTML = `
+      ${
+        product.image_url
+          ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
+          : ""
+      }
+      <h3>${escapeHTML(product.name || "Produto")}</h3>
+      <p>${escapeHTML(product.description || "")}</p>
+      <strong>${escapeHTML(String(product.price || 0))} Kz</strong>
+      <button class="contactSellerBtn">Contactar vendedor</button>
+    `;
+
+    card.querySelector(".contactSellerBtn").onclick = async () => {
+      const { data: seller } = await supabaseClient
+        .from("profiles")
+        .select("id,name,avatar_url")
+        .eq("id", product.user_id)
+        .maybeSingle();
+
+      if (seller) {
+        await openChatWithUser(seller);
+      }
+    };
+
+    container.appendChild(card);
+  }
+}
+  </script><script>
+/* HISTÓRIAS DO NAM BALOCHAT */
+
+async function loadStories() {
+  if (!currentUser) return;
+
+  const container = $("storiesContainer");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const { data, error } = await supabaseClient
+    .from("stories")
+    .select(`
+      id,
+      user_id,
+      image_url,
+      caption,
+      created_at,
+      profiles(name,avatar_url)
+    `)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  for (const story of data || []) {
+    const profile = story.profiles || {};
+
+    const item = document.createElement("button");
+    item.className = "storyItem";
+
+    item.innerHTML = `
+      <div class="storyRing">
+        <img src="${escapeHTML(getAvatar(profile))}" alt="">
+      </div>
+      <span>${escapeHTML(profile.name || "Utilizador")}</span>
+    `;
+
+    item.onclick = () => openStory(story);
+
+    container.appendChild(item);
+  }
+}
+
+/* ADICIONAR HISTÓRIA */
+
+$("addStoryBtn")?.addEventListener("click", async () => {
+  const input = document.createElement("input");
+
+  input.type = "file";
+  input.accept = "image/*,video/*";
+
+  input.onchange = async () => {
+    const file = input.files[0];
+
+    if (!file || !currentUser) return;
+
+    try {
+      const mediaUrl = await uploadMedia(file, "stories");
+
+      const { error } = await supabaseClient
+        .from("stories")
+        .insert({
+          user_id: currentUser.id,
+          image_url: mediaUrl,
+          caption: ""
         });
 
       if (error) throw error;
 
-      if (!data.session) {
-        throw new Error("Não foi possível iniciar a sessão.");
-      }
+      await loadStories();
 
-      await loadAuthenticatedUser(data.user);
-
+    } catch (error) {
+      console.error(error);
+      showMessage("Não foi possível publicar a história.");
     }
+  };
 
-  } catch(error) {
-
-    showAuthMessage(
-      error.message || "Ocorreu um erro na autenticação.",
-      true
-    );
-
-  } finally {
-
-    authBusy = false;
-    button.disabled = false;
-
-    button.textContent =
-      authMode === "signup"
-        ? "Criar conta"
-        : "Entrar no NambaloChat";
-
-  }
-
+  input.click();
 });
 
-/* RECUPERAÇÃO DE SENHA */
+/* ABRIR HISTÓRIA */
 
-$("recoverPassword").addEventListener("click", async () => {
+function openStory(story) {
+  $("storyViewerImage").src = story.image_url || "";
+  $("storyViewerCaption").textContent = story.caption || "";
+  $("storyViewer").classList.remove("hidden");
+}
 
-  const email = $("authEmail").value.trim();
-
-  if (!email) {
-    showAuthMessage("Introduz primeiro o teu e-mail.", true);
-    return;
-  }
-
-  try {
-
-    const {error} =
-      await sb.auth.resetPasswordForEmail(email,{
-        redirectTo:window.location.origin +
-          window.location.pathname
-      });
-
-    if (error) throw error;
-
-    showAuthMessage(
-      "Enviámos um link de recuperação para o teu e-mail."
-    );
-
-  } catch(error) {
-
-    showAuthMessage(error.message,true);
-
-  }
-
+$("closeStoryViewer")?.addEventListener("click", () => {
+  $("storyViewer").classList.add("hidden");
 });
 
-/* CARREGAR PERFIL REAL */
+/* ATUALIZAR HISTÓRIAS AO ENTRAR */
 
-async function loadAuthenticatedUser(user) {
+const originalEnterApp = enterApp;
 
-  const {data,error} = await sb
-    .from("profiles")
-    .select("id,name,email")
-    .eq("id",user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  if (!data) {
-
-    const {data:created,error:createError} =
-      await sb.from("profiles").insert({
-        id:user.id,
-        name:user.user_metadata?.name ||
-          user.email.split("@")[0],
-        email:user.email
-      }).select().single();
-
-    if (createError) throw createError;
-
-    window.NAMBALO.profile = created;
-
-  } else {
-
-    window.NAMBALO.profile = data;
-
-  }
-
-  showApplication(user);
-
-}
-
-/* RESTAURAR SESSÃO E TRATAR CONFIRMAÇÃO */
-
-sb.auth.onAuthStateChange((event,session) => {
-
-  if (session?.user) {
-
-    setTimeout(async () => {
-
-      try {
-        await loadAuthenticatedUser(session.user);
-      } catch(error) {
-        console.error("Erro ao carregar perfil:",error);
-        showAuthentication();
-        showAuthMessage(
-          "Não foi possível carregar o perfil: " +
-          error.message,true
-        );
-      }
-
-    },0);
-
-  } else if (event === "SIGNED_OUT") {
-
-    showAuthentication();
-
-  }
-
-});
-
-/* TERMINAR SESSÃO */
-
-$("logoutButton").addEventListener("click",async () => {
-
-  if (!confirm("Queres realmente terminar a sessão?")) {
-    return;
-  }
-
-  const {error} = await sb.auth.signOut();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  showAuthentication();
-
-});
-
-/* VERIFICAR SESSÃO EXISTENTE */
-
-async function initializeNambalo() {
-
-  try {
-
-    const {data,error} = await sb.auth.getSession();
-
-    if (error) throw error;
-
-    if (data.session?.user) {
-      await loadAuthenticatedUser(data.session.user);
-    } else {
-      showAuthentication();
-    }
-
-  } catch(error) {
-
-    console.error("Erro ao iniciar NambaloChat:",error);
-    showAuthentication();
-
-  }
-
-}
-
-initializeNambalo();
-
-</script>
-
-<!-- A PARTE 2 CONTINUA AQUI -->
-
-<!-- ==============================
-     NAMBALOCHAT - PARTE 2
-     PÁGINA INICIAL + NAMBALO AI
-================================== -->
-
-<style>
-.nambalo-home {
-  padding: 14px;
-  padding-bottom: 95px;
-  color: var(--text-color, #f5f5f5);
-}
-
-.nambalo-welcome {
-  font-size: 19px;
-  font-weight: 700;
-  margin: 8px 0 5px;
-}
-
-.nambalo-subtitle {
-  font-size: 12px;
-  opacity: .65;
-  margin-bottom: 18px;
-}
-
-/* ACESSO DISCRETO À IA */
-.nambalo-ai-entry {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  margin: 12px 0 20px;
-  border: 1px solid rgba(130,130,255,.20);
-  border-radius: 16px;
-  background: rgba(120,110,255,.07);
-  cursor: pointer;
-  transition: .2s;
-}
-
-.nambalo-ai-entry:active {
-  transform: scale(.98);
-}
-
-.nambalo-ai-symbol {
-  width: 39px;
-  height: 39px;
-  border-radius: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg,#7565ff,#28c8d8);
-  flex-shrink: 0;
-}
-
-.nambalo-ai-symbol svg {
-  width: 25px;
-  height: 25px;
-  fill: none;
-  stroke: white;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.nambalo-ai-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .15px;
-}
-
-.nambalo-ai-name {
-  font-size: 11px;
-  opacity: .65;
-  margin-top: 3px;
-}
-
-/* ÁREA DE CONVERSA COM IA */
-.nambalo-ai-screen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--app-bg, #101116);
-  color: var(--text-color, white);
-  flex-direction: column;
-}
-
-.nambalo-ai-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-  border-bottom: 1px solid rgba(150,150,150,.15);
-}
-
-.nambalo-ai-back {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.nambalo-ai-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-}
-
-.nambalo-ai-message {
-  padding: 12px 14px;
-  border-radius: 15px;
-  margin-bottom: 12px;
-  max-width: 88%;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.nambalo-ai-message.user {
-  background: #6255dc;
-  color: white;
-  margin-left: auto;
-}
-
-.nambalo-ai-message.bot {
-  background: rgba(130,130,150,.13);
-  margin-right: auto;
-}
-
-.nambalo-ai-input-area {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(150,150,150,.15);
-}
-
-.nambalo-ai-input-area input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  border-radius: 24px;
-  padding: 13px 15px;
-  background: rgba(130,130,150,.13);
-  color: inherit;
-  font-size: 14px;
-}
-
-.nambalo-ai-send {
-  width: 45px;
-  height: 45px;
-  border: 0;
-  border-radius: 50%;
-  background: #7565ff;
-  color: white;
-  font-size: 19px;
-  cursor: pointer;
-}
-
-.nambalo-ai-status {
-  font-size: 11px;
-  opacity: .65;
-  padding: 0 15px 8px;
-}
-</style>
-
-<!-- ÁREA INICIAL -->
-<script>
-window.loadNambaloHome = function () {
-  const page = document.getElementById("pageContent");
-  if (!page) return;
-
-  page.innerHTML = `
-    <div class="nambalo-home">
-
-      <div class="nambalo-welcome">
-        Bem-vindo ao NambaloChat
-      </div>
-
-      <div class="nambalo-subtitle">
-        Liga-te, partilha e conversa.
-      </div>
-
-      <!-- ACESSO À INTELIGÊNCIA ARTIFICIAL -->
-      <div class="nambalo-ai-entry"
-           onclick="openNambaloAI()">
-
-        <div class="nambalo-ai-symbol">
-          <svg viewBox="0 0 32 32">
-            <path d="M16 3.5c-4.8 0-8.5 3.5-8.5 8.1 0 2.2.9 4.1 2.4 5.5L6 24.5l8-2.2c.7.2 1.4.3 2.1.3 4.8 0 8.5-3.5 8.5-8.1S20.8 3.5 16 3.5Z"/>
-            <path d="M11 13.5c1.2-2.2 3-3.3 5-3.3 2 0 3.8 1.1 5 3.3"/>
-            <path d="M12 17.5c1.1 1 2.4 1.5 4 1.5s2.9-.5 4-1.5"/>
-          </svg>
-        </div>
-
-        <div>
-          <div class="nambalo-ai-title">
-            Assistente Inteligente
-          </div>
-          <div class="nambalo-ai-name">
-            Nambalo AI
-          </div>
-        </div>
-
-      </div>
-
-      <div id="nambaloHomeContent"></div>
-
-    </div>
-  `;
+enterApp = async function() {
+  await originalEnterApp();
+  await loadStories();
 };
-</script>
 
-<!-- JANELA DO NAM BALO AI -->
-<div id="nambaloAIScreen" class="nambalo-ai-screen">
+/* ATUALIZAR FEED COM GESTO */
 
-  <div class="nambalo-ai-header">
-    <button class="nambalo-ai-back"
-            onclick="closeNambaloAI()">‹</button>
+let touchStartY = 0;
 
-    <div class="nambalo-ai-symbol">
-      <svg viewBox="0 0 32 32">
-        <path d="M16 3.5c-4.8 0-8.5 3.5-8.5 8.1 0 2.2.9 4.1 2.4 5.5L6 24.5l8-2.2c.7.2 1.4.3 2.1.3 4.8 0 8.5-3.5 8.5-8.1S20.8 3.5 16 3.5Z"/>
-        <path d="M11 13.5c1.2-2.2 3-3.3 5-3.3 2 0 3.8 1.1 5 3.3"/>
-        <path d="M12 17.5c1.1 1 2.4 1.5 4 1.5s2.9-.5 4-1.5"/>
-      </svg>
-    </div>
+document.addEventListener("touchstart", event => {
+  if (window.scrollY === 0) {
+    touchStartY = event.touches[0].clientY;
+  }
+}, { passive: true });
 
-    <div>
-      <div class="nambalo-ai-title">Assistente Inteligente</div>
-      <div class="nambalo-ai-name">Nambalo AI</div>
-    </div>
-  </div>
+document.addEventListener("touchend", async event => {
+  if (!currentUser || activeScreen !== "home") return;
 
-  <div id="nambaloAIMessages" class="nambalo-ai-messages">
-    <div class="nambalo-ai-message bot">
-      Olá! Sou o Nambalo AI. Como posso ajudar?
-    </div>
-  </div>
+  const touchEndY = event.changedTouches[0].clientY;
+  const distance = touchEndY - touchStartY;
 
-  <div id="nambaloAIStatus" class="nambalo-ai-status"></div>
+  if (touchStartY > 0 && distance > 120 && window.scrollY === 0) {
+    await loadFeed();
+    await loadStories();
+  }
 
-  <div class="nambalo-ai-input-area">
-    <input id="nambaloAIInput"
-           type="text"
-           placeholder="Escreve a tua mensagem..."
-           onkeydown="if(event.key==='Enter') sendNambaloAI()">
+  touchStartY = 0;
+});
+  </script><script>
+/* ASSISTENTE NAM BALO AI */
 
-    <button class="nambalo-ai-send"
-            onclick="sendNambaloAI()">➤</button>
-  </div>
+const aiHistory = [];
 
-</div>
+$("aiForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
 
-<!-- PUTER AI -->
-<script src="https://js.puter.com/v2/"></script>
+  const input = $("aiInput");
+  const question = input.value.trim();
 
-<script>
-function openNambaloAI() {
-  document.getElementById("nambaloAIScreen").style.display = "flex";
-  setTimeout(() => {
-    document.getElementById("nambaloAIInput").focus();
-  }, 100);
-}
+  if (!question) return;
 
-function closeNambaloAI() {
-  document.getElementById("nambaloAIScreen").style.display = "none";
-}
+  const container = $("aiConversation");
 
-function addNambaloAIMessage(message, type) {
-  const area = document.getElementById("nambaloAIMessages");
-  const item = document.createElement("div");
+  const userMessage = document.createElement("div");
+  userMessage.className = "aiUserMessage";
+  userMessage.textContent = question;
 
-  item.className = "nambalo-ai-message " + type;
-  item.textContent = message;
+  container.appendChild(userMessage);
 
-  area.appendChild(item);
-  area.scrollTop = area.scrollHeight;
+  aiHistory.push({
+    role: "user",
+    content: question
+  });
 
-  return item;
-}
-
-async function sendNambaloAI() {
-  const input = document.getElementById("nambaloAIInput");
-  const status = document.getElementById("nambaloAIStatus");
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  addNambaloAIMessage(message, "user");
   input.value = "";
-  input.disabled = true;
 
-  status.textContent = "Nambalo AI está a responder...";
+  const loading = document.createElement("div");
+  loading.className = "aiLoading";
+  loading.textContent = "A preparar resposta...";
+  container.appendChild(loading);
 
-  const responseBox = addNambaloAIMessage(
-    "A preparar resposta...",
-    "bot"
-  );
+  container.scrollTop = container.scrollHeight;
 
   try {
-    if (!window.puter || !puter.ai) {
-      throw new Error("O serviço de inteligência artificial ainda não carregou. Verifica a ligação à internet.");
+    /*
+      Para respostas reais de inteligência artificial,
+      configura uma API de IA ou um serviço próprio.
+      Esta interface não inventa respostas automáticas.
+    */
+
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: aiHistory
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Serviço de inteligência artificial indisponível.");
     }
 
-    const response = await puter.ai.chat(
-      message
-    );
+    const result = await response.json();
 
-    let answer = "";
+    loading.remove();
 
-    if (typeof response === "string") {
-      answer = response;
-    } else if (response?.message?.content) {
-      answer = response.message.content;
-    } else {
-      answer = JSON.stringify(response);
-    }
+    const answer = document.createElement("div");
+    answer.className = "aiAssistantMessage";
+    answer.textContent = result.reply || "Sem resposta.";
 
-    responseBox.textContent = answer || "Não consegui obter uma resposta.";
+    container.appendChild(answer);
+
+    aiHistory.push({
+      role: "assistant",
+      content: result.reply || ""
+    });
 
   } catch (error) {
-    responseBox.textContent =
-      "Não foi possível obter uma resposta agora. Verifica a ligação ou tenta novamente.";
-    console.error("Nambalo AI:", error);
+    loading.remove();
 
-  } finally {
-    input.disabled = false;
-    status.textContent = "";
-    input.focus();
+    const answer = document.createElement("div");
+    answer.className = "aiAssistantMessage";
+    answer.textContent =
+      "O assistente ainda precisa de um serviço de IA ligado para responder.";
+
+    container.appendChild(answer);
   }
+
+  container.scrollTop = container.scrollHeight;
+});
+
+/* CRIAR PUBLICAÇÃO A PARTIR DA NAVEGAÇÃO */
+
+$("navCreate")?.addEventListener("click", () => {
+  $("app").classList.remove("hidden");
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.add("hidden");
+  });
+
+  $("postText").focus();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+/* PARTILHAR PERFIL */
+
+async function shareProfile() {
+  const profileUrl =
+    location.origin + location.pathname + "?user=" + currentUser.id;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "NambaloChat",
+        text: "Visita o meu perfil no NambaloChat",
+        url: profileUrl
+      });
+    } catch (error) {}
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(profileUrl);
+    showMessage("Ligação do perfil copiada.");
+  }
+}
+
+/* ESTADO DE LIGAÇÃO */
+
+window.addEventListener("online", () => {
+  if (currentUser) {
+    loadFeed();
+  }
+});
+
+window.addEventListener("offline", () => {
+  showMessage("Sem ligação à internet.");
+});
+
+/* EVITAR DUPLO ENVIO DE FORMULÁRIOS */
+
+document.querySelectorAll("form").forEach(form => {
+  form.addEventListener("submit", event => {
+    const submitButton = form.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (submitButton?.disabled) {
+      event.preventDefault();
+    }
+  });
+});
+  </script><script>
+// ===============================
+// PARTE 14 — FUNÇÕES COMPLEMENTARES
+// ===============================
+
+// MICROFONE PARA ESCREVER POR VOZ
+function iniciarMicrofone(campoId) {
+    const campo = document.getElementById(campoId);
+    const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Reconhecimento) {
+        mostrarMensagem("O teu navegador não suporta reconhecimento de voz.");
+        return;
+    }
+
+    const reconhecimento = new Reconhecimento();
+    reconhecimento.lang = "pt-PT";
+    reconhecimento.continuous = false;
+    reconhecimento.interimResults = false;
+
+    reconhecimento.onstart = () => mostrarMensagem("Estou a ouvir...");
+    reconhecimento.onresult = evento => {
+        campo.value += " " + evento.results[0][0].transcript;
+    };
+    reconhecimento.onerror = () => mostrarMensagem("Não foi possível captar a voz.");
+    reconhecimento.start();
+}
+
+// BOTÃO DE VOZ NO CHAT
+const botaoVozChat = document.getElementById("messageInput");
+
+if (botaoVozChat) {
+    botaoVozChat.addEventListener("dblclick", () => {
+        iniciarMicrofone("messageInput");
+    });
+}
+
+// CONTROLO DE TECLADO
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") {
+        document.querySelectorAll(".modal").forEach(modal => {
+            modal.classList.add("hidden");
+        });
+
+        const storyViewer = document.getElementById("storyViewer");
+        if (storyViewer) storyViewer.classList.add("hidden");
+    }
+});
+
+// PARTILHAR PERFIL
+async function partilharPerfil() {
+    const url = window.location.origin + window.location.pathname;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "NambaloChat",
+                text: "Encontra-me no NambaloChat!",
+                url: url
+            });
+        } catch (erro) {
+            console.log("Partilha cancelada.");
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(url);
+            mostrarMensagem("Link copiado!");
+        } catch (erro) {
+            mostrarMensagem("Não foi possível copiar o link.");
+        }
+    }
+}
+
+// BOTÃO DE PARTILHA DO PERFIL
+const shareProfileBtn = document.getElementById("shareProfileBtn");
+
+if (shareProfileBtn) {
+    shareProfileBtn.addEventListener("click", partilharPerfil);
+}
+
+// CONTROLO DE LIGAÇÃO À INTERNET
+window.addEventListener("online", () => {
+    mostrarMensagem("Ligação à internet restabelecida.");
+});
+
+window.addEventListener("offline", () => {
+    mostrarMensagem("Estás sem ligação à internet.");
+});
+
+// ATUALIZAR FEED
+const refreshFeedBtn = document.getElementById("refreshFeedBtn");
+
+if (refreshFeedBtn) {
+    refreshFeedBtn.addEventListener("click", async () => {
+        await carregarPosts();
+        mostrarMensagem("Publicações atualizadas.");
+    });
+}
+
+// BOTÃO PARA LIMPAR PESQUISA
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+
+        if (searchInput) searchInput.value = "";
+        if (searchResults) searchResults.innerHTML = "";
+    });
+}
+
+// EVITAR SUBMISSÃO DE FORMULÁRIOS POR ENTER
+document.querySelectorAll("form").forEach(formulario => {
+    formulario.addEventListener("submit", evento => {
+        evento.preventDefault();
+    });
+});
+
+// PREPARAR INTERFACE
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("button").forEach(botao => {
+        if (!botao.getAttribute("type")) {
+            botao.setAttribute("type", "button");
+        }
+    });
+});
+  </script><script>
+// ========================================
+// PARTE 15 — INICIALIZAÇÃO DO NAMBALOCHAT
+// ========================================
+
+// VERIFICAR SESSÃO AO ABRIR A APLICAÇÃO
+async function iniciarNambaloChat() {
+    try {
+        if (typeof supabase === "undefined") {
+            console.error("Supabase não foi inicializado.");
+            mostrarMensagem("Erro na ligação ao Supabase.");
+            return;
+        }
+
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+            utilizadorAtual = data.session.user;
+
+            if (typeof carregarPerfil === "function") {
+                await carregarPerfil();
+            }
+
+            if (typeof enterApp === "function") {
+                await enterApp();
+            }
+        } else {
+            const loginForm = document.getElementById("loginForm");
+            const app = document.getElementById("app");
+
+            if (loginForm) loginForm.classList.remove("hidden");
+            if (app) app.classList.add("hidden");
+        }
+    } catch (erro) {
+        console.error("Erro ao iniciar:", erro);
+        mostrarMensagem("Não foi possível iniciar a aplicação.");
+    }
+}
+
+// FECHAR MODAIS AO CLICAR FORA
+document.addEventListener("click", evento => {
+    if (evento.target.classList.contains("modal")) {
+        evento.target.classList.add("hidden");
+    }
+});
+
+// PROTEGER A APLICAÇÃO CONTRA ERROS NÃO TRATADOS
+window.addEventListener("unhandledrejection", evento => {
+    console.error("Erro na aplicação:", evento.reason);
+});
+
+// INICIAR A APLICAÇÃO
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarNambaloChat);
+} else {
+    iniciarNambaloChat();
 }
 </script>
 
-<!-- FIM DA PARTE 2 -->
 </body>
 </html>
