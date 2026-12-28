@@ -1288,7 +1288,7 @@ a {
     await sb.from("profiles").upsert({
       id: user.id, name: name, email: user.email
     });
-    NCX.showApp({ id: user.id, name: name, email: user.email });
+    NCX.showApp({ id: user.id, name: name, email: user.email });NCX.user.id = user.id;
   }
 
   NCX.initAuthentication = function () {
