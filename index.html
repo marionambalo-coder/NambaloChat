@@ -2045,7 +2045,111 @@ a {
 
 })();
 </script>
+<script>
+window.addEventListener("load", function () {
+  const NCX = window.NCX;
+  if (!NCX || !NCX.supabase) return;
+  const sb = NCX.supabase;
 
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  NCX.renderComposer = function () {
+    const host = NCX.$("ncxPostComposerArea");
+    if (!host) return;
+    host.replaceChildren();
+
+    const box = el("div", "ncx-composer");
+    const top = el("div", "ncx-composer-top");
+    const avatar = el("div", "ncx-user-circle",
+      NCX.user && NCX.user.name ? NCX.user.name.charAt(0).toUpperCase() : "N");
+    const area = el("textarea");
+    area.id = "ncxNewPost";
+    area.placeholder = "O que estás a pensar?";
+    top.append(avatar, area);
+
+    const actions = el("div", "ncx-composer-actions");
+    const publish = el("button", "ncx-publish-button", "Publicar");
+    publish.type = "button";
+    publish.addEventListener("click", async function () {
+      const content = area.value.trim();
+      if (!content) { NCX.toast("Escreve alguma coisa antes de publicar."); return; }
+      if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
+      publish.disabled = true;
+      const { error } = await sb.from("posts")
+        .insert({ author_id: NCX.user.id, content: content });
+      publish.disabled = false;
+      if (error) { NCX.toast(error.message); return; }
+      area.value = "";
+      NCX.toast("Publicação criada com sucesso!", "success");
+      NCX.renderFeed();
+    });
+
+    actions.append(publish);
+    box.append(top, actions);
+    host.appendChild(box);
+  };
+
+  NCX.renderFeed = async function () {
+    const host = NCX.$("ncxSocialFeed");
+    if (!host) return;
+    host.querySelectorAll(".ncx-feed-post, .ncx-empty")
+      .forEach(function (item) { item.remove(); });
+
+    const { data, error } = await sb.from("posts")
+      .select("id, content, created_at, author_id, profiles(name)")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) { NCX.toast(error.message); return; }
+
+    if (!data.length) {
+      host.appendChild(el("div", "ncx-empty",
+        "Ainda não há publicações. Sê o primeiro a publicar."));
+      return;
+    }
+
+    data.forEach(function (post) {
+      const name = post.profiles && post.profiles.name
+        ? post.profiles.name : "Utilizador";
+      const card = el("article", "ncx-feed-post");
+      const head = el("div", "ncx-post-header");
+      const avatar = el("div", "ncx-user-circle", name.charAt(0).toUpperCase());
+      const user = el("div", "ncx-post-user");
+      user.append(el("strong", "", name),
+        el("small", "", new Intl.DateTimeFormat("pt-AO", {
+          day: "2-digit", month: "short",
+          hour: "2-digit", minute: "2-digit"
+        }).format(new Date(post.created_at))));
+      head.append(avatar, user);
+
+      if (NCX.user && NCX.user.id === post.author_id) {
+        const del = el("button", "", "Apagar");
+        del.type = "button";
+        del.addEventListener("click", async function () {
+          const { error } = await sb.from("posts")
+            .delete().eq("id", post.id);
+          if (error) { NCX.toast(error.message); return; }
+          NCX.renderFeed();
+        });
+        head.appendChild(del);
+      }
+
+      card.append(head, el("p", "ncx-post-content", post.content));
+      host.appendChild(card);
+    });
+  };
+
+  if (NCX.user) {
+    NCX.renderComposer();
+    NCX.renderFeed();
+  }
+});
+</script>
 <!-- A PARTE 4 CONTINUA AQUI -->
 <!-- =========================================
      NAMBALOCHAT — PARTE 4 DE 15
