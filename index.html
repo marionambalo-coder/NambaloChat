@@ -2137,6 +2137,46 @@ window.addEventListener("load", function () {
           NCX.renderFeed();
         });
         head.appendChild(del);
+        const actions = o("div", "ncx-post-actions");
+const likeBtn = o("button", "", "❤ 0");
+const commentBtn = o("button", "", "💬 0");
+likeBtn.type = "button";
+commentBtn.type = "button";
+
+sb.from("likes").select("*", { count: "exact", head: true })
+  .eq("post_id", post.id)
+  .then(function (r) { likeBtn.textContent = "❤ " + (r.count || 0); });
+
+sb.from("comments").select("*", { count: "exact", head: true })
+  .eq("post_id", post.id)
+  .then(function (r) { commentBtn.textContent = "💬 " + (r.count || 0); });
+
+likeBtn.addEventListener("click", async function () {
+  if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
+  const found = await sb.from("likes").select("post_id")
+    .eq("post_id", post.id).eq("user_id", NCX.user.id);
+  if (found.data && found.data.length) {
+    await sb.from("likes").delete()
+      .eq("post_id", post.id).eq("user_id", NCX.user.id);
+  } else {
+    await sb.from("likes").insert({ post_id: post.id, user_id: NCX.user.id });
+  }
+  NCX.renderFeed();
+});
+
+commentBtn.addEventListener("click", async function () {
+  if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
+  const text = prompt("Escreve o teu comentário:");
+  if (!text) return;
+  const r = await sb.from("comments").insert({
+    post_id: post.id, author_id: NCX.user.id, content: text
+  });
+  if (r.error) { NCX.toast(r.error.message); return; }
+  NCX.renderFeed();
+});
+
+actions.append(likeBtn, commentBtn);
+Promise.resolve().then(function () { card.appendChild(actions); });card.appendChild(actions);
       }
 
       card.append(head, el("p", "ncx-post-content", post.content));
