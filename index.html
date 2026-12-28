@@ -6527,6 +6527,53 @@ window.addEventListener("load", async function () {
     if (window.NCX && NCX.toast) NCX.toast("Erro Supabase: " + e.message, "error");
   }
 });
+    </script><script>
+(function(){
+  function postsKey(){
+    return Object.keys(localStorage).find(function(k){return k.indexOf("social_po")>-1;});
+  }
+  async function syncPosts(){
+    try{
+      var remote = await window.ncxDb("posts?select=*&order=created_at.desc&limit=100");
+      var key = postsKey(); if(!key) return;
+      var local = [];
+      try{ local = JSON.parse(localStorage.getItem(key)) || []; }catch(e){}
+      var byId = {};
+      local.forEach(function(p){ byId[p.id]=p; });
+      var mapped = remote.map(function(r){
+        var old = byId[r.id] || {};
+        return {id:r.id, author:r.author, content:r.content,
+          createdAt:Date.parse(r.created_at),
+          likes:old.likes||0, comments:old.comments||0, liked:!!old.liked};
+      });
+      var rest = local.filter(function(p){
+        return !mapped.some(function(m){
+          return m.id===p.id ||
+            (m.author===p.author && m.content===p.content &&
+             Math.abs(m.createdAt-(p.createdAt||0))<600000);
+        });
+      });
+      var merged = mapped.concat(rest).sort(function(a,b){return b.createdAt-a.createdAt;});
+      if(JSON.stringify(merged)!==JSON.stringify(local)){
+        localStorage.setItem(key, JSON.stringify(merged));
+        if(window.NCX && NCX.renderFeed) NCX.renderFeed();
+      }
+    }catch(e){}
+  }
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button") : null;
+    if(!btn || btn.textContent.trim().indexOf("Publicar")!==0) return;
+    var ta = document.getElementById("ncxNewPost");
+    var text = ta ? ta.value.trim() : "";
+    if(!text) return;
+    var author = (window.NCX && NCX.user && NCX.user.name) || "Utilizador";
+    window.ncxDb("posts",{method:"POST",body:{author:author,content:text}})
+      .then(function(){ setTimeout(syncPosts,800); })
+      .catch(function(){ if(window.NCX&&NCX.toast) NCX.toast("Não foi possível publicar online"); });
+  }, true);
+  window.addEventListener("load", function(){ setTimeout(syncPosts,1000); });
+  setInterval(syncPosts, 20000);
+})();
     </script></body>
 </html>
 
