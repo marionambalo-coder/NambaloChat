@@ -6630,6 +6630,55 @@ setInterval(function(){
     else { seen[key] = true; }
   });
 }, 800);
+            </script><script>
+(function(){
+  var origFetch = window.fetch;
+  window.fetch = function(url, options){
+    try{
+      var u = new URL(url, location.href);
+      if(u.pathname.indexOf("/auth/v1/") > -1){
+        u.searchParams.set("redirect_to",
+          "https://marionambalo-coder.github.io/NambaloChat/");
+        url = u.toString();
+      }
+    }catch(e){}
+    return origFetch(url, options);
+  };
+
+  function temSessao(){
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i).toLowerCase();
+      if(k.indexOf("supabase")>-1 || k.indexOf("auth")>-1 ||
+         k.indexOf("token")>-1 || k.indexOf("session")>-1 ||
+         k.indexOf("ncx")>-1) return true;
+    }
+    return false;
+  }
+
+  if(temSessao()){
+    var capa = document.createElement("div");
+    capa.style.cssText = "position:fixed;inset:0;z-index:99999;" +
+      "background:#0b141a;color:#fff;display:flex;align-items:center;" +
+      "justify-content:center;font-size:22px;font-family:sans-serif";
+    capa.textContent = "NambaloChat";
+    document.body.appendChild(capa);
+    setTimeout(function(){ capa.remove(); }, 2200);
+  }
+
+  var btn = document.createElement("button");
+  btn.textContent = "☰";
+  btn.style.cssText = "position:fixed;top:10px;right:10px;z-index:99998;" +
+    "width:42px;height:42px;border-radius:50%;border:none;" +
+    "background:#1f2c34;color:#fff;font-size:20px";
+  btn.onclick = function(){
+    if(confirm("Terminar sessão?")){
+      localStorage.clear();
+      sessionStorage.clear();
+      location.reload();
+    }
+  };
+  document.body.appendChild(btn);
+})();
             </script></body>
 </html>
 
