@@ -746,12 +746,7 @@ a{color:inherit;text-decoration:none}
     var area = $("sellerFormArea");
     var sellerOptions = mySeller ? '<input type="hidden" id="pfSeller" value="' + mySeller.id + '">' :
       '<div class="ncx-field"><label>A minha loja</label><select class="ncx-input" id="pfSeller">' + shopSellers.filter(function(s){ return s.owner_id === NCX.user.id; }).map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("") + '</select></div>';
-    if (!mySeller && !shopSellers.some(function(s){ return s.owner_id === NCX.user.id; })){ toast("Primeiro cria a tua loja acima."); return; }
-    area.innerHTML =
-      '<h3 style="margin-bottom:10px">Publicar novo produto</h3>' + sellerOptions +
-      '<div class="ncx-field"><label>Nome do produto</label><input class="ncx-input" id="pfName" placeholder="Ex.: Auscultadores Bluetooth"></div>' +
-      '<div class="ncx-field"><label>Categoria</label><input class="ncx-input" id="pfCat" placeholder="Ex.: Acessórios"></div>' +
-      '<div class="ncx-row"><div class="ncx-field grow"><label>Preço (Kz)</label><input class="ncx-input" id="pfPrice" type="number" min="0" placeholder="45000"></div>' +
+    if (!mySeller && !shopSellers.some(function(s){      '<div class="ncx-row"><div class="ncx-field grow"><label>Preço (Kz)</label><input class="ncx-input" id="pfPrice" type="number" min="0" placeholder="45000"></div>' +
       '<div class="ncx-field grow"><label>Preço antigo (opcional)</label><input class="ncx-input" id="pfOld" type="number" min="0" placeholder="52000"></div></div>' +
       '<div class="ncx-row"><div class="ncx-field grow"><label>Emoji</label><input class="ncx-input" id="pfEmoji" maxlength="4" placeholder="🎧"></div>' +
       '<div class="ncx-field grow"><label>Stock</label><input class="ncx-input" id="pfStock" type="number" min="1" value="10"></div></div>' +
@@ -1213,3 +1208,4 @@ a{color:inherit;text-decoration:none}
 </script>
 </body>
 </html>
+ 
