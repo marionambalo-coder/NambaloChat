@@ -124,8 +124,7 @@ a{color:inherit;text-decoration:none}
 .ncx-seller-emoji{width:48px;height:48px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:24px;flex:none}
 
 /* CHAT */
-.ncx-chat-shell{display:flex;flex-direction:column;min-height:460px}
-.ncx-conv{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:16px;padding:12px;margin-bottom:10px}
+.ncx-chat-shell{display:flex;flex-direction:column;min-height:460px}.ncx-conv{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:16px;padding:12px;margin-bottom:10px}
 .ncx-conv-preview{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ncx-online{width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid var(--card);display:inline-block}
 .ncx-messages{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px 2px;overflow-y:auto;max-height:58vh}
@@ -153,6 +152,23 @@ a{color:inherit;text-decoration:none}
 .ncx-detail-hero img{width:100%;height:100%;object-fit:cover}
 .ncx-notif.unread{border-color:rgba(0,230,154,.45)}
 @media(min-width:760px){.ncx-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}.ncx-main-area{padding-left:22px;padding-right:22px}}
+/* Feed limpo, media e Nambalo AI */
+.ncx-post-img,.ncx-post-video{display:block;width:100%;max-height:72dvh;margin-top:11px;border-radius:15px;background:#02060b;object-fit:contain}
+.ncx-composer-launch{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:18px;background:rgba(16,34,56,.72);margin-bottom:14px}
+.ncx-composer-trigger{flex:1;min-width:0;text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted)}
+.ncx-media-pick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.ncx-media-pick label{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--white);font-weight:700;font-size:12px}
+.ncx-media-pick input{max-width:205px;font-size:11px;color:var(--muted)}
+.ncx-ai-launcher{position:fixed;right:16px;bottom:calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));z-index:60;border:1px solid rgba(0,230,154,.4);border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#0e3b32,#103b50);color:var(--white);font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.ncx-ai-panel{position:fixed;right:14px;bottom:calc(var(--nav-height) + 74px + env(safe-area-inset-bottom));z-index:61;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100dvh - 180px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:0 18px 55px rgba(0,0,0,.45)}
+.ncx-ai-panel[hidden]{display:none!important}.ncx-ai-head{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border)}
+.ncx-ai-head>div{flex:1}.ncx-ai-head small{display:block;color:var(--muted);margin-top:3px}.ncx-ai-head button{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--white);font-size:18px}
+.ncx-ai-status{padding:7px 12px;color:var(--muted);font-size:11px;min-height:28px}.ncx-ai-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:8px 12px}
+.ncx-ai-message{max-width:88%;padding:10px 12px;border-radius:15px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}.ncx-ai-message.assistant{align-self:flex-start;background:var(--card2);border:1px solid var(--border)}.ncx-ai-message.user{align-self:flex-end;background:rgba(0,185,120,.28);border:1px solid rgba(0,230,154,.3)}
+.ncx-ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}.ncx-ai-form textarea{flex:1;min-width:0;resize:none;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--white)}.ncx-ai-form button{border:0;border-radius:12px;padding:0 14px;background:var(--green);color:#04150e;font-weight:800}
+.ncx-id-note{padding:10px 12px;margin:10px 0;border-radius:12px;background:rgba(255,202,80,.08);border:1px solid rgba(255,202,80,.25);color:#ffe8ad;font-size:12px;line-height:1.5}.ncx-seller-gallery{display:flex;gap:8px;overflow:auto;margin:10px 0 14px}.ncx-seller-gallery img{width:120px;height:105px;flex:none;object-fit:cover;border-radius:12px;border:1px solid var(--border)}.ncx-seller-emoji img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ncx-msg-delete{display:block;margin:5px 0 0 auto;padding:3px 6px;border:0;background:transparent;color:#ffd0d7;font-size:10px}
+@media(max-width:600px){.ncx-ai-launcher{right:12px}.ncx-ai-panel{right:8px;bottom:calc(var(--nav-height) + 70px + env(safe-area-inset-bottom));height:min(560px,calc(100dvh - 165px))}.ncx-header{padding:10px 12px}.ncx-brand{font-size:16px}}
 </style>
 </head>
 <body>
@@ -183,6 +199,7 @@ a{color:inherit;text-decoration:none}
       <a href="#" id="ncxCreateAccountLink">Criar conta</a>
       <a href="#" id="ncxRecoverPasswordLink">Recuperar senha</a>
     </div>
+    <div class="ncx-auth-links"><a href="#" id="ncxResendConfirmationLink" hidden>Reenviar confirmação de e-mail</a></div>
     <div class="ncx-sync-note"><span>⚡</span><span><b>Tempo real ativo:</b> posts, mensagens, loja e comunidades são guardados no Supabase e aparecem para todos ao instante.</span></div>
   </div>
 </section>
@@ -192,9 +209,8 @@ a{color:inherit;text-decoration:none}
   <header class="ncx-header">
     <div class="ncx-brand"><span class="ncx-logo-mark" style="width:38px;height:38px;font-size:18px">N</span><span>NambaloChat<small>Conecta · Partilha · Cresce</small></span></div>
     <div class="ncx-header-spacer"></div>
-    <button class="ncx-icon-btn" id="ncxSearchButton" type="button" aria-label="Pesquisar">🔍</button>
-    <button class="ncx-icon-btn" id="ncxNotificationButton" type="button" aria-label="Notificações">🔔<span class="ncx-badge" id="notifBadge" hidden>0</span></button>
-    <button class="ncx-top-avatar" id="ncxHeaderAvatar" type="button" aria-label="A minha conta">N</button>
+    <button class="ncx-icon-btn" id="ncxQuickMenuButton" type="button" aria-label="Atalhos e definições">☰<span class="ncx-badge" id="notifBadge" hidden>0</span></button>
+    <button class="ncx-top-avatar" id="ncxHeaderAvatar" type="button" aria-label="Perfil e definições">N</button>
   </header>
 
   <main class="ncx-main-area" id="ncxPageHost">
@@ -204,7 +220,7 @@ a{color:inherit;text-decoration:none}
       <div id="ncxHomeStories"></div>
       <div class="ncx-section" id="ncxPostComposerArea"></div>
       <div class="ncx-section">
-        <h2 class="ncx-section-title"><span class="ncx-live-dot"></span> Feed da comunidade</h2>
+        <h2 class="ncx-section-title"><span class="ncx-live-dot"></span> Para ti</h2><p class="ncx-page-sub">Publicações recentes de pessoas reais: texto, fotografia e vídeo.</p>
         <div id="ncxSocialFeed"></div>
       </div>
     </section>
@@ -215,18 +231,7 @@ a{color:inherit;text-decoration:none}
       <div id="ncxShopSearchArea"></div>
       <div id="ncxShopCategories"></div>
       <div class="ncx-section"><h2 class="ncx-section-title">🛍️ Produtos</h2><div id="ncxShopProducts"></div></div>
-      <div class="ncx-section"><h2 class="ncx-section-title">🏪 Vendedores em destaque</h2><div id="ncxTopSellers"></div></div>
-      <div class="ncx-section" id="sellerDashboardArea"></div>
-    </section>
-
-    <section class="ncx-page" id="toolsPage" data-page-panel="tools" hidden>
-      <h1 class="ncx-page-title">Ferramentas</h1>
-      <p class="ncx-page-sub">Carteira, encomendas e a tua conta.</p>
-      <div id="ncxWalletArea"></div>
-      <div id="ncxPaymentMethods"></div>
-      <div class="ncx-section"><h2 class="ncx-section-title">🧾 As minhas encomendas</h2><div id="ncxOrdersArea"></div></div>
-      <div class="ncx-section"><h2 class="ncx-section-title">⚙️ A minha conta</h2><div id="ncxAccountArea"></div></div>
-    </section>
+      <div class="ncx-section"><h2 class="ncx-section-title">🏪 Vendedores em destaque</h2><div id="ncxTopSellers"></div></div>    </section>
 
     <section class="ncx-page" id="socialPage" data-page-panel="social" hidden>
       <h1 class="ncx-page-title">Comunidade</h1>
@@ -264,6 +269,13 @@ a{color:inherit;text-decoration:none}
     <button data-page="conversations" type="button"><span class="ico">💬</span>Conversas<span class="ncx-nav-badge" id="chatBadge" hidden>0</span></button>
     <button data-page="contacts" type="button"><span class="ico">📇</span>Contactos</button>
   </nav>
+  <button class="ncx-ai-launcher" id="ncxAiLauncher" type="button" aria-expanded="false">✦ Nambalo AI</button>
+  <aside class="ncx-ai-panel" id="ncxAiPanel" role="dialog" aria-label="Nambalo AI" hidden>
+    <div class="ncx-ai-head"><div><strong>Nambalo AI</strong><small>Ajuda geral e sobre a aplicação</small></div><button id="ncxAiClose" type="button" aria-label="Fechar">×</button></div>
+    <div class="ncx-ai-status" id="ncxAiStatus" role="status">A preparar a conversa…</div>
+    <div class="ncx-ai-messages" id="ncxAiMessages" aria-live="polite"></div>
+    <form class="ncx-ai-form" id="ncxAiForm"><textarea id="ncxAiInput" rows="2" maxlength="2000" placeholder="Faz uma pergunta…" required></textarea><button id="ncxAiSend" type="submit">Enviar</button></form>
+  </aside>
 </div>
 
 <div class="ncx-modal" id="ncxModal"><div class="ncx-modal-box" id="ncxModalBox"></div></div>
@@ -323,12 +335,27 @@ a{color:inherit;text-decoration:none}
   /* ---------- Upload para o bucket media ---------- */
   NCX.uploadMedia = async function(file){
     if (!file) return null;
-    var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+    var isVideo = ["video/mp4","video/webm"].includes(file.type);
+    var isImage = ["image/jpeg","image/png","image/webp","image/gif","image/avif","image/heic"].includes(file.type);
+    if (!isImage && !isVideo) throw new Error("Formato não suportado. Usa JPG, PNG, WebP, MP4 ou WebM.");
+    var maxBytes = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+    if (file.size > maxBytes) throw new Error(isVideo ? "O vídeo excede 50 MB." : "A imagem excede 10 MB.");
+    var ext = (file.name.split(".").pop() || (isVideo ? "mp4" : "jpg")).toLowerCase().replace(/[^a-z0-9]/g,"") || (isVideo ? "mp4" : "jpg");
     var path = NCX.user.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + "." + ext;
-    var res = await sb.storage.from("media").upload(path, file, {cacheControl:"3600", upsert:false});
+    var res = await sb.storage.from("media").upload(path, file, {cacheControl:"3600", upsert:false, contentType:file.type});
     if (res.error) throw res.error;
     return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
   };
+  async function uploadPrivateSellerDoc(file, label){
+    if (!file) throw new Error("Falta uma das fotografias obrigatórias.");
+    if (!["image/jpeg","image/png","image/webp","image/heic"].includes(file.type)) throw new Error("Usa JPG, PNG, WebP ou HEIC para os documentos.");
+    if (file.size > 10 * 1024 * 1024) throw new Error("Cada fotografia de verificação deve ter até 10 MB.");
+    var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+    var objectPath = NCX.user.id + "/" + Date.now() + "-" + label + "-" + Math.random().toString(36).slice(2,7) + "." + ext;
+    var result = await sb.storage.from("seller-verification-documents").upload(objectPath, file, {upsert:false, contentType:file.type});
+    if (result.error) throw result.error;
+    return objectPath;
+  }
 
   /* ---------- Notificações ---------- */
   NCX.notify = async function(userId, type, title, body){
@@ -338,7 +365,7 @@ a{color:inherit;text-decoration:none}
   async function loadNotifBadge(){
     if (!NCX.user) return;
     var r = await sb.from("notifications").select("id", {count:"exact", head:true}).eq("user_id", NCX.user.id).eq("is_read", false);
-    var b = $("notifBadge"); var n = r.count || 0;
+    var b = $("notifBadge"); if (!b) return; var n = r.count || 0;
     b.hidden = n === 0; b.textContent = n;
   }
   NCX.loadNotifBadge = loadNotifBadge;
@@ -353,6 +380,11 @@ a{color:inherit;text-decoration:none}
 
   /* ---------- Auth ---------- */
   var authMode = "login";
+  function authRedirectUrl(){
+    var u = new URL(window.location.pathname, window.location.origin);
+    u.search = ""; u.hash = "";
+    return u.toString();
+  }
   async function enterApp(user, fallbackName){
     var name = fallbackName || "";
     try {
@@ -368,7 +400,8 @@ a{color:inherit;text-decoration:none}
     $("app").style.display = "block";
     var av = $("ncxHeaderAvatar"); av.textContent = initials(name);
     await loadProfiles();
-    await Promise.all([renderStories(), renderFeed(), renderShop(), renderCommunities(), renderConversations(), renderContacts(), renderTools(), renderNotifications(true), loadNotifBadge(), startRealtime()]);
+    var currentProfile = NCX.profiles[user.id] || {};
+    if (currentProfile.avatar_url) av.innerHTML = '<img src="' + esc(currentProfile.avatar_url) + '" alt="">';    await Promise.all([renderStories(), renderFeed(), renderShop(), renderCommunities(), renderConversations(), renderContacts(), renderTools(), renderNotifications(true), loadNotifBadge(), startRealtime()]);
     try { await sb.from("profiles").update({is_online:true, last_seen:new Date().toISOString()}).eq("id", user.id); } catch(e){}
   }
   NCX.enterApp = enterApp;
@@ -378,16 +411,25 @@ a{color:inherit;text-decoration:none}
     authMode = authMode === "login" ? "signup" : "login";
     var signup = authMode === "signup";
     $("nameFieldWrap").hidden = !signup;
+    $("ncxLoginName").required = signup;
+    $("ncxResendConfirmationLink").hidden = !signup;
     $("authSubmitBtn").textContent = signup ? "Criar a minha conta" : "Entrar no NambaloChat";
     $("ncxCreateAccountLink").textContent = signup ? "Já tenho conta" : "Criar conta";
     $("authTitle").textContent = signup ? "Cria a tua conta grátis" : "Bem-vindo ao NambaloChat";
     $("ncxAuthMessage").textContent = "";
   });
+  $("ncxResendConfirmationLink").addEventListener("click", async function(e){
+    e.preventDefault();
+    var email = $("ncxLoginEmail").value.trim();
+    if (!email){ $("ncxAuthMessage").textContent = "Escreve primeiro o e-mail da conta."; return; }
+    var result = await sb.auth.resend({type:"signup", email:email, options:{emailRedirectTo:authRedirectUrl()}});
+    $("ncxAuthMessage").textContent = result.error ? result.error.message : "Pedido de reenvio efetuado. Verifica a caixa de entrada e o spam.";
+  });
   $("ncxRecoverPasswordLink").addEventListener("click", async function(e){
     e.preventDefault();
     var email = $("ncxLoginEmail").value.trim();
     if (!email){ $("ncxAuthMessage").textContent = "Escreve o teu e-mail primeiro, depois toca em Recuperar senha."; return; }
-    var r = await sb.auth.resetPasswordForEmail(email);
+    var r = await sb.auth.resetPasswordForEmail(email, {redirectTo:authRedirectUrl()});
     $("ncxAuthMessage").textContent = r.error ? r.error.message : "Enviámos um e-mail para recuperares a senha.";
   });
   $("ncxLoginForm").addEventListener("submit", async function(e){
@@ -396,18 +438,26 @@ a{color:inherit;text-decoration:none}
     var email = $("ncxLoginEmail").value.trim();
     var password = $("ncxLoginPassword").value;
     var msg = $("ncxAuthMessage"); var btn = $("authSubmitBtn");
+    if (authMode === "signup" && !name){ msg.textContent = "Escreve o teu nome completo."; return; }
     msg.textContent = "A ligar ao Supabase…"; btn.disabled = true;
     try {
-      var result = authMode === "signup"
-        ? await sb.auth.signUp({email:email, password:password, options:{data:{name:name}}})
+      var isSignup = authMode === "signup";
+      var result = isSignup
+        ? await sb.auth.signUp({email:email, password:password, options:{data:{name:name}, emailRedirectTo:authRedirectUrl()}})
         : await sb.auth.signInWithPassword({email:email, password:password});
       if (result.error){ msg.textContent = result.error.message; return; }
-      if (!result.data.session){ msg.textContent = "Conta criada! Confirma o e-mail na tua caixa de entrada e depois entra."; return; }
+      if (isSignup){
+        if (result.data.session) await sb.auth.signOut();
+        $("ncxLoginPassword").value = "";
+        msg.textContent = "Pedido de conta criado. Mantemos a sessão fechada até confirmares o endereço pelo link enviado por e-mail. Se a mensagem não chegar, o administrador tem de configurar SMTP personalizado no Supabase e autorizar o URL de redirecionamento da app.";
+        return;
+      }
+      if (!result.data.session){ msg.textContent = "A conta ainda não está confirmada. Abre o link enviado ao teu e-mail e volta para entrar."; return; }
       msg.textContent = "";
       await enterApp(result.data.user, name);
       $("ncxLoginPassword").value = "";
     } catch(err){
-      msg.textContent = "Não foi possível ligar. Verifica a internet e tenta novamente.";
+      msg.textContent = "Não foi possível ligar ao Supabase. Verifica a internet, o e-mail de confirmação e as definições Auth.";
     } finally { btn.disabled = false; }
   });
   NCX.logout = async function(){
@@ -508,38 +558,59 @@ a{color:inherit;text-decoration:none}
   /* ================= FEED ================= */
   var feedPosts = [];
   function renderComposer(){
-    var host = $("ncxPostComposerArea"); if (!host) return;
-    host.innerHTML =
-      '<div class="ncx-card ncx-composer">' +
-      '<div class="ncx-row" style="margin-bottom:10px">' + avatarHTML(NCX.user.id, 40) + '<div><div class="ncx-post-author">' + esc(myName()) + '</div><div class="ncx-post-time">Publica para toda a comunidade</div></div></div>' +
-      '<textarea id="composerText" maxlength="2000" placeholder="O que estás a partilhar hoje, ' + esc(myName().split(" ")[0]) + '?"></textarea>' +
-      '<div class="ncx-row" style="margin-top:10px"><input type="file" id="composerFile" accept="image/*" aria-label="Foto do post" style="max-width:190px">' +
-      '<span class="grow"></span><button class="ncx-mini-btn" id="composerPublish" type="button">Publicar 🚀</button></div></div>';
+    var host = $("ncxPostComposerArea"); if (!host || !NCX.user) return;
+    host.innerHTML = '<div class="ncx-composer-launch">' + avatarHTML(NCX.user.id,40) +
+      '<button class="ncx-composer-trigger" id="openPostComposer" type="button">O que queres partilhar?</button>' +
+      '<button class="ncx-chip-btn" id="openPostPhoto" type="button" aria-label="Publicar fotografia">▧</button>' +
+      '<button class="ncx-chip-btn" id="openPostVideo" type="button" aria-label="Gravar ou publicar vídeo">▶</button></div>';
+    $("openPostComposer").addEventListener("click", function(){ openPostComposer(); });
+    $("openPostPhoto").addEventListener("click", function(){ openPostComposer("image"); });
+    $("openPostVideo").addEventListener("click", function(){ openPostComposer("video"); });
+  }
+  function openPostComposer(focusType){
+    NCX.openModal('<h3 style="margin-bottom:12px">Criar publicação · Para ti</h3>' +
+      '<textarea id="composerText" maxlength="2000" placeholder="Escreve uma legenda ou partilha uma ideia…" style="width:100%;min-height:100px;resize:vertical;padding:13px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--white)"></textarea>' +
+      '<div class="ncx-media-pick"><label>Fotografia <input type="file" id="composerImage" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic" capture="environment"></label>' +
+      '<label>Vídeo / gravar <input type="file" id="composerVideo" accept="video/mp4,video/webm" capture="environment"></label>' +      '<p class="ncx-post-time">Fotos até 10 MB; vídeos MP4/WebM até 50 MB. Em telemóveis, a opção de gravação depende do navegador.</p>' +
+      '<div class="ncx-auth-message" id="composerMessage" role="status"></div>' +
+      '<button class="ncx-btn" id="composerPublish" type="button">Publicar</button>' +
+      '<button class="ncx-btn ncx-btn-ghost" style="margin-top:9px" id="composerCancel" type="button">Cancelar</button>');
     $("composerPublish").addEventListener("click", publishPost);
+    $("composerCancel").addEventListener("click", function(){ NCX.closeModal(); });
+    if (focusType === "image") $("composerImage").focus();
+    if (focusType === "video") $("composerVideo").focus();
   }
   async function publishPost(){
     var text = $("composerText").value.trim();
-    var file = $("composerFile").files[0];
-    if (!text && !file){ toast("Escreve algo ou escolhe uma foto."); return; }
-    var btn = $("composerPublish"); btn.disabled = true; btn.textContent = "A publicar…";
+    var imageFile = $("composerImage").files[0];
+    var videoFile = $("composerVideo").files[0];
+    var msg = $("composerMessage"); var btn = $("composerPublish");
+    if (!text && !imageFile && !videoFile){ msg.textContent = "Escreve algo ou escolhe uma fotografia/vídeo."; return; }
+    if (imageFile && videoFile){ msg.textContent = "Escolhe fotografia ou vídeo — uma media de cada vez."; return; }
+    btn.disabled = true; btn.textContent = "A publicar…";
     try {
-      var url = file ? await NCX.uploadMedia(file) : null;
-      var ins = await sb.from("posts").insert({author_id:NCX.user.id, content:text || "📸 Foto", image_url:url}).select().single();
+      var mediaFile = imageFile || videoFile;
+      var mediaUrl = mediaFile ? await NCX.uploadMedia(mediaFile) : null;
+      var isVideo = !!videoFile;
+      var payload = {author_id:NCX.user.id, content:text || (isVideo ? "Vídeo" : imageFile ? "Fotografia" : ""), image_url:!isVideo ? mediaUrl : null, video_url:isVideo ? mediaUrl : null, media_type:isVideo ? "video" : imageFile ? "image" : "text"};
+      var ins = await sb.from("posts").insert(payload).select("id").single();
       if (ins.error) throw ins.error;
-      toast("Publicado! Aparece para todos em tempo real 🎉");
-      renderComposer(); renderFeed();
-    } catch(err){ toast("Não foi possível publicar. Tenta novamente."); }
-    finally { btn.disabled = false; btn.textContent = "Publicar 🚀"; }
+      NCX.closeModal(); toast("Publicação guardada no feed Para ti.");
+      renderComposer(); await renderFeed();
+    } catch(err){ msg.textContent = (err && err.message) ? err.message.slice(0,180) : "Não foi possível publicar. Verifica o Storage e as políticas RLS."; }
+    finally { btn.disabled = false; btn.textContent = "Publicar"; }
   }
   async function renderFeed(){
     var host = $("ncxSocialFeed"); if (!host || !NCX.user) return;
     if (!feedPosts.length) skeleton(host, 2);
     var pr = await sb.from("posts").select("*").order("created_at", {ascending:false}).limit(50);
+    if (pr.error){ host.innerHTML = '<div class="ncx-empty">Não foi possível carregar o feed. Verifica a ligação ao Supabase.</div>'; return; }
     feedPosts = pr.data || [];
-    var likesR = await sb.from("likes").select("post_id,user_id").limit(2000);
-    var commentsR = await sb.from("comments").select("*").order("created_at", {ascending:true}).limit(2000);
+    if (!feedPosts.length){ host.innerHTML = '<div class="ncx-empty">Ainda não há publicações reais.<br>Sê a primeira pessoa a partilhar texto, fotografia ou vídeo.</div>'; return; }
+    var ids = feedPosts.map(function(p){ return p.id; });
+    var likesR = await sb.from("likes").select("post_id,user_id").in("post_id",ids).limit(2000);
+    var commentsR = await sb.from("comments").select("id,post_id,author_id,content,created_at").in("post_id",ids).order("created_at", {ascending:true}).limit(2000);
     var likes = likesR.data || [], comments = commentsR.data || [];
-    if (!feedPosts.length){ host.innerHTML = '<div class="ncx-empty">Ainda não há publicações.<br>Publica a primeira acima! 🚀</div>'; return; }
     host.innerHTML = "";
     feedPosts.forEach(function(post){
       var myLikes = likes.filter(function(l){ return l.post_id === post.id; });
@@ -547,72 +618,53 @@ a{color:inherit;text-decoration:none}
       var postComments = comments.filter(function(c){ return c.post_id === post.id; });
       var card = document.createElement("article"); card.className = "ncx-card";
       var isMine = post.author_id === NCX.user.id;
-      card.innerHTML =
-        '<div class="ncx-post-head">' + avatarHTML(post.author_id, 42) +
-        '<div class="grow" style="flex:1"><div class="ncx-post-author">' + esc(profileName(post.author_id)) + '</div><div class="ncx-post-time">' + esc(fmtDate(post.created_at)) + '</div></div>' +
-        (isMine ? '<button class="ncx-chip-btn danger" data-del="' + post.id + '">🗑️</button>' : "") + '</div>' +
-        '<div class="ncx-post-content">' + esc(post.content) + '</div>' +
-        (post.image_url ? '<img class="ncx-post-img" src="' + esc(post.image_url) + '" alt="Foto do post">' : "") +
-        '<div class="ncx-actions"><button class="ncx-chip-btn' + (mine ? " liked" : "") + '" data-like="' + post.id + '">❤️ ' + myLikes.length + '</button>' +
-        '<button class="ncx-chip-btn" data-comments-btn="' + post.id + '">💬 ' + postComments.length + '</button>' +
-        '<button class="ncx-chip-btn" data-share="' + post.id + '">🔗 Partilhar</button>' +
-        '<button class="ncx-chip-btn" data-chat-author="' + esc(post.author_id) + '">✉️ Mensagem</button></div>' +
-        '<div class="ncx-comment-list" data-comment-list="' + post.id + '">' +
-        postComments.map(function(c){ return '<div class="ncx-comment"><b>' + esc(profileName(c.author_id)) + ':</b> ' + esc(c.content) + '</div>'; }).join("") +
-        '</div>' +
-        '<form class="ncx-comment-form" data-comment-form="' + post.id + '"><input maxlength="500" placeholder="Escreve um comentário…" aria-label="Comentário"><button class="ncx-mini-btn" type="submit">Enviar</button></form>';
+      var videoUrl = post.video_url || (post.media_type === "video" ? post.image_url : null);
+      var mediaHTML = videoUrl ? '<video class="ncx-post-video" src="' + esc(videoUrl) + '" controls playsinline preload="metadata"></video>' :
+        (post.image_url ? '<img class="ncx-post-img" src="' + esc(post.image_url) + '" alt="Fotografia da publicação" loading="lazy">' : "");
+      card.innerHTML = '<div class="ncx-post-head">' + avatarHTML(post.author_id,42) +
+        '<div style="flex:1"><div class="ncx-post-author">' + esc(profileName(post.author_id)) + '</div><div class="ncx-post-time">' + esc(fmtDate(post.created_at)) + '</div></div>' +
+        (isMine ? '<button class="ncx-chip-btn danger" data-del="' + esc(post.id) + '" type="button" aria-label="Apagar publicação">Apagar</button>' : "") + '</div>' +
+        '<div class="ncx-post-content">' + esc(post.content || "") + '</div>' + mediaHTML +
+        '<div class="ncx-actions"><button class="ncx-chip-btn' + (mine ? " liked" : "") + '" data-like="' + esc(post.id) + '" type="button">♡ ' + myLikes.length + '</button>' +
+        '<button class="ncx-chip-btn" data-comments-btn="' + esc(post.id) + '" type="button">Comentar · ' + postComments.length + '</button>' +
+        '<button class="ncx-chip-btn" data-share="' + esc(post.id) + '" type="button">Partilhar</button>' +
+        '<button class="ncx-chip-btn" data-chat-author="' + esc(post.author_id) + '" type="button">Mensagem</button></div>' +
+        '<div class="ncx-comment-list" data-comment-list="' + esc(post.id) + '">' +
+        postComments.map(function(c){ return '<div class="ncx-comment"><b>' + esc(profileName(c.author_id)) + ':</b> ' + esc(c.content) + (c.author_id === NCX.user.id ? ' <button class="ncx-msg-delete" data-del-comment="' + esc(c.id) + '" type="button">Apagar</button>' : '') + '</div>'; }).join("") +
+        '</div><form class="ncx-comment-form" data-comment-form="' + esc(post.id) + '"><input maxlength="500" placeholder="Escreve um comentário…" aria-label="Comentário"><button class="ncx-mini-btn" type="submit">Enviar</button></form>';
       host.appendChild(card);
     });
     host.querySelectorAll("[data-like]").forEach(function(btn){
       btn.addEventListener("click", async function(){
-        var pid = btn.getAttribute("data-like");
-        var liked = btn.classList.contains("liked");
-        btn.disabled = true;
-        try {
-          if (liked){ await sb.from("likes").delete().eq("post_id", pid).eq("user_id", NCX.user.id); }
-          else {
-            await sb.from("likes").insert({post_id:pid, user_id:NCX.user.id});
-            var post = feedPosts.find(function(p){ return p.id === pid; });
-            if (post) NCX.notify(post.author_id, "like", "Novo gosto ❤️", myName() + " gostou da tua publicação.");
-          }
-        } catch(e){}
+        var pid=btn.getAttribute("data-like"), liked=btn.classList.contains("liked"); btn.disabled=true;
+        var result = liked ? await sb.from("likes").delete().eq("post_id",pid).eq("user_id",NCX.user.id) : await sb.from("likes").insert({post_id:pid,user_id:NCX.user.id});
+        if (result.error) toast("Não foi possível atualizar o gosto.");
+        else if (!liked){ var post=feedPosts.find(function(x){return x.id===pid;}); if(post) NCX.notify(post.author_id,"like","Novo gosto",myName()+" gostou da tua publicação."); }
         renderFeed();
       });
     });
     host.querySelectorAll("[data-del]").forEach(function(btn){
       btn.addEventListener("click", async function(){
-        if (!confirm("Apagar esta publicação?")) return;
-        await sb.from("posts").delete().eq("id", btn.getAttribute("data-del"));
+        if(!confirm("Apagar permanentemente esta publicação?")) return;
+        var result=await sb.from("posts").delete().eq("id",btn.getAttribute("data-del")).eq("author_id",NCX.user.id);
+        if(result.error){toast("Não foi possível apagar a publicação.");return;}
         toast("Publicação apagada."); renderFeed();
       });
     });
-    host.querySelectorAll("[data-share]").forEach(function(btn){
-      btn.addEventListener("click", async function(){
-        var url = location.href;
-        if (navigator.share){ try { await navigator.share({title:"NambaloChat", url:url}); } catch(e){} }
-        else { try { await navigator.clipboard.writeText(url); toast("Ligação copiada! 🔗"); } catch(e){ toast("Copia o endereço da app para partilhar."); } }
+    host.querySelectorAll("[data-del-comment]").forEach(function(btn){
+      btn.addEventListener("click",async function(){
+        if(!confirm("Apagar este comentário?")) return;
+        var result=await sb.from("comments").delete().eq("id",btn.getAttribute("data-del-comment")).eq("author_id",NCX.user.id);
+        if(result.error) toast("Não foi possível apagar o comentário."); else renderFeed();
       });
     });
-    host.querySelectorAll("[data-chat-author]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var uid = btn.getAttribute("data-chat-author");
-        if (uid === NCX.user.id){ toast("És tu! 😊"); return; }
-        openDirectChat(uid);
-      });
-    });
+    host.querySelectorAll("[data-comments-btn]").forEach(function(btn){btn.addEventListener("click",function(){var form=host.querySelector('[data-comment-form="'+btn.getAttribute("data-comments-btn")+'"]');if(form)form.querySelector("input").focus();});});
+    host.querySelectorAll("[data-share]").forEach(function(btn){btn.addEventListener("click",async function(){var url=location.href;if(navigator.share){try{await navigator.share({title:"NambaloChat",url:url});}catch(e){}}else{try{await navigator.clipboard.writeText(url);toast("Ligação copiada.");}catch(e){toast("Copia o endereço da app para partilhar.");}}});});
+    host.querySelectorAll("[data-chat-author]").forEach(function(btn){btn.addEventListener("click",function(){var uid=btn.getAttribute("data-chat-author");if(uid===NCX.user.id){toast("É a tua publicação.");return;}openDirectChat(uid);});});
     host.querySelectorAll("[data-comment-form]").forEach(function(form){
-      form.addEventListener("submit", async function(e){
-        e.preventDefault();
-        var pid = form.getAttribute("data-comment-form");
-        var input = form.querySelector("input"); var text = input.value.trim();
-        if (!text) return;
-        var ins = await sb.from("comments").insert({post_id:pid, author_id:NCX.user.id, content:text});
-        if (!ins.error){
-          input.value = "";
-          var post = feedPosts.find(function(p){ return p.id === pid; });
-          if (post) NCX.notify(post.author_id, "comment", "Novo comentário 💬", myName() + ": " + text);
-          renderFeed();
-        } else toast("Não foi possível comentar.");
+      form.addEventListener("submit",async function(e){e.preventDefault();var pid=form.getAttribute("data-comment-form"),input=form.querySelector("input"),text=input.value.trim();if(!text)return;
+        var ins=await sb.from("comments").insert({post_id:pid,author_id:NCX.user.id,content:text});
+        if(!ins.error){var post=feedPosts.find(function(x){return x.id===pid;});if(post)NCX.notify(post.author_id,"comment","Novo comentário",myName()+": "+text);renderFeed();}else toast("Não foi possível comentar. Verifica a ligação e as permissões.");
       });
     });
   }
@@ -628,8 +680,8 @@ a{color:inherit;text-decoration:none}
       sHost.innerHTML = '<input class="ncx-search" id="shopSearchInput" type="search" placeholder="🔍 Pesquisar produtos…">';
       $("shopSearchInput").addEventListener("input", function(){ shopSearch = this.value.toLowerCase(); drawProducts(); });
     }
-    var pr = await sb.from("products").select("*").eq("is_active", true).order("created_at", {ascending:false}).limit(200);
-    var sr = await sb.from("sellers").select("*").order("sales", {ascending:false}).limit(100);
+    var pr = await sb.from("products").select("*").eq("is_active", true).not("owner_id","is",null).order("created_at", {ascending:false}).limit(200);
+    var sr = await sb.from("sellers").select("*").not("owner_id","is",null).order("sales", {ascending:false}).limit(100);
     shopProducts = pr.data || []; shopSellers = sr.data || [];
     drawCategories(); drawProducts(); drawSellers(); renderSellerDashboard();
   }
@@ -646,13 +698,12 @@ a{color:inherit;text-decoration:none}
   function drawProducts(){
     var host = $("ncxShopProducts"); if (!host) return;
     var list = shopProducts.filter(function(p){
-      return (shopCategory === "Todos" || p.category === shopCategory) && (!shopSearch || (p.name + " " + p.category + " " + (p.description||"")).toLowerCase().includes(shopSearch));
+      return !!sellerOf(p).verified && (shopCategory === "Todos" || p.category === shopCategory) && (!shopSearch || (p.name + " " + p.category + " " + (p.description||"")).toLowerCase().includes(shopSearch));
     });
     if (!list.length){ host.innerHTML = '<div class="ncx-empty">Nenhum produto encontrado.</div>'; return; }
     host.innerHTML = '<div class="ncx-grid">' + list.map(function(p){
       var s = sellerOf(p);
-      return '<article class="ncx-product" data-product="' + p.id + '">' +
-        '<div class="ncx-product-media">' + (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="">' : esc(p.emoji || "🛍️")) + '</div>' +
+      return '<article class="ncx-product" data-product="' + p.id + '">' +        '<div class="ncx-product-media">' + (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="">' : esc(p.emoji || "🛍️")) + '</div>' +
         '<div class="ncx-product-body"><div class="ncx-product-name">' + esc(p.name) + '</div>' +
         '<div class="ncx-product-cat">' + esc(p.category) + ' · ' + esc(s.name || "Vendedor") + ' · ⭐ ' + esc(p.rating) + '</div>' +
         '<div><span class="ncx-price">' + money(p.price) + '</span>' + (p.old_price ? '<span class="ncx-old-price">' + money(p.old_price) + '</span>' : "") + '</div></div></article>';
@@ -661,10 +712,12 @@ a{color:inherit;text-decoration:none}
   }
   function drawSellers(){
     var host = $("ncxTopSellers"); if (!host) return;
-    if (!shopSellers.length){ host.innerHTML = '<div class="ncx-empty">Ainda sem vendedores.</div>'; return; }
-    host.innerHTML = shopSellers.slice(0,5).map(function(s){
-      return '<div class="ncx-seller-line" data-seller="' + s.id + '"><div class="ncx-seller-emoji">' + esc(s.emoji || "🏪") + '</div>' +
-        '<div style="flex:1;min-width:0"><div class="ncx-post-author">' + esc(s.name) + (s.verified ? ' <span style="color:var(--blue)" title="Verificado">✔️</span>' : "") + '</div>' +
+    var visibleSellers=shopSellers.filter(function(s){return s.verified===true;});
+    if (!visibleSellers.length){ host.innerHTML = '<div class="ncx-empty">Ainda não há lojas verificadas.<br>As novas lojas aparecem depois da revisão dos documentos.</div>'; return; }
+    host.innerHTML = visibleSellers.slice(0,5).map(function(s){
+      var businessPhoto=Array.isArray(s.business_photos)&&s.business_photos.length?s.business_photos[0]:null;
+      return '<div class="ncx-seller-line" data-seller="' + esc(s.id) + '"><div class="ncx-seller-emoji">' + (businessPhoto?'<img src="'+esc(businessPhoto)+'" alt="">':esc(s.emoji || "🏪")) + '</div>' +
+        '<div style="flex:1;min-width:0"><div class="ncx-post-author">' + esc(s.name) + ' <span style="color:var(--blue)" title="Verificado">✔️</span></div>' +
         '<div class="ncx-post-time">' + esc(s.category) + ' · ' + esc(s.location) + ' · ⭐ ' + esc(s.rating) + ' · ' + Number(s.sales||0).toLocaleString("pt-AO") + ' vendas</div></div>' +
         '<span class="ncx-pill">Ver loja →</span></div>';
     }).join("");
@@ -699,6 +752,7 @@ a{color:inherit;text-decoration:none}
       '<div class="ncx-post-time">' + esc(s.category) + ' · ' + esc(s.location) + ' · ⭐ ' + esc(s.rating) + ' · ' + Number(s.sales||0).toLocaleString("pt-AO") + ' vendas</div>' +
       '<p style="color:var(--muted);margin-top:6px;line-height:1.5">' + esc(s.description || "") + '</p></div></div>' +
       ((s.owner_id && s.owner_id !== NCX.user.id) ? '<button class="ncx-btn-sm blue" id="spChat" type="button" style="margin-top:12px">💬 Falar com o vendedor</button>' : "") + '</div>' +
+      ((Array.isArray(s.business_photos)&&s.business_photos.length)?'<div class="ncx-seller-gallery">'+s.business_photos.map(function(url){return '<img src="'+esc(url)+'" alt="Fotografia do negócio" loading="lazy">';}).join("")+'</div>':"") +
       '<h2 class="ncx-section-title">Produtos desta loja</h2><div id="spProducts"></div>';
     var grid = $("spProducts");
     grid.innerHTML = mine.length ? '<div class="ncx-grid">' + mine.map(function(p){
@@ -710,43 +764,81 @@ a{color:inherit;text-decoration:none}
     if (chatBtn) chatBtn.addEventListener("click", function(){ openDirectChat(s.owner_id); });
     NCX.navigate("sellerProfile");
   }
-  function renderSellerDashboard(){
-    var host = $("sellerDashboardArea"); if (!host || !NCX.user) return;
-    var mySeller = shopSellers.find(function(s){ return s.owner_id === NCX.user.id; });
-    host.innerHTML =
-      '<h2 class="ncx-section-title">🧑‍💼 O meu painel de vendedor</h2>' +
-      '<div class="ncx-card"><p style="color:var(--muted);line-height:1.6;margin-bottom:12px">' +
-      (mySeller ? 'A tua loja <b style="color:var(--white)">' + esc(mySeller.name) + '</b> está ativa. Publica novos produtos aqui — aparecem para todos ao instante.' : 'Ainda não tens loja. Cria a tua e começa a vender no NambaloChat!') +
-      '</p><div class="ncx-row"><button class="ncx-btn-sm" id="openProductForm" type="button">＋ Publicar produto</button>' +
-      (!mySeller ? '<button class="ncx-btn-sm ghost" id="createSellerBtn" type="button">Criar a minha loja</button>' : "") + '</div>' +
-      '<div id="sellerFormArea" style="margin-top:14px"></div></div>';
-    var openBtn = $("openProductForm");
-    if (openBtn) openBtn.addEventListener("click", function(){ productForm(mySeller); });
-    var cs = $("createSellerBtn");
-    if (cs) cs.addEventListener("click", function(){ sellerForm(); });
+  async function renderSellerDashboard(){
+    var host=$("sellerDashboardArea");if(!host||!NCX.user)return;
+    var mySeller=shopSellers.find(function(s){return s.owner_id===NCX.user.id;});
+    var vr=mySeller?await sb.from("seller_verifications").select("status,review_note,submitted_at").eq("owner_id",NCX.user.id).maybeSingle():{data:null};
+    var verification=vr.data||null;
+    var statusText=!mySeller?"Regista a loja e envia os documentos para análise privada.":
+      (mySeller.verified?"Loja verificada.":verification&&verification.status==="pending"?"Documentos recebidos; a candidatura aguarda revisão.":verification&&verification.status==="rejected"?"A candidatura precisa de correção.":verification&&verification.status==="approved"?"Documentos aprovados; a verificação pública aguarda atualização da equipa.":"Falta enviar os documentos de verificação.");
+    host.innerHTML='<h2 class="ncx-section-title">A minha loja</h2><div class="ncx-card">'+
+      '<p style="color:var(--muted);line-height:1.6;margin-bottom:10px">'+(mySeller?'<b style="color:var(--white)">'+esc(mySeller.name)+'</b> · '+(mySeller.verified?'✔️ Verificada':'Em processo de verificação'):"Cria uma loja real no Marketplace.")+'</p>'+ 
+      '<p class="ncx-post-time" style="line-height:1.5">'+esc(statusText)+(verification&&verification.review_note?'<br>Nota: '+esc(verification.review_note):"")+'</p>'+ 
+      '<div class="ncx-row" style="margin-top:12px">'+
+      (!mySeller?'<button class="ncx-btn-sm" id="createSellerBtn" type="button">Registar loja</button>':"")+
+      (mySeller&&(!verification||verification.status==="rejected")?'<button class="ncx-btn-sm ghost" id="verifySellerBtn" type="button">Enviar documentos</button>':"")+
+      (mySeller&&mySeller.verified?'<button class="ncx-btn-sm" id="openProductForm" type="button">＋ Publicar produto</button>':"")+
+      '</div><div id="sellerFormArea" style="margin-top:14px"></div></div>';
+    var create=$("createSellerBtn");if(create)create.addEventListener("click",function(){sellerForm(null);});
+    var verify=$("verifySellerBtn");if(verify)verify.addEventListener("click",function(){sellerForm(mySeller);});
+    var open=$("openProductForm");if(open)open.addEventListener("click",function(){productForm(mySeller);});
   }
-  function sellerForm(){
-    var area = $("sellerFormArea");
-    area.innerHTML =
-      '<div class="ncx-field"><label>Nome da loja</label><input class="ncx-input" id="sfName" placeholder="Ex.: Loja do Mário"></div>' +
-      '<div class="ncx-field"><label>Categoria</label><input class="ncx-input" id="sfCat" placeholder="Ex.: Tecnologia"></div>' +
-      '<div class="ncx-field"><label>Localização</label><input class="ncx-input" id="sfLoc" placeholder="Ex.: Luanda, Angola"></div>' +
-      '<div class="ncx-field"><label>Emoji da loja</label><input class="ncx-input" id="sfEmoji" maxlength="4" placeholder="🏪"></div>' +
-      '<div class="ncx-field"><label>Descrição</label><input class="ncx-input" id="sfDesc" placeholder="O que vendes?"></div>' +
-      '<button class="ncx-btn" id="sfCreate" type="button">Criar loja 🚀</button>';
-    $("sfCreate").addEventListener("click", async function(){
-      var name = $("sfName").value.trim(); if (!name){ toast("Escreve o nome da loja."); return; }
-      this.disabled = true;
-      var ins = await sb.from("sellers").insert({owner_id:NCX.user.id, name:name, category:$("sfCat").value.trim()||"Geral", location:$("sfLoc").value.trim()||"Angola", emoji:$("sfEmoji").value.trim()||"🏪", description:$("sfDesc").value.trim()});
-      if (ins.error){ toast("Não foi possível criar a loja."); this.disabled = false; return; }
-      toast("Loja criada! 🎉"); renderShop();
+  function sellerForm(existingSeller){
+    var area=$("sellerFormArea"),isNew=!existingSeller;
+    area.innerHTML='<h3 style="margin-bottom:10px">'+(isNew?'Registar empresa / loja':'Verificar a loja')+'</h3>'+
+      (isNew?'<div class="ncx-field"><label>Nome público da loja</label><input class="ncx-input" id="sfName" required placeholder="Ex.: Loja do Mário"></div>'+ 
+      '<div class="ncx-field"><label>Categoria</label><input class="ncx-input" id="sfCat" placeholder="Ex.: Tecnologia"></div>'+ 
+      '<div class="ncx-field"><label>Localização</label><input class="ncx-input" id="sfLoc" placeholder="Ex.: Luanda, Angola"></div>'+ 
+      '<div class="ncx-field"><label>Descrição do negócio</label><input class="ncx-input" id="sfDesc" placeholder="O que vende a empresa?"></div>':"")+ 
+      '<div class="ncx-field"><label>Registo comercial (opcional)</label><input class="ncx-input" id="sfBusinessReg" maxlength="120" placeholder="Número do registo, se aplicável"></div>'+ 
+      '<div class="ncx-field"><label>Fotografias do negócio (1 a 5)</label><input class="ncx-input" type="file" id="sfBusinessFiles" accept="image/*" capture="environment" multiple></div>'+ 
+      '<div class="ncx-id-note"><b>Verificação privada:</b> envia uma fotografia do responsável e as duas faces do bilhete. Estes ficheiros vão para um bucket privado e não aparecem no perfil público. A revisão é manual; não fazemos reconhecimento facial automático. Envia apenas se tens autorização para fornecer estes dados.</div>'+ 
+      '<div class="ncx-field"><label>Foto do responsável (selfie)</label><input class="ncx-input" type="file" id="sfRepPhoto" accept="image/jpeg,image/png,image/webp,image/heic" capture="user" required></div>'+ 
+      '<div class="ncx-field"><label>Bilhete de identidade — frente</label><input class="ncx-input" type="file" id="sfIdFront" accept="image/jpeg,image/png,image/webp,image/heic" capture="environment" required></div>'+ 
+      '<div class="ncx-field"><label>Bilhete de identidade — verso</label><input class="ncx-input" type="file" id="sfIdBack" accept="image/jpeg,image/png,image/webp,image/heic" capture="environment" required></div>'+ 
+      '<div class="ncx-auth-message" id="sellerFormMessage" role="status"></div>'+ 
+      '<button class="ncx-btn" id="sfCreate" type="button">Enviar para análise</button>';
+    $("sfCreate").addEventListener("click",async function(){
+      var btn=this,msg=$("sellerFormMessage"),businessFiles=Array.from($("sfBusinessFiles").files||[]);
+      if(isNew&&!$("sfName").value.trim()){msg.textContent="Escreve o nome público da loja.";return;}
+      if(!businessFiles.length||businessFiles.length>5){msg.textContent="Escolhe entre 1 e 5 fotografias do negócio.";return;}
+      if(!$("sfRepPhoto").files[0]||!$("sfIdFront").files[0]||!$("sfIdBack").files[0]){msg.textContent="A selfie e as duas faces do bilhete são obrigatórias.";return;}      btn.disabled=true;btn.textContent="A carregar com segurança…";
+      var privatePaths=[];
+      try{
+        var businessUrls=[];
+        for(var i=0;i<businessFiles.length;i++)businessUrls.push(await NCX.uploadMedia(businessFiles[i]));
+        var representative=await uploadPrivateSellerDoc($("sfRepPhoto").files[0],"responsavel");privatePaths.push(representative);
+        var front=await uploadPrivateSellerDoc($("sfIdFront").files[0],"bilhete-frente");privatePaths.push(front);
+        var back=await uploadPrivateSellerDoc($("sfIdBack").files[0],"bilhete-verso");privatePaths.push(back);
+        var seller=existingSeller;
+        if(isNew){
+          var created=await sb.from("sellers").insert({owner_id:NCX.user.id,name:$("sfName").value.trim(),category:$("sfCat").value.trim()||"Geral",location:$("sfLoc").value.trim()||"Angola",emoji:"🏪",description:$("sfDesc").value.trim(),business_photos:businessUrls,verified:false}).select("id,owner_id,name,verified").single();
+          if(created.error)throw created.error;seller=created.data;
+        }else{
+          var updated=await sb.from("sellers").update({business_photos:businessUrls}).eq("id",existingSeller.id).eq("owner_id",NCX.user.id);
+          if(updated.error)throw updated.error;
+        }
+        var application={owner_id:NCX.user.id,seller_id:seller.id,identity_front_path:front,identity_back_path:back,representative_photo_path:representative,business_registration_number:$("sfBusinessReg").value.trim()||null,status:"pending",submitted_at:new Date().toISOString(),review_note:null};
+        var saved=await sb.from("seller_verifications").upsert(application,{onConflict:"owner_id"});
+        if(saved.error)throw saved.error;
+        toast("Candidatura enviada para revisão privada.");await renderShop();
+      }catch(err){
+        if(privatePaths.length)try{await sb.storage.from("seller-verification-documents").remove(privatePaths);}catch(cleanupError){}
+        msg.textContent=(err&&err.message)?err.message.slice(0,180):"Não foi possível enviar a candidatura. Verifica Storage e as permissões RLS.";
+        btn.disabled=false;btn.textContent="Enviar para análise";
+      }
     });
   }
   function productForm(mySeller){
     var area = $("sellerFormArea");
     var sellerOptions = mySeller ? '<input type="hidden" id="pfSeller" value="' + mySeller.id + '">' :
       '<div class="ncx-field"><label>A minha loja</label><select class="ncx-input" id="pfSeller">' + shopSellers.filter(function(s){ return s.owner_id === NCX.user.id; }).map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("") + '</select></div>';
-    if (!mySeller && !shopSellers.some(function(s){      '<div class="ncx-row"><div class="ncx-field grow"><label>Preço (Kz)</label><input class="ncx-input" id="pfPrice" type="number" min="0" placeholder="45000"></div>' +
+    if (!mySeller && !shopSellers.some(function(s){ return s.owner_id === NCX.user.id; })){ toast("Primeiro cria a tua loja acima."); return; }
+    area.innerHTML =
+      '<h3 style="margin-bottom:10px">Publicar novo produto</h3>' + sellerOptions +
+      '<div class="ncx-field"><label>Nome do produto</label><input class="ncx-input" id="pfName" placeholder="Ex.: Auscultadores Bluetooth"></div>' +
+      '<div class="ncx-field"><label>Categoria</label><input class="ncx-input" id="pfCat" placeholder="Ex.: Acessórios"></div>' +
+      '<div class="ncx-row"><div class="ncx-field grow"><label>Preço (Kz)</label><input class="ncx-input" id="pfPrice" type="number" min="0" placeholder="45000"></div>' +
       '<div class="ncx-field grow"><label>Preço antigo (opcional)</label><input class="ncx-input" id="pfOld" type="number" min="0" placeholder="52000"></div></div>' +
       '<div class="ncx-row"><div class="ncx-field grow"><label>Emoji</label><input class="ncx-input" id="pfEmoji" maxlength="4" placeholder="🎧"></div>' +
       '<div class="ncx-field grow"><label>Stock</label><input class="ncx-input" id="pfStock" type="number" min="1" value="10"></div></div>' +
@@ -835,16 +927,7 @@ a{color:inherit;text-decoration:none}
     else {
       oh.innerHTML = or.data.map(function(o){
         return '<div class="ncx-list-card"><span class="ncx-list-emoji">📦</span><div style="flex:1;min-width:0"><div class="ncx-post-author">' + esc(o.product_name) + ' ×' + o.quantity + '</div>' +
-          '<div class="ncx-post-time">' + esc(fmtDate(o.created_at)) + ' · ' + esc(o.payment_method) + ' · <span class="ncx-pill">' + esc(o.status) + '</span></div></div>' +
-          '<b style="color:var(--green)">' + money(o.total) + '</b></div>';
-      }).join("");
-    }
-    renderAccount();
-  }
-  NCX.renderTools = renderTools;
-  function renderAccount(){
-    var host = $("ncxAccountArea"); if (!host || !NCX.user) return;
-    var p = NCX.profiles[NCX.user.id] || NCX.user;
+          '<div class="ncx-post-time">' + esc(fmtDate(o.created_at)) + ' · ' + esc(o.payment_method) + ' · <span class="ncx-pill">' + esc(o.status) + '</span></div></div>' +    var p = NCX.profiles[NCX.user.id] || NCX.user;
     host.innerHTML = '<div class="ncx-card"><div class="ncx-row" style="margin-bottom:12px">' + avatarHTML(NCX.user.id, 54) +
       '<div style="flex:1"><div class="ncx-post-author" style="font-size:17px">' + esc(myName()) + '</div><div class="ncx-post-time">' + esc(NCX.user.email || "") + '</div></div></div>' +
       '<div class="ncx-field"><label>Nome visível</label><input class="ncx-input" id="accName" value="' + esc(myName()) + '"></div>' +
@@ -858,14 +941,17 @@ a{color:inherit;text-decoration:none}
       this.disabled = true;
       var patch = {name:$("accName").value.trim() || myName(), bio:$("accBio").value.trim(), location:$("accLoc").value.trim(), last_seen:new Date().toISOString()};
       var file = $("accAvatar").files[0];
-      try { if (file) patch.avatar_url = await NCX.uploadMedia(file); } catch(e){}
+      try { if (file) patch.avatar_url = await NCX.uploadMedia(file); }
+      catch(e){ toast((e&&e.message)||"Falha ao carregar a foto de perfil."); this.disabled=false; return; }
       var up = await sb.from("profiles").update(patch).eq("id", NCX.user.id);
-      if (up.error){ toast("Não foi possível guardar."); this.disabled = false; return; }
+      if (up.error){ toast("Não foi possível guardar o perfil."); this.disabled = false; return; }
       NCX.user.name = patch.name;
-      $("ncxHeaderAvatar").textContent = patch.avatar_url ? "" : initials(patch.name);
-      if (patch.avatar_url) $("ncxHeaderAvatar").innerHTML = '<img src="' + esc(patch.avatar_url) + '" alt="">';
-      await loadProfiles(); renderComposer(); renderFeed();
-      toast("Perfil atualizado! ✓");
+      await loadProfiles();
+      var savedProfile=NCX.profiles[NCX.user.id]||{};
+      $("ncxHeaderAvatar").textContent=savedProfile.avatar_url?"":initials(patch.name);
+      if(savedProfile.avatar_url)$("ncxHeaderAvatar").innerHTML='<img src="'+esc(savedProfile.avatar_url)+'" alt="">';
+      renderComposer(); renderFeed(); renderAccount();
+      toast("Perfil atualizado.");
     });
   }
 
@@ -971,7 +1057,30 @@ a{color:inherit;text-decoration:none}
       this.disabled = true; this.textContent = "A publicar…";
       try {
         var url = file ? await NCX.uploadMedia(file) : null;
-        var ins = await sb.from("community_posts").insert({community_id:id, author_id:NCX.user.id, content:text || "📸 Foto", image_url:url});
+
+          '<b style="color:var(--green)">' + money(o.total) + '</b></div>';
+      }).join("");
+    }
+    renderAccount();
+  }
+  NCX.renderTools = renderTools;
+  function renderAccount(){
+    var host = $("ncxAccountArea"); if (!host || !NCX.user) return;
+
+
+
+
+
+      <div class="ncx-section" id="sellerDashboardArea"></div>
+    </section>
+
+    <section class="ncx-page" id="toolsPage" data-page-panel="tools" hidden>
+      <h1 class="ncx-page-title">Ferramentas</h1>
+      <p class="ncx-page-sub">Carteira, encomendas e a tua conta.</p>
+      <div id="ncxWalletArea"></div>
+      <div id="ncxPaymentMethods"></div>
+      <div class="ncx-section"><h2 class="ncx-section-title">🧾 As minhas encomendas</h2><div id="ncxOrdersArea"></div></div>
+      <div class="ncx-section"><h2 class="ncx-section-title">⚙️ A minha conta</h2><div id="ncxAccountArea"></div></div>        var ins = await sb.from("community_posts").insert({community_id:id, author_id:NCX.user.id, content:text || "📸 Foto", image_url:url});
         if (ins.error) throw ins.error;
         toast("Publicado no grupo! 🎉"); renderCommunityDetails(id);
       } catch(e){ toast("Não foi possível publicar."); this.disabled = false; this.textContent = "Publicar no grupo"; }
@@ -1057,42 +1166,28 @@ a{color:inherit;text-decoration:none}
     host.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click", function(){ NCX.activeChatId = b.getAttribute("data-open-chat"); renderChatWindow(true); }); });
   }
   async function renderChatWindow(scrollBottom){
-    var host = $("ncxChatWorkspace"); if (!host || !NCX.user) return;
-    var chat = myChats.find(function(c){ return c.id === NCX.activeChatId; });
-    if (!chat){ host.innerHTML = ""; return; }
-    var other = chat.user_a === NCX.user.id ? chat.user_b : chat.user_a;
-    var p = NCX.profiles[other] || {};
-    var mr = await sb.from("messages").select("*").eq("chat_id", chat.id).order("created_at", {ascending:true}).limit(200);
-    var msgs = mr.data || [];
-    host.innerHTML =
-      '<div class="ncx-card ncx-chat-shell" style="margin-top:12px">' +
-      '<div class="ncx-row" style="padding-bottom:10px;border-bottom:1px solid var(--border)">' + avatarHTML(other, 44) +
-      '<div style="flex:1"><div class="ncx-post-author">' + esc(profileName(other)) + '</div><div class="ncx-post-time">' + (p.is_online ? '<span style="color:var(--green)">● Online agora</span>' : 'Visto por último ' + esc(fmtDate(p.last_seen || p.created_at))) + '</div></div>' +
-      '<button class="ncx-chip-btn" id="chatBackBtn" type="button">← Conversas</button></div>' +
-      '<div class="ncx-messages" id="ncxMessages">' +
-      (msgs.length ? msgs.map(function(m){
-        var mine = m.sender_id === NCX.user.id;
-        return '<div class="ncx-msg ' + (mine ? "me" : "other") + '">' + (m.image_url ? '<img src="' + esc(m.image_url) + '" style="width:100%;border-radius:12px;margin-bottom:6px" alt="">' : "") + esc(m.content) + '<span class="ncx-msg-time">' + esc(fmtTime(m.created_at)) + (mine ? (m.read_at ? " ✓✓" : " ✓") : "") + '</span></div>';
-      }).join("") : '<div class="ncx-empty" style="border:0">Diz olá a ' + esc(profileName(other).split(" ")[0]) + '! 👋</div>') +
-      '</div>' +
-      '<form class="ncx-compose" id="ncxComposeForm"><input id="ncxComposeInput" maxlength="4000" placeholder="Escreve uma mensagem…" autocomplete="off"><button class="ncx-mini-btn" type="submit">Enviar ➤</button></form></div>';
-    var box = $("ncxMessages"); if (box && scrollBottom !== false) box.scrollTop = box.scrollHeight;
-    $("chatBackBtn").addEventListener("click", function(){ NCX.activeChatId = null; host.innerHTML = ""; });
-    $("ncxComposeForm").addEventListener("submit", async function(e){
-      e.preventDefault();
-      var input = $("ncxComposeInput"); var text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-      var ins = await sb.from("messages").insert({chat_id:chat.id, sender_id:NCX.user.id, content:text});
-      if (ins.error){ toast("Não foi possível enviar."); input.value = text; return; }
-      NCX.notify(other, "message", "Nova mensagem 💬", myName() + ": " + text.slice(0, 80));
-      renderChatWindow(true); renderConversations();
+    var host=$("ncxChatWorkspace");if(!host||!NCX.user)return;
+    var chat=myChats.find(function(c){return c.id===NCX.activeChatId;});if(!chat){host.innerHTML="";return;}
+    var other=chat.user_a===NCX.user.id?chat.user_b:chat.user_a,p=NCX.profiles[other]||{};
+    var mr=await sb.from("messages").select("*").eq("chat_id",chat.id).order("created_at",{ascending:true}).limit(200);
+    var msgs=mr.data||[];
+    host.innerHTML='<div class="ncx-card ncx-chat-shell" style="margin-top:12px">'+
+      '<div class="ncx-row" style="padding-bottom:10px;border-bottom:1px solid var(--border)">'+avatarHTML(other,44)+'<div style="flex:1"><div class="ncx-post-author">'+esc(profileName(other))+'</div><div class="ncx-post-time">'+(p.is_online?'<span style="color:var(--green)">● Online agora</span>':'Visto por último '+esc(fmtDate(p.last_seen||p.created_at)))+'</div></div><button class="ncx-chip-btn" id="chatBackBtn" type="button">← Conversas</button></div>'+ 
+      '<div class="ncx-messages" id="ncxMessages">'+
+      (msgs.length?msgs.map(function(m){var mine=m.sender_id===NCX.user.id;return '<div class="ncx-msg '+(mine?"me":"other")+'">'+(m.image_url?'<img src="'+esc(m.image_url)+'" style="width:100%;border-radius:12px;margin-bottom:6px" alt="Imagem da mensagem">':"")+esc(m.content||"")+'<span class="ncx-msg-time">'+esc(fmtTime(m.created_at))+(mine?(m.read_at?" ✓✓":" ✓"):"")+'</span>'+(mine?'<button class="ncx-msg-delete" data-delete-message="'+esc(m.id)+'" type="button">Apagar para todos</button>':"")+'</div>';}).join(""):'<div class="ncx-empty" style="border:0">Diz olá a '+esc(profileName(other).split(" ")[0])+'! 👋</div>')+
+      '</div><form class="ncx-compose" id="ncxComposeForm"><input id="ncxComposeInput" maxlength="4000" placeholder="Escreve uma mensagem…" autocomplete="off"><input id="ncxComposeFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic" capture="environment" aria-label="Anexar imagem" style="flex:0;max-width:125px;padding:7px"><button class="ncx-mini-btn" type="submit">Enviar ➤</button></form></div>';
+    var box=$("ncxMessages");if(box&&scrollBottom!==false)box.scrollTop=box.scrollHeight;
+    $("chatBackBtn").addEventListener("click",function(){NCX.activeChatId=null;host.innerHTML="";});
+    host.querySelectorAll("[data-delete-message]").forEach(function(btn){btn.addEventListener("click",async function(){if(!confirm("Apagar permanentemente esta mensagem para os dois participantes?"))return;var result=await sb.from("messages").delete().eq("id",btn.getAttribute("data-delete-message")).eq("sender_id",NCX.user.id);if(result.error){toast("Não foi possível apagar a mensagem.");return;}renderChatWindow(false);renderConversations();});});
+    $("ncxComposeForm").addEventListener("submit",async function(e){
+      e.preventDefault();var input=$("ncxComposeInput"),text=input.value.trim(),file=$("ncxComposeFile").files[0];if(!text&&!file)return;
+      var submit=this.querySelector('button[type="submit"]');submit.disabled=true;
+      try{var imageUrl=file?await NCX.uploadMedia(file):null;var ins=await sb.from("messages").insert({chat_id:chat.id,sender_id:NCX.user.id,content:text||(file?"Fotografia":""),image_url:imageUrl});
+        if(ins.error)throw ins.error;input.value="";$("ncxComposeFile").value="";NCX.notify(other,"message","Nova mensagem",myName()+": "+(text||"Fotografia").slice(0,80));renderChatWindow(true);renderConversations();
+      }catch(err){toast((err&&err.message)||"Não foi possível enviar a mensagem.");}finally{submit.disabled=false;}
     });
-    var unreadMine = msgs.filter(function(m){ return m.sender_id !== NCX.user.id && !m.read_at; });
-    if (unreadMine.length){
-      await sb.from("messages").update({read_at:new Date().toISOString()}).eq("chat_id", chat.id).neq("sender_id", NCX.user.id).is("read_at", null);
-      updateChatBadge();
-    }
+    var unreadMine=msgs.filter(function(m){return m.sender_id!==NCX.user.id&&!m.read_at;});
+    if(unreadMine.length){await sb.from("messages").update({read_at:new Date().toISOString()}).eq("chat_id",chat.id).neq("sender_id",NCX.user.id).is("read_at",null);updateChatBadge();}
   }
   NCX.renderChatWindow = renderChatWindow;
 
@@ -1121,19 +1216,7 @@ a{color:inherit;text-decoration:none}
         '<div class="ncx-post-time">' + esc(p.bio || (p.location ? "📍 " + p.location : "Membro do NambaloChat")) + '</div></div>' +
         '<button class="ncx-btn-sm" data-msg-user="' + p.id + '" type="button">💬 Mensagem</button></div>';
     }).join("");
-    host.querySelectorAll("[data-msg-user]").forEach(function(b){ b.addEventListener("click", function(){ openDirectChat(b.getAttribute("data-msg-user")); }); });
-  }
-
-  /* ================= NOTIFICAÇÕES & PESQUISA ================= */
-  async function renderNotifications(silent){
-    var host = $("ncxNotificationsContent"); if (!host || !NCX.user) return;
-    var r = await sb.from("notifications").select("*").eq("user_id", NCX.user.id).order("created_at", {ascending:false}).limit(60);
-    var rows = r.data || [];
-    host.innerHTML = '<button class="ncx-chip-btn" id="notifBack" type="button">← Voltar</button>' +
-      '<h1 class="ncx-page-title" style="margin-top:12px;font-size:24px">Notificações 🔔</h1>' +
-      (rows.length ? rows.map(function(n){
-        return '<div class="ncx-card ncx-notif' + (n.is_read ? "" : " unread") + '"><div class="ncx-post-author">' + esc(n.title) + '</div>' +
-          '<div style="color:var(--muted);line-height:1.55;margin-top:4px">' + esc(n.body) + '</div>' +
+    host.querySelectorAll("[data-msg-user]").forEach(function(b){ b.addEventListener("click", function(){ openDirectChat(b.getAttribute("data-msg-user")); }); });          '<div style="color:var(--muted);line-height:1.55;margin-top:4px">' + esc(n.body) + '</div>' +
           '<div class="ncx-post-time" style="margin-top:6px">' + esc(fmtDate(n.created_at)) + '</div></div>';
       }).join("") : '<div class="ncx-empty">Sem notificações por agora.</div>');
     var back = $("notifBack"); if (back) back.addEventListener("click", function(){ NCX.goBack(); });
@@ -1161,8 +1244,8 @@ a{color:inherit;text-decoration:none}
         var parts = [];
         var people = Object.values(NCX.profiles).filter(function(p){ return p.id !== NCX.user.id && ((p.name||"")+" "+(p.email||"")).toLowerCase().includes(q); });
         people.slice(0,5).forEach(function(p){ parts.push('<div class="ncx-list-card">' + avatarHTML(p.id,46) + '<div style="flex:1"><div class="ncx-post-author">' + esc(p.name) + '</div><div class="ncx-post-time">👤 Pessoa</div></div><button class="ncx-btn-sm" data-gs-msg="' + p.id + '" type="button">Mensagem</button></div>'); });
-        var pr = await sb.from("products").select("*").ilike("name", "%" + q.replace(/[%_]/g,"") + "%").limit(5);
-        (pr.data||[]).forEach(function(p){ parts.push('<div class="ncx-list-card"><span class="ncx-list-emoji">' + esc(p.emoji||"🛍️") + '</span><div style="flex:1"><div class="ncx-post-author">' + esc(p.name) + '</div><div class="ncx-post-time">🛍️ Produto · ' + money(p.price) + '</div></div><button class="ncx-btn-sm" data-gs-product="' + p.id + '" type="button">Ver</button></div>'); });
+        var pr = await sb.from("products").select("*").not("owner_id","is",null).ilike("name", "%" + q.replace(/[%_]/g,"") + "%").limit(20);
+        (pr.data||[]).filter(function(p){return shopSellers.some(function(s){return s.id===p.seller_id&&s.verified===true;});}).slice(0,5).forEach(function(p){ parts.push('<div class="ncx-list-card"><span class="ncx-list-emoji">' + esc(p.emoji||"🛍️") + '</span><div style="flex:1"><div class="ncx-post-author">' + esc(p.name) + '</div><div class="ncx-post-time">🛍️ Produto · ' + money(p.price) + '</div></div><button class="ncx-btn-sm" data-gs-product="' + esc(p.id) + '" type="button">Ver</button></div>'); });
         var cr = await sb.from("communities").select("*").ilike("name", "%" + q.replace(/[%_]/g,"") + "%").limit(5);
         (cr.data||[]).forEach(function(c){ parts.push('<div class="ncx-list-card"><span class="ncx-list-emoji">' + esc(c.emoji||"👥") + '</span><div style="flex:1"><div class="ncx-post-author">' + esc(c.name) + '</div><div class="ncx-post-time">👥 Comunidade</div></div><button class="ncx-btn-sm" data-gs-comm="' + c.id + '" type="button">Abrir</button></div>'); });
         var por = await sb.from("posts").select("*").ilike("content", "%" + q.replace(/[%_]/g,"") + "%").order("created_at",{ascending:false}).limit(5);
@@ -1178,8 +1261,10 @@ a{color:inherit;text-decoration:none}
   NCX.renderSearch = renderSearch;
 
   /* ---------- Cabeçalho ---------- */
-  $("ncxNotificationButton").addEventListener("click", function(){ NCX.navigate("notifications"); renderNotifications(); });
-  $("ncxSearchButton").addEventListener("click", function(){ NCX.navigate("search"); renderSearch(); });
+  $("ncxQuickMenuButton").addEventListener("click", function(){
+    NCX.openModal('<h3 style="margin-bottom:12px">Atalhos</h3><div class="ncx-row"><button class="ncx-btn-sm" data-quick="search" type="button">Pesquisar</button><button class="ncx-btn-sm" data-quick="notifications" type="button">Notificações</button><button class="ncx-btn-sm" data-quick="settings" type="button">Definições</button></div>');
+    document.querySelectorAll("[data-quick]").forEach(function(b){b.addEventListener("click",function(){var action=b.getAttribute("data-quick");NCX.closeModal();if(action==="search"){NCX.navigate("search");renderSearch();}else if(action==="notifications"){NCX.navigate("notifications");renderNotifications();}else{NCX.navigate("tools");}});});
+  });
   $("ncxHeaderAvatar").addEventListener("click", function(){ NCX.navigate("tools"); });
 
   document.addEventListener("ncx:pagechange", function(e){
@@ -1191,6 +1276,42 @@ a{color:inherit;text-decoration:none}
     if (page === "conversations"){ renderConversations(); if (NCX.activeChatId) renderChatWindow(false); }
     if (page === "contacts") renderContacts();
     if (page === "notifications") renderNotifications();
+  });
+
+  /* ---------- Nambalo AI (Supabase Edge Function) ---------- */
+  var aiLoadedUser = null;
+  function addAiMessage(role, content){
+    var host=$("ncxAiMessages"); if(!host)return;
+    var node=document.createElement("div"); node.className="ncx-ai-message "+(role==="user"?"user":"assistant"); node.textContent=String(content||""); host.appendChild(node); host.scrollTop=host.scrollHeight;
+  }
+  async function loadAiHistory(){
+    if(!NCX.user)return;
+    if(aiLoadedUser===NCX.user.id)return;
+    var host=$("ncxAiMessages"); host.innerHTML="";
+    var r=await sb.from("ai_chats").select("role,content,created_at").eq("user_id",NCX.user.id).order("created_at",{ascending:true}).limit(30);
+    if(r.error){$("ncxAiStatus").textContent="Não foi possível carregar o histórico da IA.";return;}
+    aiLoadedUser=NCX.user.id;
+    if(!r.data||!r.data.length)addAiMessage("assistant","Olá. Posso ajudar com perguntas gerais, estudo e com a utilização do NambaloChat.");
+    else r.data.forEach(function(row){addAiMessage(row.role,row.content);});
+    $("ncxAiStatus").textContent="As respostas usam a IA configurada no servidor.";
+  }
+  $("ncxAiLauncher").addEventListener("click",async function(){
+    if(!NCX.user){toast("Entra na tua conta para usar a Nambalo AI.");return;}
+    var panel=$("ncxAiPanel");panel.hidden=!panel.hidden;this.setAttribute("aria-expanded",String(!panel.hidden));
+    if(!panel.hidden){await loadAiHistory();$("ncxAiInput").focus();}
+  });
+  $("ncxAiClose").addEventListener("click",function(){$("ncxAiPanel").hidden=true;$("ncxAiLauncher").setAttribute("aria-expanded","false");});
+  $("ncxAiForm").addEventListener("submit",async function(e){
+    e.preventDefault();if(!NCX.user)return;
+    var input=$("ncxAiInput"),text=input.value.trim();if(!text)return;
+    input.value="";addAiMessage("user",text);var btn=$("ncxAiSend");btn.disabled=true;$("ncxAiStatus").textContent="A Nambalo AI está a responder…";
+    try{
+      var result=await sb.functions.invoke("nambalo-ai",{body:{message:text}});
+      if(result.error||!result.data||result.data.error||!result.data.reply)throw new Error("AI_UNAVAILABLE");
+      addAiMessage("assistant",result.data.reply);$("ncxAiStatus").textContent="Resposta recebida.";
+    }catch(err){
+      $("ncxAiStatus").textContent="A IA não está configurada ou o serviço está indisponível. O administrador deve configurar OPENAI_API_KEY nos segredos da Edge Function nambalo-ai no Supabase.";
+    }finally{btn.disabled=false;}
   });
 
   /* ---------- Arranque ---------- */
@@ -1208,4 +1329,17 @@ a{color:inherit;text-decoration:none}
 </script>
 </body>
 </html>
- 
+
+  }
+
+  /* ================= NOTIFICAÇÕES & PESQUISA ================= */
+  async function renderNotifications(silent){
+    var host = $("ncxNotificationsContent"); if (!host || !NCX.user) return;
+    var r = await sb.from("notifications").select("*").eq("user_id", NCX.user.id).order("created_at", {ascending:false}).limit(60);
+    var rows = r.data || [];
+    host.innerHTML = '<button class="ncx-chip-btn" id="notifBack" type="button">← Voltar</button>' +
+      '<h1 class="ncx-page-title" style="margin-top:12px;font-size:24px">Notificações 🔔</h1>' +
+      (rows.length ? rows.map(function(n){
+        return '<div class="ncx-card ncx-notif' + (n.is_read ? "" : " unread") + '"><div class="ncx-post-author">' + esc(n.title) + '</div>' +
+
+
