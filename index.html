@@ -307,32 +307,6 @@ a {
   margin:0 auto;
 }
 
-.ncx-home-tabs {
-  position:sticky;
-  top:0;
-  z-index:5;
-  display:flex;
-  gap:8px;
-  padding:8px 0 14px;
-  background:linear-gradient(var(--bg) 75%,transparent);
-}
-
-.ncx-home-tabs button {
-  min-height:38px;
-  padding:0 15px;
-  border:1px solid var(--border);
-  border-radius:999px;
-  background:var(--surface);
-  color:var(--muted);
-  font-weight:700;
-}
-
-.ncx-home-tabs button.active {
-  border-color:rgba(0,230,154,.4);
-  background:rgba(0,230,154,.12);
-  color:var(--green);
-}
-
 .ncx-page-heading {
   margin-bottom:20px;
 }
@@ -433,8 +407,30 @@ a {
 }
 
 .ncx-nav-icon {
-  font-size:21px;
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
   line-height:1;
+}
+
+.ncx-nav-icon svg {
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.7;
+}
+
+.ncx-nav-profile {
+  width:24px;
+  height:24px;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+  font-size:11px;
+  font-weight:800;
 }
 
 .ncx-nav-button.active {
@@ -539,7 +535,13 @@ a {
   }
 
   .ncx-nav-icon {
-    font-size:19px;
+    width:22px;
+    height:22px;
+  }
+
+  .ncx-nav-icon svg {
+    width:21px;
+    height:21px;
   }
 }
 
@@ -549,7 +551,13 @@ a {
   }
 
   .ncx-nav-icon {
-    font-size:17px;
+    width:20px;
+    height:20px;
+  }
+
+  .ncx-nav-icon svg {
+    width:19px;
+    height:19px;
   }
 }
 
@@ -693,6 +701,31 @@ a {
   align-items:center;
   gap:16px;
   margin:0 auto;
+}
+
+.ncx-video-more {
+  width:38px;
+  height:38px;
+  margin-left:auto;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:50%;
+  background:rgba(0,0,0,.2);
+  color:#fff;
+  font-size:17px;
+}
+
+.ncx-video-author-name {
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-weight:800;
+}
+
+.ncx-video-audio {
+  margin-top:10px;
+  color:rgba(255,255,255,.84);
+  font-size:11px;
+  font-weight:600;
 }
 
 .ncx-video-tab {
@@ -1025,7 +1058,8 @@ a {
           type="button" aria-label="Definições" title="Definições">⚙</button>
       </div>
 
-      <div class="ncx-top-avatar" id="ncxHeaderAvatar">N</div>
+      <button class="ncx-top-avatar" id="ncxHeaderAvatar" type="button"
+        aria-label="Abrir perfil">N</button>
 
     </div>
 
@@ -1035,23 +1069,32 @@ a {
 
     <!-- PÁGINA 1: INÍCIO / REDE SOCIAL -->
 
-    <section class="ncx-page" id="homePage" data-page-panel="home">
-      <nav class="ncx-home-tabs" aria-label="Secções do início">
-        <button type="button" class="active" data-home-section-target="ncxHomeStories">Para ti</button>
-        <button type="button" data-home-section-target="ncxSocialFeed">Publicações</button>
-        <button type="button" data-home-section-target="ncxPostComposerArea">Criar</button>
-      </nav>
+    <section class="ncx-page ncx-home-page" id="homePage" data-page-panel="home">
+      <header class="ncx-feed-heading">
+        <div>
+          <span class="ncx-feed-eyebrow">A tua comunidade, num só lugar</span>
+          <h1>Descobrir</h1>
+        </div>
+        <button class="ncx-feed-video-link" type="button" data-page="videos"
+          aria-label="Abrir vídeos">
+          <span aria-hidden="true">▶</span> Vídeos
+        </button>
+      </header>
 
-      <div id="ncxHomeStories"></div>
+      <section class="ncx-community-strip" aria-label="Histórias e comunidades">
+        <div class="ncx-community-strip-heading">
+          <h2>Comunidades</h2>
+          <button type="button" data-page="social">Ver todas <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="ncxHomeStories"></div>
+      </section>
 
-      <div class="ncx-section" id="ncxAIHomeArea"></div>
-
-      <div class="ncx-section" id="ncxPostComposerArea"></div>
+      <div class="ncx-section ncx-composer-section" id="ncxPostComposerArea"></div>
 
       <div class="ncx-section" id="ncxSocialFeed">
         <div class="ncx-section-heading">
-          <h2>Publicações</h2>
-          <span class="ncx-badge">Comunidade</span>
+          <h2>Para ti</h2>
+          <span class="ncx-feed-live"><i aria-hidden="true"></i> Em destaque</span>
         </div>
       </div>
     </section>
@@ -1078,6 +1121,8 @@ a {
           <button class="ncx-video-tab" type="button" data-video-tab="friends"
             aria-pressed="false">Amigos</button>
         </nav>
+        <button class="ncx-video-more" id="ncxVideoMore" type="button"
+          aria-label="Mais opções">•••</button>
         <div class="ncx-friend-avatars" aria-label="Amigos ativos">
           <span class="ncx-friend-avatar" aria-label="Amigo 1">L</span>
           <span class="ncx-friend-avatar" aria-label="Amigo 2">A</span>
@@ -1088,13 +1133,14 @@ a {
       <div class="ncx-video-details">
         <div class="ncx-video-author">
           <span class="ncx-video-author-avatar" aria-hidden="true">N</span>
-          <span>@nambalo</span>
+          <button class="ncx-video-author-name" id="ncxVideoAuthor" type="button">@nambalo</button>
           <button class="ncx-video-follow" id="ncxVideoFollow" type="button">Seguir</button>
         </div>
         <p class="ncx-video-caption">
           A beleza de cada instante merece ser partilhada. ✨
           <strong>#NambaloMomentos</strong>
         </p>
+        <p class="ncx-video-audio">♫ Áudio original · @nambalo</p>
       </div>
 
       <div class="ncx-video-actions" aria-label="Ações do vídeo">
@@ -1126,12 +1172,6 @@ a {
             <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
           </svg>
           <span>1.204</span>
-        </button>
-        <button class="ncx-video-action" id="ncxVideoMore" type="button"
-          aria-label="Mais opções">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 8h16"></path><path d="M4 16h16"></path>
-          </svg>
         </button>
       </div>
 
@@ -1223,6 +1263,11 @@ a {
       <div id="ncxConversationContacts" hidden></div>
     </section>
 
+    <section class="ncx-page ncx-profile-page" id="profilePage"
+      data-page-panel="profile" hidden aria-label="Perfil e definições">
+      <div id="ncxProfileContent"></div>
+    </section>
+
     <!-- PERFIL DO VENDEDOR E DETALHES DE PRODUTO -->
 
     <section class="ncx-page" id="sellerProfilePage"
@@ -1250,26 +1295,40 @@ a {
 
     <button class="ncx-nav-button active"
       data-page="home" type="button">
-      <span class="ncx-nav-icon">⌂</span>
+      <span class="ncx-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      </span>
       <span>Início</span>
     </button>
 
     <button class="ncx-nav-button"
       data-page="videos" type="button">
-      <span class="ncx-nav-icon">▷</span>
+      <span class="ncx-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/></svg>
+      </span>
       <span>Vídeos</span>
     </button>
 
     <button class="ncx-nav-button"
       data-page="shop" type="button">
-      <span class="ncx-nav-icon">▣</span>
+      <span class="ncx-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9a4 4 0 0 1 8 0M3 9l2-5h14l2 5M9 13v3m6-3v3"/></svg>
+      </span>
       <span>Loja</span>
     </button>
 
-<button class="ncx-nav-button"
+    <button class="ncx-nav-button"
       data-page="conversations" type="button">
-      <span class="ncx-nav-icon">✉</span>
+      <span class="ncx-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+      </span>
       <span>Conversas</span>
+    </button>
+
+    <button class="ncx-nav-button"
+      data-page="profile" type="button">
+      <span class="ncx-nav-icon ncx-nav-profile" id="ncxNavAvatar" aria-hidden="true">N</span>
+      <span>Perfil</span>
     </button>
 
   </nav>
@@ -1300,6 +1359,7 @@ a {
     "tools",
     "social",
     "conversations",
+    "profile",
     "sellerProfile",
     "productDetails",
     "checkout"
@@ -1310,7 +1370,8 @@ a {
     "videos",
     "shop",
     "social",
-    "conversations"
+    "conversations",
+    "profile"
   ];
 
   /* ARMAZENAMENTO LOCAL */
@@ -1395,10 +1456,13 @@ a {
 
   NCX.updateUserDisplay = function () {
     const avatar = NCX.$("ncxHeaderAvatar");
+    const navAvatar = NCX.$("ncxNavAvatar");
 
     if (avatar && NCX.user) {
       const name = NCX.user.name || "N";
-      avatar.textContent = name.trim().charAt(0).toUpperCase();
+      const initial = name.trim().charAt(0).toUpperCase();
+      avatar.textContent = initial;
+      if (navAvatar) navAvatar.textContent = initial;
       avatar.title = name;
     }
   };
@@ -1520,37 +1584,17 @@ a {
   /* LIGAÇÃO DOS BOTÕES INFERIORES */
 
   NCX.initNavigation = function () {
-    const buttons = document.querySelectorAll(
-      "#bottomNavigation [data-page]"
-    );
+    const buttons = document.querySelectorAll("[data-page]");
 
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
-        NCX.navigate(button.getAttribute("data-page"));
+        const page = button.getAttribute("data-page");
+        if (page === "profile" && button.closest("#bottomNavigation")) {
+          NCX.viewedProfileName = null;
+        }
+        NCX.navigate(page);
       });
     });
-
-    document.querySelectorAll("[data-home-section-target]").forEach(
-      function (button) {
-        button.addEventListener("click", function () {
-          const target = NCX.$(
-            button.getAttribute("data-home-section-target")
-          );
-          if (!target) return;
-
-          document.querySelectorAll("[data-home-section-target]").forEach(
-            function (tab) {
-              tab.classList.toggle("active", tab === button);
-            }
-          );
-
-          target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        });
-      }
-    );
   };
 
   /* DESLIZAR PARA MUDAR DE PÁGINA */
@@ -1689,6 +1733,26 @@ a {
     const search = NCX.$("ncxSearchButton");
     const ai = NCX.$("ncxAIShortcut");
     const notifications = NCX.$("ncxNotificationButton");
+    const avatar = NCX.$("ncxHeaderAvatar");
+    const settings = NCX.$("ncxSettingsButton");
+
+    if (avatar) {
+      avatar.addEventListener("click", function () {
+        NCX.viewedProfileName = null;
+        NCX.navigate("profile");
+      });
+    }
+
+    if (settings) {
+      settings.addEventListener("click", function () {
+        NCX.viewedProfileName = null;
+        NCX.navigate("profile");
+        window.setTimeout(function () {
+          const menu = NCX.$("ncxProfileSettings");
+          if (menu) menu.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      });
+    }
 
     if (search) {
       search.addEventListener("click", function () {
@@ -1698,14 +1762,7 @@ a {
 
     if (ai) {
       ai.addEventListener("click", function () {
-        NCX.navigate("home");
-        window.setTimeout(function () {
-          const assistant = NCX.$("ncxAIQuestion");
-          if (assistant) {
-            assistant.scrollIntoView({ behavior: "smooth", block: "center" });
-            assistant.focus({ preventScroll: true });
-          }
-        }, 100);
+        NCX.toast("O Nambalo AI estará disponível em breve.");
       });
     }
 
@@ -1959,387 +2016,164 @@ a {
     }
   }
 
-  /* ESTILOS DA PÁGINA INICIAL */
+  /* Estilos do feed, das comunidades e do perfil */
 
-  const style = document.createElement("style");
-
-  style.textContent = `
-    .ncx-stories {
-      display:flex;
-      gap:13px;
-      overflow-x:auto;
-      padding:5px 2px 13px;
-      scrollbar-width:none;
+  const feedStyle = document.createElement("style");
+  feedStyle.textContent = `
+    .ncx-home-page { max-width:980px; }
+    .ncx-feed-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:4px 0 25px; }
+    .ncx-feed-heading h1 { margin-top:5px; font-size:clamp(25px,4vw,36px); letter-spacing:-1.3px; }
+    .ncx-feed-eyebrow { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .ncx-feed-video-link,.ncx-community-strip-heading button { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; padding:10px 15px; background:var(--surface); color:var(--white); font-size:12px; font-weight:700; }
+    .ncx-feed-video-link span { color:var(--green); }
+    .ncx-community-strip { margin-bottom:22px; }
+    .ncx-community-strip-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
+    .ncx-community-strip-heading h2,.ncx-section-heading h2 { font-size:15px; font-weight:800; }
+    .ncx-community-strip-heading button { padding:5px 0; border:0; background:transparent; color:var(--green); }
+    .ncx-stories { display:flex; gap:16px; overflow-x:auto; padding:2px 1px 9px; scrollbar-width:none; }
+    .ncx-stories::-webkit-scrollbar { display:none; }
+    .ncx-story { flex:0 0 73px; display:flex; flex-direction:column; align-items:center; gap:8px; border:0; background:transparent; color:var(--white); font-size:10px; font-weight:600; }
+    .ncx-story-avatar { width:62px; height:62px; display:grid; place-items:center; border:2px solid #ff6487; border-radius:50%; background:linear-gradient(145deg,#244c60,#131c35); color:white; font-size:20px; font-weight:800; box-shadow:0 0 0 3px rgba(255,100,135,.13); }
+    .ncx-story:nth-child(3n) .ncx-story-avatar { border-color:#a47bff; box-shadow:0 0 0 3px rgba(164,123,255,.13); }
+    .ncx-story-add { border:0; background:linear-gradient(140deg,var(--green),var(--blue)); color:#06101b; }
+    .ncx-story-add::after { content:"+"; display:grid; place-items:center; width:19px; height:19px; margin-top:-1px; border:2px solid var(--bg); border-radius:50%; background:var(--green); color:#07101d; font-size:13px; }
+    .ncx-composer-section { margin:0 0 24px; }
+    .ncx-composer { padding:14px; border:1px solid var(--border); border-radius:17px; background:var(--surface); }
+    .ncx-composer-top { display:flex; align-items:center; gap:11px; }
+    .ncx-user-circle { width:39px; height:39px; flex:0 0 39px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,var(--green),var(--blue)); color:#04151a; font-weight:900; }
+    .ncx-composer textarea { min-height:44px; resize:vertical; border:1px solid var(--border); background:#081523; }
+    .ncx-composer-actions { display:flex; justify-content:flex-end; margin-top:12px; }
+    .ncx-composer-tools button { min-width:39px; height:37px; border-radius:11px; }
+    .ncx-publish-button { padding:10px 18px; }
+    #ncxSocialFeed { max-width:700px; margin:0 auto; }
+    #ncxSocialFeed > .ncx-section-heading { margin:0 0 12px; }
+    .ncx-feed-live { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:10px; font-weight:700; }
+    .ncx-feed-live i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+    .ncx-feed-post { overflow:hidden; margin:0 0 18px; padding:0; border:1px solid var(--border); border-radius:20px; background:var(--surface); box-shadow:0 10px 36px rgba(0,0,0,.2); }
+    .ncx-post-header { display:flex; align-items:center; gap:11px; margin:0; padding:14px 16px; }
+    .ncx-post-header .ncx-user-circle { width:42px; height:42px; flex-basis:42px; border:2px solid rgba(0,230,154,.5); box-shadow:0 0 0 3px rgba(0,230,154,.09); }
+    .ncx-post-user { flex:1; min-width:0; }
+    .ncx-post-user strong { font-size:13px; }
+    .ncx-post-user small { margin-top:3px; font-size:10px; }
+    .ncx-post-author-button { display:block; padding:0; border:0; background:transparent; color:inherit; font-weight:800; text-align:left; }
+    .ncx-post-follow,.ncx-post-more { border:0; border-radius:999px; padding:8px 11px; background:rgba(0,230,154,.1); color:var(--green); font-size:10px; font-weight:800; }
+    .ncx-post-more { width:32px; height:32px; padding:0; background:transparent; color:var(--muted); font-size:17px; }
+    .ncx-post-canvas { position:relative; min-height:clamp(270px,52vw,460px); display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; padding:clamp(22px,6vw,46px); background:radial-gradient(circle at 80% 18%,rgba(0,230,154,.4),transparent 30%),radial-gradient(circle at 15% 80%,rgba(39,140,255,.28),transparent 34%),linear-gradient(145deg,#09261f,#10243a 60%,#171c35); }
+    .ncx-post-canvas::before,.ncx-post-canvas::after { position:absolute; border:1px solid rgba(255,255,255,.1); border-radius:50%; content:""; pointer-events:none; }
+    .ncx-post-canvas::before { width:340px; height:340px; top:-195px; right:-68px; box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 68px rgba(255,255,255,.02); }
+    .ncx-post-canvas::after { width:220px; height:220px; bottom:-150px; left:-90px; background:rgba(0,230,154,.08); }
+    .ncx-post-canvas > * { position:relative; z-index:1; }
+    .ncx-post-community { margin-bottom:auto; color:#b5ffe4; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .ncx-post-content { max-width:560px; color:white; font-size:clamp(21px,4vw,36px); font-weight:800; line-height:1.28; letter-spacing:-.7px; white-space:pre-wrap; overflow-wrap:anywhere; text-shadow:0 2px 14px rgba(0,0,0,.24); }
+    .ncx-post-stats { margin:0; padding:12px 16px 0; font-size:11px; }
+    .ncx-post-actions { display:flex; justify-content:space-around; gap:4px; margin:0 16px; padding:9px 0; border-top:1px solid var(--border); }
+    .ncx-post-actions button,.ncx-post-action { min-height:39px; border-radius:11px; font-size:11px; }
+    .ncx-post-actions button:hover,.ncx-post-actions button.liked,.ncx-post-action.active { color:var(--green); background:rgba(0,230,154,.08); }
+    .ncx-post-save { flex:0 0 42px !important; }
+    .ncx-post-comments-panel { margin:0 16px 15px; padding:13px; border:1px solid var(--border); border-radius:14px; background:rgba(255,255,255,.025); }
+    .ncx-post-comment-form { display:flex; gap:8px; }
+    .ncx-post-comment-form input { min-width:0; flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:11px; background:#081523; color:var(--white); }
+    .ncx-post-comment-form button { padding:0 14px; border:0; border-radius:11px; background:var(--green); color:#04150e; font-weight:800; }
+    .ncx-post-comment-list { display:grid; gap:8px; margin-bottom:11px; }
+    .ncx-post-comment { color:#d5e0eb; font-size:12px; line-height:1.5; }
+    .ncx-post-comment strong { margin-right:6px; color:white; }
+    .ncx-profile-page { max-width:760px; }
+    .ncx-profile-card,.ncx-settings-card { margin-bottom:18px; padding:clamp(18px,4vw,30px); border:1px solid var(--border); border-radius:22px; background:var(--surface); }
+    .ncx-profile-heading { display:flex; align-items:center; gap:22px; }
+    .ncx-profile-avatar { width:94px; height:94px; flex:0 0 94px; display:grid; place-items:center; border:3px solid rgba(0,230,154,.72); border-radius:50%; background:linear-gradient(145deg,#00d99a,#267ce4); color:#031b18; font-size:35px; font-weight:900; }
+    .ncx-profile-name { font-size:22px; font-weight:850; letter-spacing:-.5px; }
+    .ncx-profile-handle { margin-top:4px; color:var(--muted); font-size:12px; }
+    .ncx-profile-stats { display:flex; gap:clamp(16px,5vw,36px); margin-top:17px; }
+    .ncx-profile-stats strong { display:block; font-size:16px; }
+    .ncx-profile-stats span { color:var(--muted); font-size:10px; }
+    .ncx-profile-bio { margin-top:17px; color:#d5e0eb; font-size:13px; line-height:1.6; }
+    .ncx-profile-actions { display:flex; gap:9px; margin-top:18px; }
+    .ncx-profile-actions button { min-height:39px; flex:1; border:1px solid var(--border); border-radius:11px; background:var(--card); color:var(--white); font-weight:700; }
+    .ncx-profile-actions button:first-child { border-color:transparent; background:var(--green); color:#04150e; }
+    .ncx-profile-editor input,.ncx-profile-editor textarea { width:100%; min-height:42px; padding:11px 12px; border:1px solid var(--border); border-radius:11px; background:#081523; color:var(--white); }
+    .ncx-profile-editor textarea { min-height:76px; resize:vertical; }
+    .ncx-profile-editor button { min-height:40px; border:0; border-radius:11px; background:var(--green); color:#04150e; font-weight:800; }
+    .ncx-profile-grid-heading { display:flex; justify-content:space-between; margin:22px 0 12px; font-size:14px; font-weight:800; }
+    .ncx-profile-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+    .ncx-profile-tile { min-height:120px; display:flex; align-items:flex-end; padding:12px; overflow:hidden; border-radius:12px; background:linear-gradient(145deg,#124638,#123855); color:white; font-size:11px; font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+    .ncx-profile-tile:nth-child(3n+2) { background:linear-gradient(145deg,#3b2d62,#153d50); }
+    .ncx-profile-tile:nth-child(3n) { background:linear-gradient(145deg,#75434c,#263556); }
+    .ncx-settings-title { margin-bottom:15px; font-size:18px; }
+    .ncx-settings-group-title { margin:19px 0 8px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .ncx-settings-row { width:100%; min-height:54px; display:flex; align-items:center; gap:12px; padding:9px 4px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--white); text-align:left; }
+    .ncx-settings-row:last-child { border-bottom:0; }
+    .ncx-settings-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:var(--card); color:var(--green); font-size:15px; }
+    .ncx-settings-copy { flex:1; }
+    .ncx-settings-copy strong { display:block; font-size:12px; }
+    .ncx-settings-copy small { display:block; margin-top:3px; color:var(--muted); font-size:10px; }
+    .ncx-settings-arrow { color:var(--muted); font-size:17px; }
+    .ncx-settings-logout { color:#ff8093; }
+    .ncx-top-avatar { border:0; }
+    @media(max-width:600px) {
+      .ncx-home-page { margin:0 -12px; width:calc(100% + 24px); }
+      .ncx-feed-heading,.ncx-community-strip,.ncx-composer-section,#ncxSocialFeed > .ncx-section-heading { margin-right:13px; margin-left:13px; }
+      .ncx-feed-heading { margin-top:0; }
+      .ncx-feed-heading h1 { font-size:27px; }
+      .ncx-stories { padding-left:13px; padding-right:13px; }
+      .ncx-feed-post { margin:0 0 14px; border-right:0; border-left:0; border-radius:0; }
+      .ncx-post-canvas { min-height:min(65vh,480px); min-height:min(65dvh,480px); }
+      .ncx-post-header { padding-right:13px; padding-left:13px; }
+      .ncx-post-stats { padding-right:13px; padding-left:13px; }
+      .ncx-profile-heading { gap:15px; }
+      .ncx-profile-avatar { width:76px; height:76px; flex-basis:76px; font-size:29px; }
+      .ncx-profile-name { font-size:19px; }
+      .ncx-profile-tile { min-height:95px; padding:8px; font-size:10px; }
     }
-
-    .ncx-stories::-webkit-scrollbar {
-      display:none;
-    }
-
-    .ncx-story {
-      flex:0 0 67px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:7px;
-      border:0;
-      background:transparent;
-      color:white;
-      font-size:10px;
-      font-weight:600;
-    }
-
-    .ncx-story-avatar {
-      width:62px;
-      height:62px;
-      display:grid;
-      place-items:center;
-      border-radius:50%;
-      border:3px solid var(--green);
-      background:linear-gradient(135deg,#133f54,#172b49);
-      color:white;
-      font-size:21px;
-      font-weight:800;
-      box-shadow:0 0 13px rgba(0,230,154,.16);
-    }
-
-    .ncx-story-add {
-      background:linear-gradient(135deg,var(--green),var(--blue));
-      color:#06101b;
-    }
-
-    .ncx-ai-card {
-      position:relative;
-      overflow:hidden;
-      padding:19px;
-      border-radius:20px;
-      border:1px solid rgba(73,143,255,.35);
-      background:
-        radial-gradient(circle at 95% 5%,rgba(154,108,255,.35),transparent 45%),
-        linear-gradient(120deg,#092f57,#10234a 65%,#271a50);
-    }
-
-    .ncx-ai-heading {
-      display:flex;
-      align-items:center;
-      gap:12px;
-      margin-bottom:13px;
-    }
-
-    .ncx-ai-avatar {
-      width:47px;
-      height:47px;
-      display:grid;
-      place-items:center;
-      border-radius:15px;
-      background:linear-gradient(135deg,#20d9e9,#3289ff,#a77bff);
-      color:white;
-      font-size:23px;
-      font-weight:900;
-    }
-
-    .ncx-ai-heading h2 {
-      font-size:16px;
-      font-weight:900;
-    }
-
-    .ncx-ai-heading p {
-      margin-top:4px;
-      color:#c1d7f7;
-      font-size:11px;
-    }
-
-    .ncx-ai-input-row {
-      display:flex;
-      gap:8px;
-      margin-top:15px;
-    }
-
-    .ncx-ai-input {
-      flex:1;
-      min-width:0;
-      padding:13px;
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:12px;
-      background:rgba(4,14,30,.65);
-      color:white;
-    }
-
-    .ncx-ai-send {
-      width:46px;
-      border:0;
-      border-radius:12px;
-      background:var(--green);
-      color:#04150e;
-      font-size:19px;
-      font-weight:900;
-    }
-
-    .ncx-ai-answer {
-      display:none;
-      margin-top:14px;
-      padding:13px;
-      border-radius:12px;
-      background:rgba(4,14,30,.55);
-      color:#e5efff;
-      font-size:12px;
-      line-height:1.7;
-      white-space:pre-wrap;
-    }
-
-    .ncx-composer {
-      padding:15px;
-      border:1px solid var(--border);
-      border-radius:18px;
-      background:var(--surface);
-    }
-
-    .ncx-composer-top {
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .ncx-user-circle {
-      width:39px;
-      height:39px;
-      flex:0 0 39px;
-      display:grid;
-      place-items:center;
-      border-radius:50%;
-      background:linear-gradient(135deg,var(--green),var(--blue));
-      color:#04151a;
-      font-weight:900;
-    }
-
-    .ncx-composer textarea {
-      width:100%;
-      min-height:45px;
-      resize:vertical;
-      padding:12px;
-      border:1px solid var(--border);
-      border-radius:13px;
-      background:#081523;
-      color:white;
-      outline:none;
-    }
-
-    .ncx-composer textarea:focus {
-      border-color:var(--green);
-    }
-
-    .ncx-composer-actions {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-top:12px;
-    }
-
-    .ncx-composer-tools {
-      display:flex;
-      gap:8px;
-    }
-
-    .ncx-composer-tools button {
-      min-width:37px;
-      height:36px;
-      border:1px solid var(--border);
-      border-radius:10px;
-      background:var(--card);
-      color:var(--green);
-      font-size:17px;
-    }
-
-    .ncx-publish-button {
-      padding:10px 19px;
-      border:0;
-      border-radius:12px;
-      background:var(--green);
-      color:#04150e;
-      font-weight:900;
-    }
-
-    .ncx-feed-post {
-      margin-bottom:15px;
-      padding:15px;
-      border:1px solid var(--border);
-      border-radius:18px;
-      background:var(--surface);
-    }
-
-    .ncx-post-header {
-      display:flex;
-      align-items:center;
-      gap:10px;
-      margin-bottom:13px;
-    }
-
-    .ncx-post-user {
-      flex:1;
-      min-width:0;
-    }
-
-    .ncx-post-user strong {
-      display:block;
-      font-size:13px;
-    }
-
-    .ncx-post-user small {
-      display:block;
-      margin-top:4px;
-      color:var(--muted);
-      font-size:10px;
-    }
-
-    .ncx-post-content {
-      font-size:13px;
-      line-height:1.7;
-      overflow-wrap:anywhere;
-      white-space:pre-wrap;
-    }
-
-    .ncx-post-stats {
-      display:flex;
-      justify-content:space-between;
-      gap:8px;
-      margin-top:14px;
-      color:var(--muted);
-      font-size:10px;
-    }
-
-    .ncx-post-actions {
-      display:flex;
-      justify-content:space-around;
-      gap:5px;
-      margin-top:13px;
-      padding-top:12px;
-      border-top:1px solid var(--border);
-    }
-
-    .ncx-post-actions button {
-      flex:1;
-      min-height:36px;
-      border:0;
-      border-radius:9px;
-      background:transparent;
-      color:#a8bacd;
-      font-size:11px;
-      font-weight:700;
-    }
-
-    .ncx-post-actions button:hover,
-    .ncx-post-actions button.liked {
-      color:var(--green);
-      background:rgba(0,230,154,.08);
-    }
-
-    .ncx-home-welcome {
-      margin-bottom:17px;
-      padding:17px;
-      border:1px solid rgba(0,230,154,.18);
-      border-radius:17px;
-      background:linear-gradient(115deg,rgba(0,230,154,.09),rgba(39,140,255,.07));
-    }
-
-    .ncx-home-welcome strong {
-      font-size:14px;
-    }
-
-    .ncx-home-welcome p {
-      margin-top:6px;
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.6;
+    @media(max-width:360px) {
+      .ncx-nav-button { gap:3px; font-size:8px; }
+      .ncx-nav-icon svg { width:18px; height:18px; }
+      .ncx-profile-stats { gap:12px; }
     }
   `;
-
-  document.head.appendChild(style);
+  document.head.appendChild(feedStyle);
 
   /* HISTÓRIAS */
 
   NCX.renderStories = function () {
     const host = $("ncxHomeStories");
-    if (host) host.replaceChildren();
-  };
-
-  /* ASSISTENTE NAMBALO AI */
-
-  NCX.renderAIHome = function () {
-    const host = $("ncxAIHomeArea");
     if (!host) return;
 
     host.replaceChildren();
+    const stories = createElement("div", "ncx-stories");
+    const items = [
+      { label: "A tua história", icon: "+", kind: "add" },
+      { label: "Vídeos", icon: "▶", page: "videos" },
+      { label: "Tecnologia", icon: "T", page: "social" },
+      { label: "Criadores", icon: "✦", page: "social" },
+      { label: "Angola", icon: "A", page: "social" },
+      { label: "Negócios", icon: "N", page: "social" }
+    ];
 
-    const card = createElement("div", "ncx-ai-card");
-
-    const heading = createElement("div", "ncx-ai-heading");
-    const avatar = createElement("div", "ncx-ai-avatar", "✧");
-
-    const details = createElement("div");
-    const title = createElement("h2", "", "Nambalo AI");
-    const subtitle = createElement(
-      "p",
-      "",
-      "O teu assistente inteligente está aqui para ajudar."
-    );
-
-    details.append(title, subtitle);
-    heading.append(avatar, details);
-
-    const description = createElement(
-      "p",
-      "ncx-muted",
-      "Pede ajuda, esclarece dúvidas ou descobre novas possibilidades no NambaloChat."
-    );
-
-    description.style.cssText = "color:#c5d8f2;line-height:1.6;font-size:12px;";
-
-    const inputRow = createElement("div", "ncx-ai-input-row");
-
-    const input = createElement("input", "ncx-ai-input");
-    input.type = "text";
-    input.placeholder = "Escreve a tua pergunta...";
-    input.id = "ncxAIQuestion";
-
-    const send = createElement("button", "ncx-ai-send", "➤");
-    send.type = "button";
-    send.setAttribute("aria-label", "Enviar pergunta");
-
-    const answer = createElement("div", "ncx-ai-answer");
-    answer.id = "ncxAIAnswer";
-
-    function askAI() {
-      const question = input.value.trim();
-
-      if (!question) {
-        NCX.toast("Escreve uma pergunta primeiro.");
-        return;
-      }
-
-      answer.style.display = "block";
-      answer.textContent =
-        "Olá! Sou o Nambalo AI. Recebi a tua pergunta:\n\n" +
-        question +
-        "\n\nA ligação à inteligência artificial real será ativada " +
-        "quando a API e o servidor forem configurados.";
-
-      input.value = "";
-    }
-
-    send.addEventListener("click", askAI);
-
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        askAI();
-      }
+    items.forEach(function (item) {
+      const story = createElement("button", "ncx-story");
+      story.type = "button";
+      story.setAttribute("aria-label", item.label);
+      const avatar = createElement(
+        "span",
+        item.kind === "add" ? "ncx-story-avatar ncx-story-add" : "ncx-story-avatar",
+        item.icon
+      );
+      story.append(avatar, createElement("span", "", item.label));
+      story.addEventListener("click", function () {
+        if (item.kind === "add") {
+          const composer = $("ncxNewPost");
+          if (composer) {
+            composer.focus();
+            composer.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+        NCX.navigate(item.page);
+      });
+      stories.appendChild(story);
     });
 
-    inputRow.append(input, send);
-    card.append(heading, description, inputRow, answer);
-    host.appendChild(card);
+    host.appendChild(stories);
   };
 
   /* COMPOSITOR DE PUBLICAÇÕES */
@@ -2368,26 +2202,6 @@ a {
     top.append(avatar, textarea);
 
     const actions = createElement("div", "ncx-composer-actions");
-    const tools = createElement("div", "ncx-composer-tools");
-
-    const photo = createElement("button", "", "▧");
-    photo.type = "button";
-    photo.title = "Adicionar fotografia";
-
-    const video = createElement("button", "", "▶");
-    video.type = "button";
-    video.title = "Adicionar vídeo";
-
-    photo.addEventListener("click", function () {
-      NCX.toast("O carregamento de fotografias será integrado na Parte multimédia.");
-    });
-
-    video.addEventListener("click", function () {
-      NCX.toast("O carregamento de vídeos será integrado na Parte multimédia.");
-    });
-
-    tools.append(photo, video);
-
     const publish = createElement(
       "button",
       "ncx-publish-button",
@@ -2423,7 +2237,7 @@ a {
       NCX.toast("Publicação criada com sucesso!", "success");
     });
 
-    actions.append(tools, publish);
+    actions.append(publish);
     composer.append(top, actions);
     host.appendChild(composer);
   };
@@ -2455,47 +2269,64 @@ a {
 
     posts.forEach(function (post) {
       const article = createElement("article", "ncx-feed-post");
-
       const header = createElement("div", "ncx-post-header");
-
       const avatar = createElement(
         "div",
         "ncx-user-circle",
         String(post.author || "N").charAt(0).toUpperCase()
       );
-
       const user = createElement("div", "ncx-post-user");
-      const author = createElement("strong", "", post.author || "Utilizador");
+      const author = createElement("button", "ncx-post-author-button", post.author || "Utilizador");
+      author.type = "button";
+      author.addEventListener("click", function () {
+        NCX.viewedProfileName = post.author || "Utilizador";
+        NCX.navigate("profile");
+      });
       const date = createElement(
         "small",
         "",
         formatDate(post.createdAt || Date.now())
       );
-
       user.append(author, date);
       header.append(avatar, user);
+      const follow = createElement("button", "ncx-post-follow", "Seguir");
+      follow.type = "button";
+      follow.addEventListener("click", function () {
+        const following = follow.dataset.following === "true";
+        follow.dataset.following = String(!following);
+        follow.textContent = following ? "Seguir" : "A seguir";
+      });
+      const more = createElement("button", "ncx-post-more", "•••");
+      more.type = "button";
+      more.setAttribute("aria-label", "Mais opções");
+      more.addEventListener("click", function () {
+        NCX.toast("Mais opções da publicação.");
+      });
+      header.append(follow, more);
 
-      const content = createElement("div", "ncx-post-content", post.content || "");
-
+      const media = createElement("div", "ncx-post-canvas");
+      media.appendChild(createElement("span", "ncx-post-community", "Nambalo · Comunidade"));
+      media.appendChild(createElement("p", "ncx-post-content", post.content || ""));
       const stats = createElement("div", "ncx-post-stats");
       const likes = createElement("span", "", (post.likes || 0) + " gostos");
       const comments = createElement("span", "", (post.comments || 0) + " comentários");
-
       stats.append(likes, comments);
-
       const actions = createElement("div", "ncx-post-actions");
-
       const like = createElement(
         "button",
         post.liked ? "liked" : "",
         post.liked ? "♥ Gostaste" : "♡ Gostar"
       );
-
       const comment = createElement("button", "", "◯ Comentar");
-      const share = createElement("button", "", "↗ Partilhar");
-
-      like.type = comment.type = share.type = "button";
-
+      const share = createElement("button", "", "➤ Partilhar");
+      const save = createElement("button", "ncx-post-save", "▱");
+      like.type = comment.type = share.type = save.type = "button";
+      save.setAttribute("aria-label", "Guardar publicação");
+      const savedPosts = NCX.storage.get("saved_posts", []);
+      if (savedPosts.includes(post.id)) {
+        save.classList.add("liked");
+        save.textContent = "▣";
+      }
       like.addEventListener("click", function () {
         const current = getPosts();
         const target = current.find(function (item) {
@@ -2513,33 +2344,323 @@ a {
         savePosts(current);
         NCX.renderFeed();
       });
-
-      comment.addEventListener("click", function () {
-        NCX.toast("Os comentários serão desenvolvidos na área social.");
+      const panel = createElement("section", "ncx-post-comments-panel");
+      panel.hidden = true;
+      const interactionMap = NCX.storage.get("post_interactions", {});
+      const interaction = interactionMap[String(post.id)];
+      const commentList = createElement("div", "ncx-post-comment-list");
+      (interaction && Array.isArray(interaction.comments) ? interaction.comments : [])
+        .forEach(function (entry) {
+          const line = createElement("p", "ncx-post-comment");
+          line.append(createElement("strong", "", entry.author || "Utilizador"));
+          line.appendChild(document.createTextNode(entry.text || ""));
+          commentList.appendChild(line);
+        });
+      const form = createElement("form", "ncx-post-comment-form");
+      const input = createElement("input");
+      input.type = "text";
+      input.maxLength = 500;
+      input.placeholder = "Escreve um comentário...";
+      input.setAttribute("aria-label", "Escrever comentário");
+      const submit = createElement("button", "", "Enviar");
+      submit.type = "submit";
+      form.append(input, submit);
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        const currentMap = NCX.storage.get("post_interactions", {});
+        const currentEntry = currentMap[String(post.id)] || { reaction: false, comments: [] };
+        currentEntry.comments = Array.isArray(currentEntry.comments) ? currentEntry.comments : [];
+        currentEntry.comments.push({
+          author: NCX.user ? NCX.user.name : "Utilizador",
+          text: text,
+          createdAt: new Date().toISOString()
+        });
+        currentMap[String(post.id)] = currentEntry;
+        NCX.storage.set("post_interactions", currentMap);
+        const currentPosts = getPosts();
+        const target = currentPosts.find(function (item) { return item.id === post.id; });
+        if (target) {
+          target.comments = (target.comments || 0) + 1;
+          savePosts(currentPosts);
+        }
+        input.value = "";
+        NCX.renderFeed();
       });
-
-      share.addEventListener("click", function () {
-        if (navigator.share) {
-          navigator.share({
-            title: "NambaloChat",
-            text: post.content
-          }).catch(function () {});
-        } else {
-          NCX.toast("A partilha será disponibilizada em breve.");
+      panel.append(commentList, form);
+      comment.addEventListener("click", function () {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) input.focus();
+      });
+      share.addEventListener("click", async function () {
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: "NambaloChat", text: post.content });
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(post.content || "NambaloChat");
+            NCX.toast("Publicação copiada para partilhar.", "success");
+          } else {
+            NCX.toast("A partilha não está disponível neste navegador.");
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            NCX.toast("Não foi possível partilhar a publicação.", "error");
+          }
         }
       });
-
-      actions.append(like, comment, share);
-      article.append(header, content, stats, actions);
+      save.addEventListener("click", function () {
+        const currentSaved = NCX.storage.get("saved_posts", []);
+        const index = currentSaved.indexOf(post.id);
+        if (index >= 0) {
+          currentSaved.splice(index, 1);
+          NCX.toast("Publicação removida dos guardados.");
+        } else {
+          currentSaved.push(post.id);
+          NCX.toast("Publicação guardada.", "success");
+        }
+        NCX.storage.set("saved_posts", currentSaved);
+        save.classList.toggle("liked", index < 0);
+        save.textContent = index < 0 ? "▣" : "▱";
+      });
+      actions.append(like, comment, share, save);
+      article.append(header, media, stats, actions, panel);
       host.appendChild(article);
     });
+  };
+
+  NCX.renderProfile = function () {
+    const host = $("ncxProfileContent");
+    if (!host) return;
+    host.replaceChildren();
+
+    const name = NCX.viewedProfileName || (NCX.user && NCX.user.name) || "Utilizador";
+    const ownName = NCX.user && NCX.user.name;
+    const isOwnProfile = !NCX.viewedProfileName || NCX.viewedProfileName === ownName;
+    const localPosts = getPosts().filter(function (post) {
+      return post.author === name;
+    });
+    const feedPosts = (NCX.feedPosts || []).filter(function (post) {
+      return post.profiles && post.profiles.name === name;
+    }).map(function (post) {
+      return { id: post.id, content: post.content };
+    });
+    const ownPosts = isOwnProfile &&
+      NCX.profilePostsUserId === (NCX.user && NCX.user.id) &&
+      Array.isArray(NCX.profilePosts)
+      ? NCX.profilePosts
+      : (feedPosts.length ? feedPosts : localPosts);
+
+    if (
+      isOwnProfile &&
+      NCX.supabase &&
+      NCX.user &&
+      NCX.user.id &&
+      NCX.profilePostsUserId !== NCX.user.id &&
+      !NCX.profilePostsLoading
+    ) {
+      NCX.profilePostsLoading = true;
+      NCX.supabase.from("posts").select("id, content, created_at")
+        .eq("author_id", NCX.user.id).order("created_at", { ascending: false })
+        .then(function (result) {
+          NCX.profilePostsLoading = false;
+          if (result.error) {
+            NCX.toast(result.error.message, "error");
+            return;
+          }
+          NCX.profilePostsUserId = NCX.user && NCX.user.id;
+          NCX.profilePosts = result.data || [];
+          if (NCX.currentPage === "profile") NCX.renderProfile();
+        });
+    }
+    const card = createElement("section", "ncx-profile-card");
+    const heading = createElement("div", "ncx-profile-heading");
+    const avatar = createElement("div", "ncx-profile-avatar", name.trim().charAt(0).toUpperCase());
+    const details = createElement("div");
+    details.append(createElement("h1", "ncx-profile-name", name));
+    details.append(createElement("p", "ncx-profile-handle", "@" + name.toLowerCase().replace(/\s+/g, "")));
+    const stats = createElement("div", "ncx-profile-stats");
+    [
+      [ownPosts.length, "publicações"],
+      [NCX.storage.get("profile_followers", 0), "seguidores"],
+      [NCX.storage.get("profile_following", 0), "a seguir"]
+    ].forEach(function (item) {
+      const stat = createElement("div");
+      stat.append(createElement("strong", "", String(item[0])));
+      stat.append(createElement("span", "", item[1]));
+      stats.appendChild(stat);
+    });
+    details.appendChild(stats);
+    heading.append(avatar, details);
+    card.appendChild(heading);
+    card.appendChild(createElement(
+      "p",
+      "ncx-profile-bio",
+      NCX.storage.get("profile_bio", "Partilho ideias, momentos e projetos no NambaloChat.")
+    ));
+
+    const controls = createElement("div", "ncx-profile-actions");
+    if (isOwnProfile) {
+      const edit = createElement("button", "", "Editar perfil");
+      edit.type = "button";
+      edit.addEventListener("click", function () {
+        const editor = createElement("form", "ncx-profile-editor");
+        editor.style.cssText = "display:grid;gap:10px;margin-top:16px";
+        const nameInput = createElement("input");
+        nameInput.value = ownName || name;
+        nameInput.maxLength = 60;
+        nameInput.setAttribute("aria-label", "Nome do perfil");
+        const bioInput = createElement("textarea");
+        bioInput.value = NCX.storage.get("profile_bio", "Partilho ideias, momentos e projetos no NambaloChat.");
+        bioInput.maxLength = 160;
+        bioInput.setAttribute("aria-label", "Biografia");
+        const saveButton = createElement("button", "", "Guardar alterações");
+        saveButton.type = "submit";
+        editor.append(nameInput, bioInput, saveButton);
+        const old = card.querySelector(".ncx-profile-editor");
+        if (old) old.remove();
+        card.appendChild(editor);
+        editor.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          const nextName = nameInput.value.trim();
+          if (!nextName) {
+            NCX.toast("O nome do perfil não pode ficar vazio.", "error");
+            return;
+          }
+          if (NCX.supabase && NCX.user && NCX.user.id) {
+            const result = await NCX.supabase.from("profiles").upsert({
+              id: NCX.user.id,
+              name: nextName,
+              email: NCX.user.email
+            });
+            if (result.error) {
+              NCX.toast(result.error.message, "error");
+              return;
+            }
+          }
+          if (NCX.user) {
+            NCX.user.name = nextName;
+            NCX.storage.set("demo_user", NCX.user);
+            NCX.updateUserDisplay();
+          }
+          NCX.storage.set("profile_bio", bioInput.value.trim());
+          NCX.viewedProfileName = null;
+          NCX.renderProfile();
+          NCX.toast("Perfil atualizado.", "success");
+        });
+      });
+      controls.appendChild(edit);
+    } else {
+      const follow = createElement("button", "", "Seguir");
+      follow.type = "button";
+      follow.addEventListener("click", function () {
+        follow.textContent = follow.textContent === "Seguir" ? "A seguir" : "Seguir";
+      });
+      controls.appendChild(follow);
+    }
+
+    const share = createElement("button", "", "Partilhar perfil");
+    share.type = "button";
+    share.addEventListener("click", async function () {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: name, text: "Perfil no NambaloChat" });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          NCX.toast("Ligação do perfil copiada.", "success");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          NCX.toast("Não foi possível partilhar o perfil.", "error");
+        }
+      }
+    });
+    controls.appendChild(share);
+    card.appendChild(controls);
+    const gridHeading = createElement("div", "ncx-profile-grid-heading");
+    gridHeading.append(createElement("span", "", "Publicações"), createElement("span", "", "▦"));
+    card.appendChild(gridHeading);
+    const grid = createElement("div", "ncx-profile-grid");
+    if (ownPosts.length) {
+      ownPosts.forEach(function (post) {
+        grid.appendChild(createElement("div", "ncx-profile-tile", post.content));
+      });
+    } else {
+      grid.appendChild(createElement("p", "ncx-muted", "As tuas publicações aparecerão aqui."));
+    }
+    card.appendChild(grid);
+    host.appendChild(card);
+
+    if (!isOwnProfile) return;
+    const settings = createElement("section", "ncx-settings-card");
+    settings.id = "ncxProfileSettings";
+    settings.appendChild(createElement("h2", "ncx-settings-title", "Definições"));
+    const groups = [
+      { title: "Conta", items: [["♙", "Editar conta", "Nome e biografia", "edit"], ["🔒", "Privacidade", "Controla quem pode ver o teu perfil", "privacy"], ["⌑", "Segurança", "Sessão e proteção da conta", "security"]] },
+      { title: "Preferências", items: [["♧", "Notificações", "Gostos, comentários e mensagens", "notifications"], ["文", "Idioma", "Português (Angola)", "language"], ["▣", "Pagamentos", "Métodos de pagamento e carteira", "payments"]] },
+      { title: "Ajuda", items: [["?", "Ajuda e suporte", "Perguntas frequentes e contacto", "help"], ["↪", "Terminar sessão", "Sair desta conta", "logout"]] }
+    ];
+    groups.forEach(function (group) {
+      settings.appendChild(createElement("h3", "ncx-settings-group-title", group.title));
+      group.items.forEach(function (item) {
+        const row = createElement("button", "ncx-settings-row" + (item[3] === "logout" ? " ncx-settings-logout" : ""));
+        row.type = "button";
+        row.appendChild(createElement("span", "ncx-settings-icon", item[0]));
+        const copy = createElement("span", "ncx-settings-copy");
+        copy.append(createElement("strong", "", item[1]));
+        const description = item[3] === "privacy"
+          ? (NCX.storage.get("settings_private", false) ? "Perfil privado" : "Perfil público")
+          : item[3] === "notifications"
+            ? (NCX.storage.get("settings_notifications", true) ? "Notificações ativadas" : "Notificações desativadas")
+            : item[3] === "language"
+              ? NCX.storage.get("settings_language", "Português (Angola)")
+              : item[2];
+        const subtitle = createElement("small", "", description);
+        copy.appendChild(subtitle);
+        row.append(copy, createElement("span", "ncx-settings-arrow", "›"));
+        row.addEventListener("click", function () {
+          if (item[3] === "logout") {
+            NCX.logout();
+          } else if (item[3] === "payments") {
+            NCX.navigate("tools");
+          } else if (item[3] === "edit") {
+            const editButton = card.querySelector(".ncx-profile-actions button");
+            if (editButton) editButton.click();
+          } else if (item[3] === "notifications") {
+            const enabled = !NCX.storage.get("settings_notifications", true);
+            NCX.storage.set("settings_notifications", enabled);
+            subtitle.textContent = enabled ? "Notificações ativadas" : "Notificações desativadas";
+            NCX.toast("Notificações " + (enabled ? "ativadas." : "desativadas."));
+          } else if (item[3] === "privacy") {
+            const isPrivate = !NCX.storage.get("settings_private", false);
+            NCX.storage.set("settings_private", isPrivate);
+            subtitle.textContent = isPrivate ? "Perfil privado" : "Perfil público";
+            NCX.toast(isPrivate ? "Perfil definido como privado." : "Perfil definido como público.");
+          } else if (item[3] === "language") {
+            const languages = ["Português (Angola)", "Português (Brasil)", "English"];
+            const current = NCX.storage.get("settings_language", languages[0]);
+            const next = languages[(languages.indexOf(current) + 1) % languages.length];
+            NCX.storage.set("settings_language", next);
+            subtitle.textContent = next;
+            NCX.toast("Idioma selecionado: " + next + ".");
+          } else if (item[3] === "security") {
+            NCX.toast("A tua sessão está protegida pela autenticação da conta.");
+          } else if (item[3] === "help") {
+            NCX.toast("Visita a secção Ajuda para suporte e perguntas frequentes.");
+          } else {
+            NCX.toast(item[1] + " selecionado.");
+          }
+        });
+        settings.appendChild(row);
+      });
+    });
+    host.appendChild(settings);
   };
 
   /* ATUALIZAR A PÁGINA INICIAL */
 
   NCX.renderHome = function () {
     NCX.renderStories();
-    NCX.renderAIHome();
     NCX.renderComposer();
     NCX.renderFeed();
   };
@@ -2548,7 +2669,10 @@ a {
 
   window.addEventListener("ncx:pagechange", function (event) {
     if (event.detail && event.detail.page === "home") {
+      NCX.viewedProfileName = null;
       NCX.renderHome();
+    } else if (event.detail && event.detail.page === "profile") {
+      NCX.renderProfile();
     }
   });
 
@@ -2617,8 +2741,9 @@ window.addEventListener("load", function () {
       .limit(50);
 
     if (error) { NCX.toast(error.message); return; }
+    NCX.feedPosts = data || [];
 
-    if (!data.length) {
+    if (!data || !data.length) {
       host.appendChild(el("div", "ncx-empty",
         "Ainda não há publicações. Sê o primeiro a publicar."));
       return;
@@ -2631,75 +2756,161 @@ window.addEventListener("load", function () {
       const head = el("div", "ncx-post-header");
       const avatar = el("div", "ncx-user-circle", name.charAt(0).toUpperCase());
       const user = el("div", "ncx-post-user");
-      user.append(el("strong", "", name),
-        el("small", "", new Intl.DateTimeFormat("pt-AO", {
+      const author = el("button", "ncx-post-author-button", name);
+      author.type = "button";
+      author.addEventListener("click", function () {
+        NCX.viewedProfileName = name;
+        NCX.navigate("profile");
+      });
+      user.append(author, el("small", "", new Intl.DateTimeFormat("pt-AO", {
           day: "2-digit", month: "short",
           hour: "2-digit", minute: "2-digit"
         }).format(new Date(post.created_at))));
       head.append(avatar, user);
 
-      if (NCX.user && NCX.user.id === post.author_id) {
-        const del = el("button", "", "Apagar");
-        del.type = "button";
-        del.addEventListener("click", async function () {
-          const { error } = await sb.from("posts")
-            .delete().eq("id", post.id);
-          if (error) { NCX.toast(error.message); return; }
+      const isOwnPost = NCX.user && NCX.user.id === post.author_id;
+      const follow = el("button", "ncx-post-follow", isOwnPost ? "Tu" : "Seguir");
+      follow.type = "button";
+      if (isOwnPost) {
+        follow.disabled = true;
+      } else {
+        follow.addEventListener("click", function () {
+          const following = follow.dataset.following === "true";
+          follow.dataset.following = String(!following);
+          follow.textContent = following ? "Seguir" : "A seguir";
+        });
+      }
+      const more = el("button", "ncx-post-more", "•••");
+      more.type = "button";
+      more.setAttribute("aria-label", "Mais opções");
+      if (isOwnPost) {
+        more.textContent = "×";
+        more.setAttribute("aria-label", "Apagar publicação");
+        more.addEventListener("click", async function () {
+          const result = await sb.from("posts").delete().eq("id", post.id);
+          if (result.error) { NCX.toast(result.error.message, "error"); return; }
           NCX.renderFeed();
         });
-        head.appendChild(del);
-        const actions = el("div", "ncx-post-actions");
-const likeBtn = el("button", "ncx-btn", "❤ 0");
-const commentBtn = el("button", "ncx-btn", "💬 0");
-likeBtn.type = "button";
-commentBtn.type = "button";
+      } else {
+        more.addEventListener("click", function () {
+          NCX.toast("Mais opções da publicação.");
+        });
+      }
+      head.append(follow, more);
 
-sb.from("likes").select("*", { count: "exact", head: true })
-  .eq("post_id", post.id)
-  .then(function (r) { likeBtn.textContent = "❤ " + (r.count || 0); });
+      const media = el("div", "ncx-post-canvas");
+      media.appendChild(el("span", "ncx-post-community", "Nambalo · Comunidade"));
+      media.appendChild(el("p", "ncx-post-content", post.content || ""));
+      const stats = el("div", "ncx-post-stats");
+      const likeCount = el("span", "", "0 gostos");
+      const commentCount = el("span", "", "0 comentários");
+      stats.append(likeCount, commentCount);
 
-sb.from("comments").select("*", { count: "exact", head: true })
-  .eq("post_id", post.id)
-  .then(function (r) { commentBtn.textContent = "💬 " + (r.count || 0); });
+      const countLikes = sb.from("likes").select("*", { count: "exact", head: true })
+        .eq("post_id", post.id);
+      const countComments = sb.from("comments").select("*", { count: "exact", head: true })
+        .eq("post_id", post.id);
+      Promise.all([countLikes, countComments]).then(function (results) {
+        if (results[0].error) NCX.toast(results[0].error.message, "error");
+        if (results[1].error) NCX.toast(results[1].error.message, "error");
+        likeCount.textContent = (results[0].count || 0) + " gostos";
+        commentCount.textContent = (results[1].count || 0) + " comentários";
+      });
 
-likeBtn.addEventListener("click", async function () {
-  if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
-  const found = await sb.from("likes").select("post_id")
-    .eq("post_id", post.id).eq("user_id", NCX.user.id);
-  if (found.data && found.data.length) {
-    await sb.from("likes").delete()
-      .eq("post_id", post.id).eq("user_id", NCX.user.id);
-  } else {
-    await sb.from("likes").insert({ post_id: post.id, user_id: NCX.user.id });
-  }
-  NCX.renderFeed();
-});
-
-commentBtn.addEventListener("click", async function () {
-  if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
-  const text = prompt("Escreve o teu comentário:");
-  if (!text) return;
-  const r = await sb.from("comments").insert({
-    post_id: post.id, author_id: NCX.user.id, content: text
-  });
-  if (r.error) { NCX.toast(r.error.message); return; }
-  NCX.renderFeed();
-});
-
-actions.append(likeBtn, commentBtn);
-Promise.resolve().then(function () { card.appendChild(actions); });card.appendChild(actions);const commentList = el("div", "ncx-comment-list");
-Promise.resolve().then(function () { card.appendChild(commentList); });
-sb.from("comments").select("content, created_at")
-  .eq("post_id", post.id)
-  .order("created_at", { ascending: true })
-  .then(function (r) {
-    (r.data || []).forEach(function (c) {
-      commentList.appendChild(el("div", "ncx-comment", "💬 " + c.content));
-    });
-  });
+      const actions = el("div", "ncx-post-actions");
+      const likeBtn = el("button", "", "♡ Gostar");
+      const commentBtn = el("button", "", "◯ Comentar");
+      const shareBtn = el("button", "", "➤ Partilhar");
+      const saveBtn = el("button", "ncx-post-save", "▱");
+      likeBtn.type = commentBtn.type = shareBtn.type = saveBtn.type = "button";
+      saveBtn.setAttribute("aria-label", "Guardar publicação");
+      const saved = NCX.storage.get("saved_posts", []);
+      if (saved.includes(post.id)) {
+        saveBtn.classList.add("liked");
+        saveBtn.textContent = "▣";
       }
 
-      card.append(head, el("p", "ncx-post-content", post.content));
+      let isLiked = false;
+      if (NCX.user && NCX.user.id) {
+        sb.from("likes").select("post_id").eq("post_id", post.id).eq("user_id", NCX.user.id)
+          .then(function (result) {
+            if (result.error) { NCX.toast(result.error.message, "error"); return; }
+            isLiked = Boolean(result.data && result.data.length);
+            likeBtn.textContent = isLiked ? "♥ Gostaste" : "♡ Gostar";
+            likeBtn.classList.toggle("liked", isLiked);
+          });
+      }
+      likeBtn.addEventListener("click", async function () {
+        if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
+        const found = await sb.from("likes").select("post_id")
+          .eq("post_id", post.id).eq("user_id", NCX.user.id);
+        if (found.error) { NCX.toast(found.error.message, "error"); return; }
+        const alreadyLiked = Boolean(found.data && found.data.length);
+        const result = alreadyLiked
+          ? await sb.from("likes").delete().eq("post_id", post.id).eq("user_id", NCX.user.id)
+          : await sb.from("likes").insert({ post_id: post.id, user_id: NCX.user.id });
+        if (result.error) { NCX.toast(result.error.message, "error"); return; }
+        NCX.renderFeed();
+      });
+
+      const panel = el("section", "ncx-post-comments-panel");
+      panel.hidden = true;
+      const commentList = el("div", "ncx-post-comment-list");
+      const form = el("form", "ncx-post-comment-form");
+      const input = el("input");
+      input.type = "text";
+      input.maxLength = 500;
+      input.placeholder = "Escreve um comentário...";
+      input.setAttribute("aria-label", "Escrever comentário");
+      const submit = el("button", "", "Enviar");
+      submit.type = "submit";
+      form.append(input, submit);
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
+        const content = input.value.trim();
+        if (!content) return;
+        const result = await sb.from("comments").insert({
+          post_id: post.id, author_id: NCX.user.id, content: content
+        });
+        if (result.error) { NCX.toast(result.error.message, "error"); return; }
+        NCX.renderFeed();
+      });
+      panel.append(commentList, form);
+      commentBtn.addEventListener("click", async function () {
+        panel.hidden = !panel.hidden;
+        if (panel.hidden) return;
+        const result = await sb.from("comments").select("content, created_at")
+          .eq("post_id", post.id).order("created_at", { ascending: true });
+        if (result.error) { NCX.toast(result.error.message, "error"); return; }
+        commentList.replaceChildren();
+        (result.data || []).forEach(function (item) {
+          commentList.appendChild(el("p", "ncx-post-comment", item.content));
+        });
+        input.focus();
+      });
+      shareBtn.addEventListener("click", async function () {
+        try {
+          if (navigator.share) await navigator.share({ title: "NambaloChat", text: post.content });
+          else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(post.content || "NambaloChat");
+            NCX.toast("Publicação copiada para partilhar.", "success");
+          } else NCX.toast("A partilha não está disponível neste navegador.");
+        } catch (error) {
+          if (error.name !== "AbortError") NCX.toast("Não foi possível partilhar a publicação.", "error");
+        }
+      });
+      saveBtn.addEventListener("click", function () {
+        const current = NCX.storage.get("saved_posts", []);
+        const index = current.indexOf(post.id);
+        if (index >= 0) current.splice(index, 1);
+        else current.push(post.id);
+        NCX.storage.set("saved_posts", current);
+        NCX.toast(index >= 0 ? "Publicação removida dos guardados." : "Publicação guardada.");
+        NCX.renderFeed();
+      });
+      actions.append(likeBtn, commentBtn, shareBtn, saveBtn);
+      card.append(head, media, stats, actions, panel);
       host.appendChild(card);
     });
   };
@@ -5939,6 +6150,11 @@ NCX.enhanceFeedInteractions();
 
   NCX.$("ncxVideoBack").addEventListener("click", function () {
     NCX.goBack();
+  });
+
+  NCX.$("ncxVideoAuthor").addEventListener("click", function () {
+    NCX.viewedProfileName = "Nambalo";
+    NCX.navigate("profile");
   });
 
   document.querySelectorAll("[data-video-tab]").forEach(function (tab) {
