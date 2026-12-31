@@ -526,6 +526,388 @@ a {
     font-size:17px;
   }
 }
+
+.ncx-header-search {
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 10px 0 6px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--card);
+}
+
+.ncx-ai-search-button,
+.ncx-search-button {
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  border:0;
+  background:transparent;
+  color:white;
+}
+
+.ncx-ai-search-button {
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#00e69a,#278cff);
+  color:#04151a;
+  font-size:14px;
+  font-weight:900;
+}
+
+.ncx-search-button {
+  width:24px;
+  height:34px;
+  font-size:23px;
+  line-height:1;
+}
+
+.ncx-header-search:focus-within {
+  border-color:rgba(0,230,154,.5);
+}
+
+#app.videos-active {
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+}
+
+#app.videos-active .ncx-topbar,
+#app.videos-active #bottomNavigation {
+  display:none;
+}
+
+#app.videos-active .ncx-main-area {
+  width:100%;
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+.ncx-videos-page {
+  position:relative;
+  width:100%;
+  max-width:none;
+  height:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow:hidden;
+  background:#030609;
+  color:#fff;
+}
+
+.ncx-video-player,
+.ncx-video-shade {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.ncx-video-player {
+  object-fit:cover;
+  background:radial-gradient(ellipse at 50% 40%,#24543d,#0d2525 52%,#030609);
+}
+
+.ncx-video-shade {
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.52),transparent 25%,transparent 53%,rgba(0,0,0,.14) 68%,rgba(0,0,0,.78));
+}
+
+.ncx-video-header {
+  position:absolute;
+  z-index:2;
+  top:calc(12px + env(safe-area-inset-top));
+  left:14px;
+  right:14px;
+  display:flex;
+  align-items:center;
+  min-height:44px;
+}
+
+.ncx-video-back,
+.ncx-video-tab {
+  border:0;
+  background:transparent;
+  color:#fff;
+}
+
+.ncx-video-back {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  margin-right:auto;
+}
+
+.ncx-video-back svg {
+  width:25px;
+  height:25px;
+}
+
+.ncx-video-back svg path {
+  fill:none;
+  stroke:#fff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:2;
+}
+
+.ncx-video-tabs {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:0 auto;
+}
+
+.ncx-video-tab {
+  position:relative;
+  padding:11px 0;
+  color:rgba(255,255,255,.62);
+  font-size:14px;
+  font-weight:700;
+}
+
+.ncx-video-tab.active {
+  color:#fff;
+}
+
+.ncx-video-tab.active::after {
+  position:absolute;
+  right:0;
+  bottom:3px;
+  left:0;
+  height:2px;
+  border-radius:2px;
+  background:#fff;
+  content:"";
+}
+
+.ncx-friend-avatars {
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+  padding-left:8px;
+}
+
+.ncx-friend-avatar {
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  margin-left:-7px;
+  border:2px solid rgba(0,0,0,.6);
+  border-radius:50%;
+  background:linear-gradient(140deg,#f3a277,#a94656);
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+}
+
+.ncx-friend-avatar:nth-child(2) {
+  background:linear-gradient(140deg,#67d6bd,#287b88);
+}
+
+.ncx-friend-avatar:nth-child(3) {
+  background:linear-gradient(140deg,#e0ad5b,#a64f69);
+}
+
+.ncx-video-actions {
+  position:absolute;
+  z-index:2;
+  right:14px;
+  bottom:calc(104px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+.ncx-video-action {
+  min-width:48px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  text-shadow:0 1px 5px #000;
+}
+
+.ncx-video-action svg {
+  width:29px;
+  height:29px;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.8;
+  filter:drop-shadow(0 1px 3px #0009);
+}
+
+.ncx-video-action span {
+  font-size:11px;
+  font-weight:700;
+}
+
+.ncx-video-action.liked {
+  color:#ff4d73;
+}
+
+.ncx-video-details {
+  position:absolute;
+  z-index:2;
+  right:78px;
+  bottom:calc(111px + env(safe-area-inset-bottom));
+  left:18px;
+  max-width:620px;
+  text-shadow:0 1px 5px #000;
+}
+
+.ncx-video-author {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:9px;
+  font-size:14px;
+  font-weight:800;
+}
+
+.ncx-video-author-avatar {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  background:linear-gradient(145deg,#00df9a,#127db9);
+  font-size:14px;
+}
+
+.ncx-video-follow {
+  padding:6px 12px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:7px;
+  background:transparent;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+}
+
+.ncx-video-caption {
+  max-width:490px;
+  font-size:13px;
+  line-height:1.45;
+}
+
+.ncx-video-track {
+  position:absolute;
+  z-index:3;
+  right:0;
+  bottom:calc(64px + env(safe-area-inset-bottom));
+  left:0;
+  height:2px;
+  background:rgba(255,255,255,.36);
+}
+
+.ncx-video-progress {
+  width:0;
+  height:100%;
+  background:#fff;
+}
+
+.ncx-video-comment-box {
+  position:absolute;
+  z-index:3;
+  right:0;
+  bottom:0;
+  left:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:64px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(0,0,0,.42);
+  backdrop-filter:blur(14px);
+}
+
+.ncx-video-comment-input {
+  min-width:0;
+  height:40px;
+  flex:1;
+  padding:0 15px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  font-size:13px;
+}
+
+.ncx-video-comment-input::placeholder {
+  color:rgba(255,255,255,.8);
+}
+
+.ncx-video-comment-send {
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  color:#07101d;
+  font-size:17px;
+}
+
+@media(min-width:700px) {
+  .ncx-videos-page {
+    background:#10151b;
+  }
+
+  .ncx-video-player {
+    width:min(100%,520px);
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  .ncx-video-shade {
+    background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 25%,transparent 55%,rgba(0,0,0,.72));
+  }
+
+  .ncx-video-header {
+    left:max(20px,calc((100% - 480px) / 2));
+    right:max(20px,calc((100% - 480px) / 2));
+  }
+
+  .ncx-video-actions {
+    right:max(20px,calc((100% - 480px) / 2 - 62px));
+  }
+
+  .ncx-video-details {
+    right:max(82px,calc((100% - 520px) / 2 + 78px));
+    left:max(20px,calc((100% - 480px) / 2));
+  }
+
+  .ncx-video-track {
+    right:max(20px,calc((100% - 520px) / 2));
+    left:max(20px,calc((100% - 520px) / 2));
+  }
+
+  .ncx-video-comment-box {
+    left:50%;
+    width:min(100%,520px);
+    transform:translateX(-50%);
+  }
+}
 </style>
 </head>
 
@@ -538,7 +920,7 @@ a {
 
     <div class="ncx-auth-brand">
       <div class="ncx-logo">
-        <button class="ncx-logo-symbol" id="ncxAIShortcut" type="button" aria-label="Abrir Nambalo AI" title="Nambalo AI">N<span class="ncx-ai-shortcut-mark">✧</span></button>
+        <div class="ncx-logo-symbol" aria-hidden="true">N</div>
         <div>Nambalo<span>Chat</span></div>
       </div>
     </div>
@@ -598,15 +980,18 @@ a {
   <header class="ncx-topbar">
 
     <div class="ncx-top-left">
-      <button class="ncx-logo-symbol" id="ncxAIShortcut" type="button" aria-label="Abrir Nambalo AI" title="Nambalo AI">N<span class="ncx-ai-shortcut-mark">✧</span></button>
       <div class="ncx-main-logo">Nambalo<span>Chat</span></div>
     </div>
 
     <div class="ncx-top-right">
 
       <div class="ncx-top-actions">
-        <button class="ncx-icon-btn" id="ncxSearchButton"
-          type="button" aria-label="Pesquisar">⌕</button>
+        <div class="ncx-header-search" role="group" aria-label="Pesquisa e assistente">
+          <button class="ncx-ai-search-button" id="ncxAIShortcut"
+            type="button" aria-label="Abrir Nambalo AI" title="Nambalo AI">N✧</button>
+          <button class="ncx-search-button" id="ncxSearchButton"
+            type="button" aria-label="Pesquisar" title="Pesquisar">⌕</button>
+        </div>
 
         <button class="ncx-icon-btn" id="ncxNotificationButton"
           type="button" aria-label="Notificações">♧</button>
@@ -637,6 +1022,98 @@ a {
           <span class="ncx-badge">Comunidade</span>
         </div>
       </div>
+    </section>
+
+    <section class="ncx-page ncx-videos-page" id="videosPage"
+      data-page-panel="videos" hidden aria-label="Vídeos">
+      <video class="ncx-video-player" id="ncxVideoPlayer"
+        autoplay muted loop playsinline
+        aria-label="Vídeo em destaque">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+      </video>
+      <div class="ncx-video-shade" aria-hidden="true"></div>
+
+      <header class="ncx-video-header">
+        <button class="ncx-video-back" id="ncxVideoBack" type="button"
+          aria-label="Voltar" title="Voltar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path><path d="M9 12h11"></path>
+          </svg>
+        </button>
+        <nav class="ncx-video-tabs" aria-label="Feed de vídeos">
+          <button class="ncx-video-tab active" type="button" data-video-tab="videos"
+            aria-pressed="true">Vídeos</button>
+          <button class="ncx-video-tab" type="button" data-video-tab="friends"
+            aria-pressed="false">Amigos</button>
+        </nav>
+        <div class="ncx-friend-avatars" aria-label="Amigos ativos">
+          <span class="ncx-friend-avatar" aria-label="Amigo 1">L</span>
+          <span class="ncx-friend-avatar" aria-label="Amigo 2">A</span>
+          <span class="ncx-friend-avatar" aria-label="Amigo 3">M</span>
+        </div>
+      </header>
+
+      <div class="ncx-video-details">
+        <div class="ncx-video-author">
+          <span class="ncx-video-author-avatar" aria-hidden="true">N</span>
+          <span>@nambalo</span>
+          <button class="ncx-video-follow" id="ncxVideoFollow" type="button">Seguir</button>
+        </div>
+        <p class="ncx-video-caption">
+          A beleza de cada instante merece ser partilhada. ✨
+          <strong>#NambaloMomentos</strong>
+        </p>
+      </div>
+
+      <div class="ncx-video-actions" aria-label="Ações do vídeo">
+        <button class="ncx-video-action" id="ncxVideoLike" type="button"
+          aria-label="Gostar do vídeo" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+          </svg>
+          <span id="ncxVideoLikeCount">12.400</span>
+        </button>
+        <button class="ncx-video-action" id="ncxVideoComments" type="button"
+          aria-label="Comentários">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"></path>
+          </svg>
+          <span id="ncxVideoCommentCount">328</span>
+        </button>
+        <button class="ncx-video-action" id="ncxVideoRepost" type="button"
+          aria-label="Repostar vídeo, 1.062 repostagens">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m17 1 4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <path d="m7 23-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          <span>1.062</span>
+        </button>
+        <button class="ncx-video-action" id="ncxVideoShare" type="button"
+          aria-label="Partilhar vídeo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
+          </svg>
+          <span>1.204</span>
+        </button>
+        <button class="ncx-video-action" id="ncxVideoMore" type="button"
+          aria-label="Mais opções">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h16"></path><path d="M4 16h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ncx-video-track" aria-hidden="true">
+        <div class="ncx-video-progress" id="ncxVideoProgress"></div>
+      </div>
+
+      <form class="ncx-video-comment-box" id="ncxVideoCommentForm">
+        <input class="ncx-video-comment-input" id="ncxVideoCommentInput"
+          type="text" maxlength="280" placeholder="Adicionar comentário..."
+          aria-label="Adicionar comentário">
+        <button class="ncx-video-comment-send" type="submit"
+          aria-label="Enviar comentário">➤</button>
+      </form>
     </section>
 
     <!-- PÁGINA 2: LOJA -->
@@ -764,6 +1241,12 @@ a {
     </button>
 
     <button class="ncx-nav-button"
+      data-page="videos" type="button">
+      <span class="ncx-nav-icon">▷</span>
+      <span>Vídeos</span>
+    </button>
+
+    <button class="ncx-nav-button"
       data-page="shop" type="button">
       <span class="ncx-nav-icon">▣</span>
       <span>Loja</span>
@@ -809,6 +1292,7 @@ a {
 
   NCX.allowedPages = [
     "home",
+    "videos",
     "shop",
     "tools",
     "social",
@@ -821,6 +1305,7 @@ a {
 
   NCX.primaryPages = [
     "home",
+    "videos",
     "shop",
     "tools",
     "social",
@@ -978,6 +1463,8 @@ a {
     }
 
     NCX.currentPage = page;
+    const app = NCX.$("app");
+    if (app) app.classList.toggle("videos-active", page === "videos");
 
     document.querySelectorAll("[data-page-panel]").forEach(
       function (panel) {
@@ -1176,11 +1663,25 @@ a {
 
   NCX.initHeader = function () {
     const search = NCX.$("ncxSearchButton");
+    const ai = NCX.$("ncxAIShortcut");
     const notifications = NCX.$("ncxNotificationButton");
 
     if (search) {
       search.addEventListener("click", function () {
         NCX.toast("A pesquisa global será integrada posteriormente.");
+      });
+    }
+
+    if (ai) {
+      ai.addEventListener("click", function () {
+        NCX.navigate("home");
+        window.setTimeout(function () {
+          const assistant = NCX.$("ncxAIQuestion");
+          if (assistant) {
+            assistant.scrollIntoView({ behavior: "smooth", block: "center" });
+            assistant.focus({ preventScroll: true });
+          }
+        }, 100);
       });
     }
 
@@ -5345,6 +5846,104 @@ document.addEventListener("DOMContentLoaded",function(){
 NCX.enhanceFeedInteractions();
 });
 
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const NCX = window.NCX;
+  if (!NCX) return;
+
+  const video = NCX.$("ncxVideoPlayer");
+  const progress = NCX.$("ncxVideoProgress");
+  const like = NCX.$("ncxVideoLike");
+  const likeCount = NCX.$("ncxVideoLikeCount");
+  const commentCount = NCX.$("ncxVideoCommentCount");
+  const commentInput = NCX.$("ncxVideoCommentInput");
+
+  NCX.$("ncxVideoBack").addEventListener("click", function () {
+    NCX.goBack();
+  });
+
+  document.querySelectorAll("[data-video-tab]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll("[data-video-tab]").forEach(function (item) {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  NCX.$("ncxVideoFollow").addEventListener("click", function (event) {
+    const button = event.currentTarget;
+    const following = button.dataset.following === "true";
+    button.dataset.following = String(!following);
+    button.textContent = following ? "Seguir" : "A seguir";
+  });
+
+  like.addEventListener("click", function () {
+    const liked = like.getAttribute("aria-pressed") === "true";
+    like.setAttribute("aria-pressed", String(!liked));
+    like.classList.toggle("liked", !liked);
+    likeCount.textContent = liked ? "12.400" : "12.401";
+  });
+
+  NCX.$("ncxVideoComments").addEventListener("click", function () {
+    commentInput.focus();
+  });
+
+  NCX.$("ncxVideoRepost").addEventListener("click", function () {
+    NCX.toast("Vídeo repostado.");
+  });
+
+  NCX.$("ncxVideoShare").addEventListener("click", async function () {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Vídeo no NambaloChat",
+          text: "Vê este vídeo no NambaloChat."
+        });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        NCX.toast("Ligação copiada.");
+      } else {
+        NCX.toast("A partilha não está disponível neste navegador.");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        NCX.toast("Não foi possível partilhar o vídeo.");
+      }
+    }
+  });
+
+  NCX.$("ncxVideoMore").addEventListener("click", function () {
+    NCX.toast("Mais opções em breve.");
+  });
+
+  NCX.$("ncxVideoCommentForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!commentInput.value.trim()) {
+      commentInput.focus();
+      return;
+    }
+    const count = Number(commentCount.textContent.replace(/[^\d]/g, "")) || 0;
+    commentCount.textContent = String(count + 1);
+    commentInput.value = "";
+    NCX.toast("Comentário adicionado.");
+  });
+
+  if (video && progress) {
+    video.addEventListener("timeupdate", function () {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        progress.style.width = (video.currentTime / video.duration * 100) + "%";
+      }
+    });
+    video.addEventListener("ended", function () {
+      progress.style.width = "0%";
+    });
+  }
 })();
 </script>
 </body>

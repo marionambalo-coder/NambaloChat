@@ -11,6 +11,7 @@ A aplicação permite conversar com amigos e familiares, partilhar fotos e hist�
 - Conta com registo, login, recuperação de senha e sessão persistente
 - Conversas em tempo real
 - Feed de publicações com fotos, gostos e comentários
+- Feed de vídeos verticais em ecrã inteiro com separadores para vídeos e amigos
 - Pesquisa global de pessoas, produtos, comunidades e publicações
 - Marketplace com vendedores, produtos e categorias
 - Carrinho, checkout e acompanhamento de encomendas
