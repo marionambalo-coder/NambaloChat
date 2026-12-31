@@ -307,6 +307,32 @@ a {
   margin:0 auto;
 }
 
+.ncx-home-tabs {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  gap:8px;
+  padding:8px 0 14px;
+  background:linear-gradient(var(--bg) 75%,transparent);
+}
+
+.ncx-home-tabs button {
+  min-height:38px;
+  padding:0 15px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--muted);
+  font-weight:700;
+}
+
+.ncx-home-tabs button.active {
+  border-color:rgba(0,230,154,.4);
+  background:rgba(0,230,154,.12);
+  color:var(--green);
+}
+
 .ncx-page-heading {
   margin-bottom:20px;
 }
@@ -1010,6 +1036,12 @@ a {
     <!-- PÁGINA 1: INÍCIO / REDE SOCIAL -->
 
     <section class="ncx-page" id="homePage" data-page-panel="home">
+      <nav class="ncx-home-tabs" aria-label="Secções do início">
+        <button type="button" class="active" data-home-section-target="ncxHomeStories">Para ti</button>
+        <button type="button" data-home-section-target="ncxSocialFeed">Publicações</button>
+        <button type="button" data-home-section-target="ncxPostComposerArea">Criar</button>
+      </nav>
+
       <div id="ncxHomeStories"></div>
 
       <div class="ncx-section" id="ncxAIHomeArea"></div>
@@ -1188,25 +1220,7 @@ a {
       <div id="ncxConversationSearch"></div>
       <div id="ncxConversationList"></div>
       <div id="ncxChatWorkspace"></div>
-
-    </section>
-
-    <!-- PÁGINA 6: CONTACTOS -->
-
-    <section class="ncx-page" id="contactsPage"
-      data-page-panel="contacts" hidden>
-
-      <div class="ncx-page-heading">
-        <h1 class="ncx-page-title">Contactos</h1>
-        <p class="ncx-page-description">
-          Descobre amigos, vendedores e pessoas da comunidade.
-        </p>
-      </div>
-
-      <div id="ncxContactsSearch"></div>
-      <div id="ncxContactsList"></div>
-      <div id="ncxContactsSuggestions"></div>
-
+      <div id="ncxConversationContacts" hidden></div>
     </section>
 
     <!-- PERFIL DO VENDEDOR E DETALHES DE PRODUTO -->
@@ -1252,21 +1266,10 @@ a {
       <span>Loja</span>
     </button>
 
-    <button class="ncx-nav-button"
-      data-page="tools" type="button">
-      <span class="ncx-nav-icon">▤</span>
-      <span>Ferramentas</span>
-    </button>
 <button class="ncx-nav-button"
       data-page="conversations" type="button">
       <span class="ncx-nav-icon">✉</span>
       <span>Conversas</span>
-    </button>
-
-    <button class="ncx-nav-button"
-      data-page="contacts" type="button">
-      <span class="ncx-nav-icon">♙</span>
-      <span>Contactos</span>
     </button>
 
   </nav>
@@ -1297,7 +1300,6 @@ a {
     "tools",
     "social",
     "conversations",
-    "contacts",
     "sellerProfile",
     "productDetails",
     "checkout"
@@ -1307,10 +1309,8 @@ a {
     "home",
     "videos",
     "shop",
-    "tools",
     "social",
-    "conversations",
-    "contacts"
+    "conversations"
   ];
 
   /* ARMAZENAMENTO LOCAL */
@@ -1478,7 +1478,8 @@ a {
     document.querySelectorAll("#bottomNavigation [data-page]").forEach(
       function (button) {
         const active =
-          button.getAttribute("data-page") === page;
+          button.getAttribute("data-page") ===
+          (page === "tools" ? "shop" : page);
 
         button.classList.toggle("active", active);
         button.setAttribute(
@@ -1497,8 +1498,9 @@ a {
       });
     }
 
-    window.dispatchEvent(
+    document.dispatchEvent(
       new CustomEvent("ncx:pagechange", {
+        bubbles: true,
         detail: {
           page: page,
           previousPage: oldPage
@@ -1527,6 +1529,28 @@ a {
         NCX.navigate(button.getAttribute("data-page"));
       });
     });
+
+    document.querySelectorAll("[data-home-section-target]").forEach(
+      function (button) {
+        button.addEventListener("click", function () {
+          const target = NCX.$(
+            button.getAttribute("data-home-section-target")
+          );
+          if (!target) return;
+
+          document.querySelectorAll("[data-home-section-target]").forEach(
+            function (tab) {
+              tab.classList.toggle("active", tab === button);
+            }
+          );
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        });
+      }
+    );
   };
 
   /* DESLIZAR PARA MUDAR DE PÁGINA */
@@ -3383,6 +3407,13 @@ sb.from("comments").select("content, created_at")
       subtitle.textContent =
         "Descobre produtos e conhece os vendedores.";
 
+      const purchasesButton = document.createElement("button");
+      purchasesButton.className = "ncx-shop-action secondary";
+      purchasesButton.textContent = "A minha carteira e encomendas";
+      purchasesButton.addEventListener("click", function () {
+        NCX.navigate("tools");
+      });
+
       const search = document.createElement("input");
       search.id = "ncxShopSearch";
       search.className = "ncx-shop-search";
@@ -3415,6 +3446,7 @@ sb.from("comments").select("content, created_at")
       container.append(
         heading,
         subtitle,
+        purchasesButton,
         search,
         categoriesTitle,
         categories,
@@ -3789,12 +3821,19 @@ sb.from("comments").select("content, created_at")
 
     const heading = document.createElement("div");
     heading.className = "ncx-tools-title";
-    heading.textContent = "Carteira e pagamentos";
+    heading.textContent = "Carteira e encomendas";
 
     const subtitle = document.createElement("div");
     subtitle.className = "ncx-tools-subtitle";
     subtitle.textContent =
-      "Organiza as tuas compras, pagamentos e encomendas.";
+      "Acompanha o saldo demonstrativo e as compras feitas na Loja.";
+
+    const back = document.createElement("button");
+    back.className = "ncx-tool-button secondary";
+    back.textContent = "Voltar à Loja";
+    back.addEventListener("click", function () {
+      NCX.navigate("shop");
+    });
 
     const wallet = document.createElement("div");
     wallet.className = "ncx-wallet-card";
@@ -3816,31 +3855,14 @@ sb.from("comments").select("content, created_at")
 
     wallet.append(label, balance, caption);
 
-    const methodsTitle = document.createElement("div");
-    methodsTitle.className = "ncx-tools-section";
-    methodsTitle.textContent = "Métodos de pagamento";
-
-    const methods = document.createElement("div");
-
-    NCX.renderPaymentMethods(methods, null, function (methodId) {
-      const method = NCX.paymentMethods.find(function (item) {
-        return item.id === methodId;
-      });
-
-      NCX.toast(
-        method.name + " selecionado. Integração ainda necessária."
-      );
-    });
-
     const history = document.createElement("div");
     NCX.renderOrders(history);
 
     container.append(
       heading,
       subtitle,
+      back,
       wallet,
-      methodsTitle,
-      methods,
       history
     );
 
@@ -3965,7 +3987,7 @@ sb.from("comments").select("content, created_at")
 
     const paymentTitle = document.createElement("div");
     paymentTitle.className = "ncx-tools-section";
-    paymentTitle.textContent = "Escolher pagamento";
+    paymentTitle.textContent = "Ferramentas de pagamento";
 
     const paymentOptions = document.createElement("div");
 
@@ -4090,6 +4112,7 @@ sb.from("comments").select("content, created_at")
 
   NCX.chats = NCX.storage.get("chats", []);
   NCX.activeChatId = null;
+  NCX.conversationTab = "contacts";
 
   NCX.chatContacts = NCX.chatContacts || [
     {
@@ -4130,6 +4153,28 @@ sb.from("comments").select("content, created_at")
       color: #96a6b6;
       font-size: 12px;
       margin-bottom: 15px;
+    }
+
+    .ncx-conversation-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .ncx-conversation-tabs button {
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid #263849;
+      border-radius: 999px;
+      background: #111e2b;
+      color: #96a6b6;
+      font-weight: 700;
+    }
+
+    .ncx-conversation-tabs button.active {
+      border-color: #087d66;
+      background: #087d6630;
+      color: #00d69a;
     }
 
     .ncx-chat-list-item {
@@ -4368,7 +4413,7 @@ sb.from("comments").select("content, created_at")
 
   /* JANELA DE MENSAGENS */
   NCX.renderChatWindow = function () {
-    const host = document.getElementById("conversationsPage");
+    const host = document.getElementById("ncxChatWorkspace");
     if (!host) return;
 
     const chat = NCX.chats.find(function (item) {
@@ -4380,6 +4425,13 @@ sb.from("comments").select("content, created_at")
       return;
     }
 
+    const tabs = document.querySelector(".ncx-conversation-tabs");
+    const list = document.getElementById("ncxConversationList");
+    const contacts = document.getElementById("ncxConversationContacts");
+    if (tabs) tabs.hidden = true;
+    if (list) list.hidden = true;
+    if (contacts) contacts.hidden = true;
+    host.hidden = false;
     host.replaceChildren();
 
     const windowBox = document.createElement("div");
@@ -4477,6 +4529,17 @@ sb.from("comments").select("content, created_at")
     const host = document.getElementById("conversationsPage");
     if (!host) return;
 
+    if (NCX.pendingConversationSeller) {
+      const seller = NCX.pendingConversationSeller;
+      NCX.pendingConversationSeller = null;
+      const chat = NCX.getOrCreateChat({
+        id: "seller_" + seller.id,
+        name: seller.name,
+        emoji: "🏪"
+      });
+      NCX.activeChatId = chat.id;
+    }
+
     host.replaceChildren();
 
     const container = document.createElement("div");
@@ -4491,25 +4554,55 @@ sb.from("comments").select("content, created_at")
     subtitle.textContent =
       "Fala com amigos, vendedores e contactos.";
 
-    container.append(heading, subtitle);
+    const tabs = document.createElement("nav");
+    tabs.className = "ncx-conversation-tabs";
+    tabs.setAttribute("aria-label", "Conversas e contactos");
 
-    /* CONVERSA PENDENTE DE UM VENDEDOR */
-    if (NCX.pendingConversationSeller) {
-      const seller = NCX.pendingConversationSeller;
-      NCX.pendingConversationSeller = null;
+    const list = document.createElement("div");
+    list.id = "ncxConversationList";
+    list.className = "ncx-conversation-list";
 
-      const contact = {
-        id: "seller_" + seller.id,
-        name: seller.name,
-        emoji: "🏪"
-      };
+    const contacts = document.createElement("div");
+    contacts.id = "ncxConversationContacts";
+    contacts.className = "ncx-conversation-contacts";
 
-      const chat = NCX.getOrCreateChat(contact);
+    ["chats", "contacts"].forEach(function (tab) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = tab === "chats" ? "Mensagens" : "Contactos";
+      button.classList.toggle("active", NCX.conversationTab === tab);
+      button.setAttribute(
+        "aria-pressed",
+        String(NCX.conversationTab === tab)
+      );
+      button.addEventListener("click", function () {
+        NCX.conversationTab = tab;
+        NCX.renderConversations();
+      });
+      tabs.appendChild(button);
+    });
 
-      NCX.activeChatId = chat.id;
+    container.append(heading, subtitle, tabs, list, contacts);
+    const workspace = document.createElement("div");
+    workspace.id = "ncxChatWorkspace";
+    workspace.hidden = true;
+    container.appendChild(workspace);
+    host.appendChild(container);
+
+    if (typeof NCX.renderContacts === "function") {
+      NCX.renderContacts();
+    }
+
+    if (NCX.activeChatId) {
       NCX.renderChatWindow();
       return;
     }
+
+    tabs.hidden = false;
+    list.hidden = NCX.conversationTab !== "chats";
+    contacts.hidden = NCX.conversationTab !== "contacts";
+
+    if (NCX.conversationTab === "contacts") return;
 
     if (!NCX.chats.length) {
       const empty = document.createElement("div");
@@ -4517,7 +4610,7 @@ sb.from("comments").select("content, created_at")
       empty.textContent =
         "Ainda não tens conversas. Visita a Loja para falar com um vendedor.";
 
-      container.appendChild(empty);
+      list.appendChild(empty);
     }
 
     NCX.chats.slice().reverse().forEach(function (chat) {
@@ -4552,10 +4645,8 @@ sb.from("comments").select("content, created_at")
         NCX.openChat(chat.id);
       });
 
-      container.appendChild(item);
+      list.appendChild(item);
     });
-
-    host.appendChild(container);
   };
 
   /* INTEGRAÇÃO COM A NAVEGAÇÃO */
@@ -4563,13 +4654,7 @@ sb.from("comments").select("content, created_at")
     const page = event.detail && event.detail.page;
 
     if (page === "conversations") {
-      if (NCX.pendingConversationSeller) {
-        NCX.renderConversations();
-      } else if (NCX.activeChatId) {
-        NCX.renderChatWindow();
-      } else {
-        NCX.renderConversations();
-      }
+      NCX.renderConversations();
     }
   });
 
@@ -5344,6 +5429,7 @@ sb.from("comments").select("content, created_at")
 
     NCX.activeChatId = chat.id;
     NCX.activeContact = null;
+    NCX.conversationTab = "chats";
 
     NCX.navigate("conversations");
     NCX.renderChatWindow();
@@ -5383,7 +5469,7 @@ sb.from("comments").select("content, created_at")
 
   /* PERFIL DO CONTACTO */
   NCX.renderContactProfile = function () {
-    const host = document.getElementById("contactsPage");
+    const host = document.getElementById("ncxConversationContacts");
     const contact = NCX.activeContact;
 
     if (!host || !contact) return;
@@ -5459,7 +5545,7 @@ sb.from("comments").select("content, created_at")
 
   /* LISTA DE CONTACTOS */
   NCX.renderContacts = function (searchText) {
-    const host = document.getElementById("contactsPage");
+    const host = document.getElementById("ncxConversationContacts");
     if (!host) return;
 
     host.replaceChildren();
@@ -5602,17 +5688,6 @@ sb.from("comments").select("content, created_at")
     host.appendChild(container);
     drawContacts();
   };
-
-  /* NAVEGAÇÃO */
-  document.addEventListener("ncx:pagechange", function (event) {
-    if (event.detail && event.detail.page === "contacts") {
-      if (NCX.activeContact) {
-        NCX.renderContactProfile();
-      } else {
-        NCX.renderContacts();
-      }
-    }
-  });
 
   NCX.renderContacts();
 
