@@ -2,7 +2,7 @@
 
 O **NambaloChat** é uma aplicação web de comunicação e marketplace criada por **Mário Nambalo**, estudante universitário de Engenharia Informática em Angola.
 
-A aplicação permite conversar com amigos e familiares, partilhar fotos e histórias, descobrir pessoas e comunidades e publicar produtos em uma loja integrada.
+A aplicação permite conversar com amigos e familiares, partilhar histórias e publicações multimédia num feed único e publicar produtos numa loja integrada.
 
 **Aplicação:** https://marionambalo-coder.github.io/NambaloChat/
 
@@ -10,12 +10,11 @@ A aplicação permite conversar com amigos e familiares, partilhar fotos e hist�
 
 - Conta com registo, login, recuperação de senha e sessão persistente
 - Conversas em tempo real
-- Feed de publicações com fotos, gostos e comentários
-- Feed de vídeos verticais em ecrã inteiro com separadores para vídeos e amigos
-- Pesquisa global de pessoas, produtos, comunidades e publicações
+- Feed único de publicações de texto, fotografias, vídeos e música
+- Histórias, gostos, comentários, republicações, partilhas e publicações guardadas
+- Pesquisa global de pessoas, produtos e publicações
 - Marketplace com vendedores, produtos e categorias
 - Carrinho, checkout e acompanhamento de encomendas
-- Comunidades com membros e publicações
 - Histórias temporárias com duração de 24 horas
 - Notificações de mensagens, gostos, comentários e encomendas
 - Estado online e confirmação de leitura nas mensagens
@@ -27,6 +26,8 @@ A aplicação permite conversar com amigos e familiares, partilhar fotos e hist�
 - Supabase Auth, Database, Storage e Realtime
 - Progressive Web App com manifest e service worker
 - GitHub Pages
+
+As publicações multimédia usam ligações públicas HTTP/HTTPS para os ficheiros; o projeto não configura um serviço de carregamento de ficheiros.
 
 ## Executar localmente
 
@@ -49,7 +50,7 @@ Não é necessário instalar dependências para abrir uma versão estática.
 
 ## Estrutura
 
-- `index.html` — interface principal da aplicação
+- `index.html` — interface principal da aplicação, feed e navegação
 - `manifest.json` — metadados da Progressive Web App
 - `sw.js` — service worker para suporte offline
 - `icon.svg` — ícone da aplicação

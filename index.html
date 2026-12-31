@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07101d">
+<meta name="theme-color" content="#000000">
 <meta name="author" content="Mário Nambalo">
 <meta name="description" content="NambaloChat — Rede social, Marketplace, pagamentos, inteligência artificial e comunicação numa só plataforma.">
 <title>NambaloChat — Conecta. Partilha. Cresce.</title>
@@ -16,10 +16,10 @@
 <style>
 :root {
   color-scheme:dark;
-  --bg:#06101b;
-  --surface:#0b1928;
-  --card:#102238;
-  --card2:#142b43;
+  --bg:#000000;
+  --surface:#090909;
+  --card:#111111;
+  --card2:#1a1a1a;
   --green:#00e69a;
   --green-dark:#00b978;
   --blue:#278cff;
@@ -44,15 +44,13 @@
 html {
   min-height:100%;
   scroll-behavior:smooth;
-  background:var(--bg);
+  background:#000;
 }
 
 body {
   min-height:100vh;
   overflow-x:hidden;
-  background:
-    radial-gradient(ellipse at 15% 0%,rgba(0,230,154,.055),transparent 40%),
-    var(--bg);
+  background:#000;
   color:var(--white);
   font-family:Inter,Arial,sans-serif;
   font-size:14px;
@@ -229,16 +227,18 @@ a {
 }
 
 .ncx-topbar {
-  position:sticky;
+  position:fixed;
   top:0;
+  left:0;
+  right:0;
   z-index:100;
-  min-height:68px;
+  min-height:58px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  padding:10px 20px;
-  background:rgba(8,21,34,.96);
+  padding:8px 16px;
+  background:#000;
   border-bottom:1px solid var(--border);
   backdrop-filter:blur(18px);
 }
@@ -260,9 +260,9 @@ a {
   height:40px;
   display:grid;
   place-items:center;
-  border:1px solid var(--border);
-  border-radius:13px;
-  background:var(--card);
+  border:0;
+  border-radius:50%;
+  background:transparent;
   color:white;
   font-size:18px;
 }
@@ -284,21 +284,21 @@ a {
 }
 
 .ncx-main-logo {
-  font-size:21px;
+  font-size:19px;
   font-weight:900;
   letter-spacing:-1px;
 }
 
 .ncx-main-logo span {
-  color:var(--green);
+  color:#fff;
 }
 
 .ncx-main-area {
   width:100%;
   max-width:1500px;
-  min-height:calc(100vh - 68px);
+  min-height:100vh;
   margin:0 auto;
-  padding:22px 22px calc(var(--nav-height) + 30px);
+  padding:74px 0 calc(var(--nav-height) + 30px);
 }
 
 .ncx-page {
@@ -603,370 +603,6 @@ a {
   border-color:rgba(0,230,154,.5);
 }
 
-#app.videos-active {
-  width:100%;
-  height:100vh;
-  height:100dvh;
-  min-height:0;
-  overflow:hidden;
-}
-
-#app.videos-active .ncx-topbar,
-#app.videos-active #bottomNavigation {
-  display:none;
-}
-
-#app.videos-active .ncx-main-area {
-  width:100%;
-  max-width:none;
-  height:100vh;
-  height:100dvh;
-  min-height:0;
-  margin:0;
-  padding:0;
-  overflow:hidden;
-}
-
-.ncx-videos-page {
-  position:relative;
-  width:100%;
-  max-width:none;
-  height:100%;
-  min-height:100vh;
-  min-height:100dvh;
-  overflow:hidden;
-  background:#030609;
-  color:#fff;
-}
-
-.ncx-video-player,
-.ncx-video-shade {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-}
-
-.ncx-video-player {
-  object-fit:cover;
-  background:radial-gradient(ellipse at 50% 40%,#24543d,#0d2525 52%,#030609);
-}
-
-.ncx-video-shade {
-  pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.52),transparent 25%,transparent 53%,rgba(0,0,0,.14) 68%,rgba(0,0,0,.78));
-}
-
-.ncx-video-header {
-  position:absolute;
-  z-index:2;
-  top:calc(12px + env(safe-area-inset-top));
-  left:14px;
-  right:14px;
-  display:flex;
-  align-items:center;
-  min-height:44px;
-}
-
-.ncx-video-back,
-.ncx-video-tab {
-  border:0;
-  background:transparent;
-  color:#fff;
-}
-
-.ncx-video-back {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  margin-right:auto;
-}
-
-.ncx-video-back svg {
-  width:25px;
-  height:25px;
-}
-
-.ncx-video-back svg path {
-  fill:none;
-  stroke:#fff;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-width:2;
-}
-
-.ncx-video-tabs {
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin:0 auto;
-}
-
-.ncx-video-more {
-  width:38px;
-  height:38px;
-  margin-left:auto;
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:50%;
-  background:rgba(0,0,0,.2);
-  color:#fff;
-  font-size:17px;
-}
-
-.ncx-video-author-name {
-  border:0;
-  background:transparent;
-  color:#fff;
-  font-weight:800;
-}
-
-.ncx-video-audio {
-  margin-top:10px;
-  color:rgba(255,255,255,.84);
-  font-size:11px;
-  font-weight:600;
-}
-
-.ncx-video-tab {
-  position:relative;
-  padding:11px 0;
-  color:rgba(255,255,255,.62);
-  font-size:14px;
-  font-weight:700;
-}
-
-.ncx-video-tab.active {
-  color:#fff;
-}
-
-.ncx-video-tab.active::after {
-  position:absolute;
-  right:0;
-  bottom:3px;
-  left:0;
-  height:2px;
-  border-radius:2px;
-  background:#fff;
-  content:"";
-}
-
-.ncx-friend-avatars {
-  display:flex;
-  align-items:center;
-  margin-left:auto;
-  padding-left:8px;
-}
-
-.ncx-friend-avatar {
-  width:25px;
-  height:25px;
-  display:grid;
-  place-items:center;
-  margin-left:-7px;
-  border:2px solid rgba(0,0,0,.6);
-  border-radius:50%;
-  background:linear-gradient(140deg,#f3a277,#a94656);
-  color:#fff;
-  font-size:9px;
-  font-weight:800;
-}
-
-.ncx-friend-avatar:nth-child(2) {
-  background:linear-gradient(140deg,#67d6bd,#287b88);
-}
-
-.ncx-friend-avatar:nth-child(3) {
-  background:linear-gradient(140deg,#e0ad5b,#a64f69);
-}
-
-.ncx-video-actions {
-  position:absolute;
-  z-index:2;
-  right:14px;
-  bottom:calc(104px + env(safe-area-inset-bottom));
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:18px;
-}
-
-.ncx-video-action {
-  min-width:48px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  border:0;
-  background:transparent;
-  color:#fff;
-  text-shadow:0 1px 5px #000;
-}
-
-.ncx-video-action svg {
-  width:29px;
-  height:29px;
-  overflow:visible;
-  fill:none;
-  stroke:currentColor;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-width:1.8;
-  filter:drop-shadow(0 1px 3px #0009);
-}
-
-.ncx-video-action span {
-  font-size:11px;
-  font-weight:700;
-}
-
-.ncx-video-action.liked {
-  color:#ff4d73;
-}
-
-.ncx-video-details {
-  position:absolute;
-  z-index:2;
-  right:78px;
-  bottom:calc(111px + env(safe-area-inset-bottom));
-  left:18px;
-  max-width:620px;
-  text-shadow:0 1px 5px #000;
-}
-
-.ncx-video-author {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin-bottom:9px;
-  font-size:14px;
-  font-weight:800;
-}
-
-.ncx-video-author-avatar {
-  width:37px;
-  height:37px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:50%;
-  background:linear-gradient(145deg,#00df9a,#127db9);
-  font-size:14px;
-}
-
-.ncx-video-follow {
-  padding:6px 12px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:7px;
-  background:transparent;
-  color:#fff;
-  font-size:11px;
-  font-weight:700;
-}
-
-.ncx-video-caption {
-  max-width:490px;
-  font-size:13px;
-  line-height:1.45;
-}
-
-.ncx-video-track {
-  position:absolute;
-  z-index:3;
-  right:0;
-  bottom:calc(64px + env(safe-area-inset-bottom));
-  left:0;
-  height:2px;
-  background:rgba(255,255,255,.36);
-}
-
-.ncx-video-progress {
-  width:0;
-  height:100%;
-  background:#fff;
-}
-
-.ncx-video-comment-box {
-  position:absolute;
-  z-index:3;
-  right:0;
-  bottom:0;
-  left:0;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-height:64px;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(0,0,0,.42);
-  backdrop-filter:blur(14px);
-}
-
-.ncx-video-comment-input {
-  min-width:0;
-  height:40px;
-  flex:1;
-  padding:0 15px;
-  border:1px solid rgba(255,255,255,.45);
-  border-radius:999px;
-  background:rgba(255,255,255,.14);
-  color:#fff;
-  font-size:13px;
-}
-
-.ncx-video-comment-input::placeholder {
-  color:rgba(255,255,255,.8);
-}
-
-.ncx-video-comment-send {
-  width:40px;
-  height:40px;
-  border:0;
-  border-radius:50%;
-  background:#fff;
-  color:#07101d;
-  font-size:17px;
-}
-
-@media(min-width:700px) {
-  .ncx-videos-page {
-    background:#10151b;
-  }
-
-  .ncx-video-player {
-    width:min(100%,520px);
-    left:50%;
-    transform:translateX(-50%);
-  }
-
-  .ncx-video-shade {
-    background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 25%,transparent 55%,rgba(0,0,0,.72));
-  }
-
-  .ncx-video-header {
-    left:max(20px,calc((100% - 480px) / 2));
-    right:max(20px,calc((100% - 480px) / 2));
-  }
-
-  .ncx-video-actions {
-    right:max(20px,calc((100% - 480px) / 2 - 62px));
-  }
-
-  .ncx-video-details {
-    right:max(82px,calc((100% - 520px) / 2 + 78px));
-    left:max(20px,calc((100% - 480px) / 2));
-  }
-
-  .ncx-video-track {
-    right:max(20px,calc((100% - 520px) / 2));
-    left:max(20px,calc((100% - 520px) / 2));
-  }
-
-  .ncx-video-comment-box {
-    left:50%;
-    width:min(100%,520px);
-    transform:translateX(-50%);
-  }
-}
 </style>
 </head>
 
@@ -1037,30 +673,33 @@ a {
 <div id="app">
 
   <header class="ncx-topbar">
-
     <div class="ncx-top-left">
-      <div class="ncx-main-logo">Nambalo<span>Chat</span></div>
+      <button class="ncx-ai-search-button" id="ncxAIShortcut"
+        type="button" aria-label="Abrir Nambalo AI" title="Nambalo AI">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="aiRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#57d8ff"/>
+              <stop offset=".55" stop-color="#287dff"/>
+              <stop offset="1" stop-color="#9d63ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="url(#aiRing)" stroke-width="3"/>
+          <path d="M12 19.5v-7l8 7v-7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+        </svg>
+      </button>
+      <button class="ncx-create-post-button" id="ncxCreatePostButton"
+        type="button" aria-label="Criar publicação" aria-expanded="false">+</button>
     </div>
-
+    <div class="ncx-main-logo" aria-label="Nambalo Chat">Nambalo Chat</div>
     <div class="ncx-top-right">
-
-      <div class="ncx-top-actions">
-        <div class="ncx-header-search" role="group" aria-label="Pesquisa e assistente">
-          <button class="ncx-ai-search-button" id="ncxAIShortcut"
-            type="button" aria-label="Abrir Nambalo AI" title="Nambalo AI">N✧</button>
-          <button class="ncx-search-button" id="ncxSearchButton"
-            type="button" aria-label="Pesquisar" title="Pesquisar">⌕</button>
-        </div>
-
-        <button class="ncx-icon-btn" id="ncxNotificationButton"
-          type="button" aria-label="Notificações">♧</button>
-        <button class="ncx-icon-btn" id="ncxSettingsButton"
-          type="button" aria-label="Definições" title="Definições">⚙</button>
-      </div>
-
-      <button class="ncx-top-avatar" id="ncxHeaderAvatar" type="button"
-        aria-label="Abrir perfil">N</button>
-
+      <button class="ncx-icon-btn ncx-notification-button" id="ncxNotificationButton"
+        type="button" aria-label="Notificações, atividade nova">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
+        <i aria-hidden="true"></i>
+      </button>
     </div>
 
   </header>
@@ -1070,26 +709,11 @@ a {
     <!-- PÁGINA 1: INÍCIO / REDE SOCIAL -->
 
     <section class="ncx-page ncx-home-page" id="homePage" data-page-panel="home">
-      <header class="ncx-feed-heading">
-        <div>
-          <span class="ncx-feed-eyebrow">A tua comunidade, num só lugar</span>
-          <h1>Descobrir</h1>
-        </div>
-        <button class="ncx-feed-video-link" type="button" data-page="videos"
-          aria-label="Abrir vídeos">
-          <span aria-hidden="true">▶</span> Vídeos
-        </button>
-      </header>
-
-      <section class="ncx-community-strip" aria-label="Histórias e comunidades">
-        <div class="ncx-community-strip-heading">
-          <h2>Comunidades</h2>
-          <button type="button" data-page="social">Ver todas <span aria-hidden="true">→</span></button>
-        </div>
+      <section class="ncx-story-strip" aria-label="Histórias">
         <div id="ncxHomeStories"></div>
       </section>
 
-      <div class="ncx-section ncx-composer-section" id="ncxPostComposerArea"></div>
+      <div class="ncx-section ncx-composer-section" id="ncxPostComposerArea" hidden></div>
 
       <div class="ncx-section" id="ncxSocialFeed">
         <div class="ncx-section-heading">
@@ -1097,95 +721,6 @@ a {
           <span class="ncx-feed-live"><i aria-hidden="true"></i> Em destaque</span>
         </div>
       </div>
-    </section>
-
-    <section class="ncx-page ncx-videos-page" id="videosPage"
-      data-page-panel="videos" hidden aria-label="Vídeos">
-      <video class="ncx-video-player" id="ncxVideoPlayer"
-        autoplay muted loop playsinline
-        aria-label="Vídeo em destaque">
-        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-      </video>
-      <div class="ncx-video-shade" aria-hidden="true"></div>
-
-      <header class="ncx-video-header">
-        <button class="ncx-video-back" id="ncxVideoBack" type="button"
-          aria-label="Voltar" title="Voltar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"></path><path d="M9 12h11"></path>
-          </svg>
-        </button>
-        <nav class="ncx-video-tabs" aria-label="Feed de vídeos">
-          <button class="ncx-video-tab active" type="button" data-video-tab="videos"
-            aria-pressed="true">Vídeos</button>
-          <button class="ncx-video-tab" type="button" data-video-tab="friends"
-            aria-pressed="false">Amigos</button>
-        </nav>
-        <button class="ncx-video-more" id="ncxVideoMore" type="button"
-          aria-label="Mais opções">•••</button>
-        <div class="ncx-friend-avatars" aria-label="Amigos ativos">
-          <span class="ncx-friend-avatar" aria-label="Amigo 1">L</span>
-          <span class="ncx-friend-avatar" aria-label="Amigo 2">A</span>
-          <span class="ncx-friend-avatar" aria-label="Amigo 3">M</span>
-        </div>
-      </header>
-
-      <div class="ncx-video-details">
-        <div class="ncx-video-author">
-          <span class="ncx-video-author-avatar" aria-hidden="true">N</span>
-          <button class="ncx-video-author-name" id="ncxVideoAuthor" type="button">@nambalo</button>
-          <button class="ncx-video-follow" id="ncxVideoFollow" type="button">Seguir</button>
-        </div>
-        <p class="ncx-video-caption">
-          A beleza de cada instante merece ser partilhada. ✨
-          <strong>#NambaloMomentos</strong>
-        </p>
-        <p class="ncx-video-audio">♫ Áudio original · @nambalo</p>
-      </div>
-
-      <div class="ncx-video-actions" aria-label="Ações do vídeo">
-        <button class="ncx-video-action" id="ncxVideoLike" type="button"
-          aria-label="Gostar do vídeo" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
-          </svg>
-          <span id="ncxVideoLikeCount">12.400</span>
-        </button>
-        <button class="ncx-video-action" id="ncxVideoComments" type="button"
-          aria-label="Comentários">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"></path>
-          </svg>
-          <span id="ncxVideoCommentCount">328</span>
-        </button>
-        <button class="ncx-video-action" id="ncxVideoRepost" type="button"
-          aria-label="Repostar vídeo, 1.062 repostagens">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m17 1 4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-            <path d="m7 23-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-          </svg>
-          <span>1.062</span>
-        </button>
-        <button class="ncx-video-action" id="ncxVideoShare" type="button"
-          aria-label="Partilhar vídeo">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
-          </svg>
-          <span>1.204</span>
-        </button>
-      </div>
-
-      <div class="ncx-video-track" aria-hidden="true">
-        <div class="ncx-video-progress" id="ncxVideoProgress"></div>
-      </div>
-
-      <form class="ncx-video-comment-box" id="ncxVideoCommentForm">
-        <input class="ncx-video-comment-input" id="ncxVideoCommentInput"
-          type="text" maxlength="280" placeholder="Adicionar comentário..."
-          aria-label="Adicionar comentário">
-        <button class="ncx-video-comment-send" type="submit"
-          aria-label="Enviar comentário">➤</button>
-      </form>
     </section>
 
     <!-- PÁGINA 2: LOJA -->
@@ -1227,25 +762,7 @@ a {
 
     </section>
 
-    <!-- PÁGINA 4: SOCIAL / COMUNIDADES -->
-
-    <section class="ncx-page" id="socialPage"
-      data-page-panel="social" hidden aria-hidden="true">
-
-      <div class="ncx-page-heading">
-        <h1 class="ncx-page-title">Comunidade</h1>
-        <p class="ncx-page-description">
-          Encontra pessoas, participa em grupos e cria comunidades.
-        </p>
-      </div>
-
-      <div id="ncxSocialCommunities"></div>
-      <div id="ncxSocialGroups"></div>
-      <div id="ncxSocialDiscover"></div>
-
-    </section>
-
-    <!-- PÁGINA 5: CONVERSAS -->
+    <!-- CONVERSAS -->
 
     <section class="ncx-page" id="conversationsPage"
       data-page-panel="conversations" hidden>
@@ -1302,11 +819,11 @@ a {
     </button>
 
     <button class="ncx-nav-button"
-      data-page="videos" type="button">
+      data-page="conversations" type="button">
       <span class="ncx-nav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
       </span>
-      <span>Vídeos</span>
+      <span>Conversas</span>
     </button>
 
     <button class="ncx-nav-button"
@@ -1315,14 +832,6 @@ a {
         <svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9a4 4 0 0 1 8 0M3 9l2-5h14l2 5M9 13v3m6-3v3"/></svg>
       </span>
       <span>Loja</span>
-    </button>
-
-    <button class="ncx-nav-button"
-      data-page="conversations" type="button">
-      <span class="ncx-nav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-      </span>
-      <span>Conversas</span>
     </button>
 
     <button class="ncx-nav-button"
@@ -1354,10 +863,8 @@ a {
 
   NCX.allowedPages = [
     "home",
-    "videos",
     "shop",
     "tools",
-    "social",
     "conversations",
     "profile",
     "sellerProfile",
@@ -1367,10 +874,8 @@ a {
 
   NCX.primaryPages = [
     "home",
-    "videos",
-    "shop",
-    "social",
     "conversations",
+    "shop",
     "profile"
   ];
 
@@ -1527,9 +1032,6 @@ a {
     }
 
     NCX.currentPage = page;
-    const app = NCX.$("app");
-    if (app) app.classList.toggle("videos-active", page === "videos");
-
     document.querySelectorAll("[data-page-panel]").forEach(
       function (panel) {
         const active =
@@ -1596,6 +1098,19 @@ a {
       });
     });
   };
+
+  NCX.$("ncxCreatePostButton").addEventListener("click", function () {
+    NCX.navigate("home");
+    const composerArea = NCX.$("ncxPostComposerArea");
+    composerArea.hidden = !composerArea.hidden;
+    NCX.$("ncxCreatePostButton").setAttribute("aria-expanded", String(!composerArea.hidden));
+    if (composerArea.hidden) return;
+    const composer = NCX.$("ncxNewPost");
+    if (composer) {
+      composer.focus();
+      composer.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
 
   /* DESLIZAR PARA MUDAR DE PÁGINA */
 
@@ -2016,20 +1531,76 @@ a {
     }
   }
 
-  /* Estilos do feed, das comunidades e do perfil */
+  NCX.getPostMetric = function (postId, key) {
+    const metrics = NCX.storage.get("post_metrics", {});
+    const postMetrics = metrics[String(postId)] || {};
+    return Number(postMetrics[key]) || 0;
+  };
+
+  NCX.bumpPostMetric = function (postId, key) {
+    const metrics = NCX.storage.get("post_metrics", {});
+    const id = String(postId);
+    metrics[id] = metrics[id] || {};
+    metrics[id][key] = (Number(metrics[id][key]) || 0) + 1;
+    NCX.storage.set("post_metrics", metrics);
+    return metrics[id][key];
+  };
+
+  NCX.readPostContent = function (post) {
+    const raw = String(post.content || "");
+    try {
+      const payload = JSON.parse(raw);
+      if (payload && payload.nambaloPost === 1) {
+        return {
+          type: payload.type || "text",
+          caption: String(payload.caption || ""),
+          mediaUrl: String(payload.mediaUrl || ""),
+          coverUrl: String(payload.coverUrl || ""),
+          trackTitle: String(payload.trackTitle || ""),
+          artist: String(payload.artist || "")
+        };
+      }
+    } catch (error) {}
+    return {
+      type: post.mediaType || post.media_type || post.type || "text",
+      caption: raw,
+      mediaUrl: String(post.mediaUrl || post.media_url || ""),
+      coverUrl: String(post.coverUrl || post.cover_url || ""),
+      trackTitle: String(post.trackTitle || post.track_title || ""),
+      artist: String(post.artist || "")
+    };
+  };
+
+  NCX.encodePostContent = function (details) {
+    return JSON.stringify({
+      nambaloPost: 1,
+      type: details.type,
+      caption: details.caption,
+      mediaUrl: details.mediaUrl,
+      coverUrl: details.coverUrl,
+      trackTitle: details.trackTitle,
+      artist: details.artist
+    });
+  };
+
+  NCX.safeMediaUrl = function (value) {
+    try {
+      const raw = String(value || "").trim();
+      if (!raw) return "";
+      const url = new URL(raw, window.location.href);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  };
+
+  /* Estilos do feed e do perfil */
 
   const feedStyle = document.createElement("style");
   feedStyle.textContent = `
     .ncx-home-page { max-width:980px; }
-    .ncx-feed-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:4px 0 25px; }
-    .ncx-feed-heading h1 { margin-top:5px; font-size:clamp(25px,4vw,36px); letter-spacing:-1.3px; }
-    .ncx-feed-eyebrow { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    .ncx-feed-video-link,.ncx-community-strip-heading button { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; padding:10px 15px; background:var(--surface); color:var(--white); font-size:12px; font-weight:700; }
-    .ncx-feed-video-link span { color:var(--green); }
-    .ncx-community-strip { margin-bottom:22px; }
-    .ncx-community-strip-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
-    .ncx-community-strip-heading h2,.ncx-section-heading h2 { font-size:15px; font-weight:800; }
-    .ncx-community-strip-heading button { padding:5px 0; border:0; background:transparent; color:var(--green); }
+    .ncx-story-strip { margin-bottom:22px; }
+    .ncx-section-heading h2 { font-size:15px; font-weight:800; }
     .ncx-stories { display:flex; gap:16px; overflow-x:auto; padding:2px 1px 9px; scrollbar-width:none; }
     .ncx-stories::-webkit-scrollbar { display:none; }
     .ncx-story { flex:0 0 73px; display:flex; flex-direction:column; align-items:center; gap:8px; border:0; background:transparent; color:var(--white); font-size:10px; font-weight:600; }
@@ -2111,9 +1682,7 @@ a {
     .ncx-top-avatar { border:0; }
     @media(max-width:600px) {
       .ncx-home-page { margin:0 -12px; width:calc(100% + 24px); }
-      .ncx-feed-heading,.ncx-community-strip,.ncx-composer-section,#ncxSocialFeed > .ncx-section-heading { margin-right:13px; margin-left:13px; }
-      .ncx-feed-heading { margin-top:0; }
-      .ncx-feed-heading h1 { font-size:27px; }
+      .ncx-story-strip,.ncx-composer-section,#ncxSocialFeed > .ncx-section-heading { margin-right:13px; margin-left:13px; }
       .ncx-stories { padding-left:13px; padding-right:13px; }
       .ncx-feed-post { margin:0 0 14px; border-right:0; border-left:0; border-radius:0; }
       .ncx-post-canvas { min-height:min(65vh,480px); min-height:min(65dvh,480px); }
@@ -2132,6 +1701,84 @@ a {
   `;
   document.head.appendChild(feedStyle);
 
+  const instagramStyle = document.createElement("style");
+  instagramStyle.textContent = `
+    body, #app { background:#000; }
+    .ncx-topbar { height:58px; display:grid; grid-template-columns:1fr auto 1fr; gap:0; padding:0 14px; border:0; }
+    .ncx-top-left,.ncx-top-right { gap:15px; }
+    .ncx-top-right { justify-content:flex-end; }
+    .ncx-main-logo { color:#fff; font-family:Georgia,serif; font-size:20px; font-style:italic; letter-spacing:-.7px; }
+    .ncx-ai-search-button { width:32px; height:32px; display:grid; place-items:center; border:0; padding:0; border-radius:50%; background:#050505; box-shadow:0 0 8px #177dff,0 0 18px #1468ff8a; }
+    .ncx-ai-search-button svg { width:29px; height:29px; }
+    .ncx-create-post-button { width:34px; height:34px; border:0; background:transparent; color:#fff; font-size:31px; font-weight:300; line-height:1; }
+    .ncx-notification-button { position:relative; width:36px; height:36px; padding:6px; }
+    .ncx-notification-button svg { width:24px; height:24px; fill:none; stroke:#fff; stroke-width:1.8; }
+    .ncx-notification-button i { position:absolute; top:4px; right:3px; width:8px; height:8px; border:1.5px solid #000; border-radius:50%; background:#ff3040; }
+    .ncx-main-area { max-width:100%; min-height:100vh; padding:58px 0 calc(64px + env(safe-area-inset-bottom)); }
+    #bottomNavigation { min-height:60px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:4px 8px calc(4px + env(safe-area-inset-bottom)); border-top:1px solid #202020; background:#000; backdrop-filter:none; }
+    .ncx-nav-button { min-height:48px; gap:0; border-radius:0; color:#f5f5f5; font-size:0; }
+    .ncx-nav-icon,.ncx-nav-profile { width:27px; height:27px; }
+    .ncx-nav-icon svg { width:25px; height:25px; }
+    .ncx-nav-button.active { color:#fff; background:transparent; }
+    .ncx-nav-button.active::after { display:none; }
+    .ncx-home-page { width:100%; max-width:none; margin:0 auto; }
+    .ncx-story-strip { margin:0 0 8px; padding:10px 0 8px; border-bottom:1px solid #1d1d1d; }
+    .ncx-stories { gap:15px; padding:2px 14px 8px; }
+    .ncx-story { flex-basis:68px; gap:5px; color:#eee; font-size:10px; font-weight:400; }
+    .ncx-story-avatar { position:relative; width:60px; height:60px; border:2px solid transparent; background:linear-gradient(#111,#111) padding-box,linear-gradient(35deg,#ffd776,#f43f5e,#a23bff,#ff9d35) border-box; box-shadow:none; }
+    .ncx-story-add { background:linear-gradient(#111,#111) padding-box,#555 border-box; color:#fff; }
+    .ncx-story-add::after { position:absolute; right:-2px; bottom:0; width:18px; height:18px; margin:0; border:2px solid #000; background:#1685ff; color:white; content:"+"; }
+    .ncx-story-live .ncx-story-avatar::before { position:absolute; top:-3px; right:-3px; width:9px; height:9px; border:2px solid #000; border-radius:50%; background:#ff3040; content:""; }
+    .ncx-story-live .ncx-story-avatar::after { position:absolute; right:50%; bottom:-3px; padding:2px 4px; transform:translateX(50%); border-radius:3px; background:#ff3040; color:#fff; content:"LIVE"; font:700 7px Arial,sans-serif; }
+    .ncx-composer-section { margin:0; padding:8px 14px; }
+    .ncx-composer { padding:12px 0; border:0; border-bottom:1px solid #1d1d1d; border-radius:0; background:transparent; }
+    .ncx-composer textarea { background:#101010; border-color:#222; }
+    .ncx-composer-media-input { width:100%; min-height:38px; margin-top:8px; padding:8px 10px; border:1px solid #252525; border-radius:8px; background:#101010; color:#f5f5f5; font-size:12px; }
+    .ncx-composer-media-fields { display:grid; gap:0; }
+    .ncx-verified-badge { display:inline-grid; width:13px; height:13px; place-items:center; margin-left:4px; border-radius:50%; background:#3797f0; color:#fff; font:700 9px Arial,sans-serif; vertical-align:1px; }
+    #ncxSocialFeed { width:100%; max-width:none; margin:0 auto; }
+    #ncxSocialFeed > .ncx-section-heading { display:none; }
+    .ncx-feed-post { margin:0; border:0; border-bottom:1px solid #1c1c1c; border-radius:0; background:#000; box-shadow:none; }
+    .ncx-post-header { gap:10px; padding:12px 14px; }
+    .ncx-post-header .ncx-user-circle { width:38px; height:38px; flex-basis:38px; border:2px solid transparent; background:linear-gradient(#111,#111) padding-box,linear-gradient(35deg,#ffd776,#f43f5e,#a23bff) border-box; color:#fff; }
+    .ncx-post-user strong,.ncx-post-author-button { font-size:13px; font-weight:700; }
+    .ncx-post-user small { color:#999; font-size:11px; }
+    .ncx-post-more { color:#fff; }
+    .ncx-post-canvas { min-height:unset; padding:0; overflow:visible; justify-content:center; background:#000; }
+    .ncx-post-canvas::before,.ncx-post-canvas::after { display:none; }
+    .ncx-post-community { display:none; }
+    .ncx-post-content { width:100%; max-width:none; padding:20px 16px; color:#f5f5f5; font-size:16px; font-weight:400; line-height:1.5; letter-spacing:0; text-shadow:none; }
+    .ncx-post-media { display:block; width:100%; max-height:72vh; object-fit:cover; background:#111; }
+    .ncx-post-audio-card { display:grid; grid-template-columns:94px 1fr; align-items:center; gap:14px; padding:16px; background:#101010; }
+    .ncx-post-audio-cover { width:94px; height:94px; object-fit:cover; background:linear-gradient(135deg,#402651,#1c4260); }
+    .ncx-post-audio-info { min-width:0; display:grid; gap:7px; }
+    .ncx-post-audio-info strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .ncx-post-audio-info small { color:#aaa; }
+    .ncx-post-audio-info audio { width:100%; height:34px; }
+    .ncx-post-stats { display:none; }
+    .ncx-post-actions { justify-content:flex-start; gap:15px; margin:0; padding:8px 14px 5px; border:0; }
+    .ncx-post-actions button,.ncx-post-action { min-height:32px; padding:2px; border:0; border-radius:0; background:transparent; color:#f5f5f5; font-size:13px; }
+    .ncx-post-actions button:hover,.ncx-post-actions button.liked,.ncx-post-action.active { background:transparent; color:#ff3040; }
+    .ncx-post-action-wrap { display:grid; justify-items:center; gap:2px; }
+    .ncx-post-action-count { color:#f5f5f5; font-size:10px; }
+    .ncx-post-save { margin-left:auto; }
+    .ncx-post-caption { padding:0 14px 12px; color:#eee; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+    .ncx-post-caption strong { margin-right:5px; color:#fff; }
+    .ncx-post-caption time { display:block; margin-top:5px; color:#777; font-size:10px; }
+    .ncx-post-comments-panel { margin:0 14px 12px; border:0; border-top:1px solid #202020; border-radius:0; background:#000; }
+    .ncx-post-comment-form input { background:#101010; border-color:#252525; }
+    .ncx-post-comment-form button { background:transparent; color:#3797f0; }
+    .ncx-profile-card,.ncx-settings-card { border:0; border-radius:0; background:#000; }
+    .ncx-profile-avatar { border-color:#3797f0; background:#181818; color:#fff; }
+    @media(max-width:600px) {
+      .ncx-main-area { padding:58px 0 calc(62px + env(safe-area-inset-bottom)); }
+      .ncx-home-page { margin:0; width:100%; }
+      .ncx-feed-post { margin:0; border-radius:0; }
+      .ncx-post-canvas { min-height:unset; }
+    }
+  `;
+  document.head.appendChild(instagramStyle);
+
   /* HISTÓRIAS */
 
   NCX.renderStories = function () {
@@ -2140,17 +1787,18 @@ a {
 
     host.replaceChildren();
     const stories = createElement("div", "ncx-stories");
+    const ownName = NCX.user && NCX.user.name || "A tua história";
     const items = [
-      { label: "A tua história", icon: "+", kind: "add" },
-      { label: "Vídeos", icon: "▶", page: "videos" },
-      { label: "Tecnologia", icon: "T", page: "social" },
-      { label: "Criadores", icon: "✦", page: "social" },
-      { label: "Angola", icon: "A", page: "social" },
-      { label: "Negócios", icon: "N", page: "social" }
+      { label: "A tua história", icon: ownName.charAt(0).toUpperCase(), kind: "add" },
+      { label: "ana.manuel", icon: "A", page: "profile" },
+      { label: "carlos.a", icon: "C", page: "profile", live: true },
+      { label: "luanda.life", icon: "L", page: "profile" },
+      { label: "mario.n", icon: "M", page: "profile" },
+      { label: "angola.vibes", icon: "V", page: "profile" }
     ];
 
     items.forEach(function (item) {
-      const story = createElement("button", "ncx-story");
+      const story = createElement("button", "ncx-story" + (item.live ? " ncx-story-live" : ""));
       story.type = "button";
       story.setAttribute("aria-label", item.label);
       const avatar = createElement(
@@ -2161,6 +1809,11 @@ a {
       story.append(avatar, createElement("span", "", item.label));
       story.addEventListener("click", function () {
         if (item.kind === "add") {
+          const composerArea = $("ncxPostComposerArea");
+          if (composerArea) {
+            composerArea.hidden = false;
+            NCX.$("ncxCreatePostButton").setAttribute("aria-expanded", "true");
+          }
           const composer = $("ncxNewPost");
           if (composer) {
             composer.focus();
@@ -2168,6 +1821,7 @@ a {
           }
           return;
         }
+        NCX.viewedProfileName = item.label;
         NCX.navigate(item.page);
       });
       stories.appendChild(story);
@@ -2197,9 +1851,46 @@ a {
 
     const textarea = createElement("textarea");
     textarea.id = "ncxNewPost";
-    textarea.placeholder = "O que estás a pensar?";
+    textarea.placeholder = "Escreve uma legenda...";
 
     top.append(avatar, textarea);
+
+    const type = createElement("select", "ncx-composer-media-input");
+    type.setAttribute("aria-label", "Tipo de publicação");
+    [["text", "Texto"], ["image", "Fotografia"], ["video", "Vídeo"], ["music", "Música"]]
+      .forEach(function (option) {
+        const element = createElement("option", "", option[1]);
+        element.value = option[0];
+        type.appendChild(element);
+      });
+    const mediaFields = createElement("div", "ncx-composer-media-fields");
+    const mediaUrl = createElement("input", "ncx-composer-media-input");
+    mediaUrl.type = "url";
+    mediaUrl.placeholder = "Ligação pública para a fotografia, vídeo ou faixa";
+    mediaUrl.setAttribute("aria-label", "Ligação do conteúdo multimédia");
+    const coverUrl = createElement("input", "ncx-composer-media-input");
+    coverUrl.type = "url";
+    coverUrl.placeholder = "Ligação da capa da faixa";
+    coverUrl.setAttribute("aria-label", "Ligação da capa");
+    const trackTitle = createElement("input", "ncx-composer-media-input");
+    trackTitle.placeholder = "Nome da faixa";
+    trackTitle.setAttribute("aria-label", "Nome da faixa");
+    const artist = createElement("input", "ncx-composer-media-input");
+    artist.placeholder = "Artista";
+    artist.setAttribute("aria-label", "Artista");
+    mediaFields.append(mediaUrl, coverUrl, trackTitle, artist);
+    const updateMediaFields = function () {
+      const needsMedia = type.value !== "text";
+      mediaFields.hidden = !needsMedia;
+      coverUrl.hidden = type.value !== "music";
+      trackTitle.hidden = type.value !== "music";
+      artist.hidden = type.value !== "music";
+      mediaUrl.placeholder = type.value === "music"
+        ? "Ligação pública do áudio"
+        : "Ligação pública para a fotografia ou vídeo";
+    };
+    type.addEventListener("change", updateMediaFields);
+    updateMediaFields();
 
     const actions = createElement("div", "ncx-composer-actions");
     const publish = createElement(
@@ -2212,9 +1903,14 @@ a {
 
     publish.addEventListener("click", function () {
       const content = textarea.value.trim();
+      const attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
 
-      if (!content) {
-        NCX.toast("Escreve alguma coisa antes de publicar.");
+      if (!content && !attachment) {
+        NCX.toast("Escreve uma legenda ou adiciona um conteúdo multimédia.");
+        return;
+      }
+      if (type.value !== "text" && !attachment) {
+        NCX.toast("Indica uma ligação pública válida para o conteúdo.");
         return;
       }
 
@@ -2224,6 +1920,11 @@ a {
         id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         author: NCX.user ? NCX.user.name : "Utilizador",
         content: content,
+        type: type.value,
+        mediaUrl: attachment,
+        coverUrl: NCX.safeMediaUrl(coverUrl.value),
+        trackTitle: trackTitle.value.trim(),
+        artist: artist.value.trim(),
         createdAt: Date.now(),
         likes: 0,
         comments: 0,
@@ -2232,13 +1933,21 @@ a {
 
       savePosts(posts);
       textarea.value = "";
+      mediaUrl.value = "";
+      coverUrl.value = "";
+      trackTitle.value = "";
+      artist.value = "";
+      type.value = "text";
+      updateMediaFields();
+      host.hidden = true;
+      NCX.$("ncxCreatePostButton").setAttribute("aria-expanded", "false");
 
       NCX.renderFeed();
       NCX.toast("Publicação criada com sucesso!", "success");
     });
 
     actions.append(publish);
-    composer.append(top, actions);
+    composer.append(top, type, mediaFields, actions);
     host.appendChild(composer);
   };
 
@@ -2271,10 +1980,11 @@ a {
       const article = createElement("article", "ncx-feed-post");
       const header = createElement("div", "ncx-post-header");
       const avatar = createElement(
-        "div",
+        "button",
         "ncx-user-circle",
         String(post.author || "N").charAt(0).toUpperCase()
       );
+      avatar.type = "button";
       const user = createElement("div", "ncx-post-user");
       const author = createElement("button", "ncx-post-author-button", post.author || "Utilizador");
       author.type = "button";
@@ -2282,12 +1992,33 @@ a {
         NCX.viewedProfileName = post.author || "Utilizador";
         NCX.navigate("profile");
       });
+      const verified = createElement("span", "ncx-verified-badge", "✓");
+      verified.setAttribute("aria-label", "Conta verificada");
+      author.appendChild(verified);
+      const presentation = NCX.readPostContent(post);
       const date = createElement(
         "small",
         "",
         formatDate(post.createdAt || Date.now())
       );
-      user.append(author, date);
+      if (presentation.type === "music") {
+        user.append(author, createElement(
+          "small",
+          "ncx-post-subtitle",
+          "♫ " + (presentation.trackTitle || presentation.caption || "Faixa") +
+            (presentation.artist ? " · " + presentation.artist : "")
+        ));
+      } else if (presentation.type === "video") {
+        user.append(author, createElement("small", "ncx-post-subtitle", "♫ Áudio original"));
+      } else {
+        user.appendChild(author);
+      }
+      user.appendChild(date);
+      avatar.setAttribute("aria-label", "Abrir perfil de " + (post.author || "Utilizador"));
+      avatar.addEventListener("click", function () {
+        NCX.viewedProfileName = post.author || "Utilizador";
+        NCX.navigate("profile");
+      });
       header.append(avatar, user);
       const follow = createElement("button", "ncx-post-follow", "Seguir");
       follow.type = "button";
@@ -2305,22 +2036,64 @@ a {
       header.append(follow, more);
 
       const media = createElement("div", "ncx-post-canvas");
-      media.appendChild(createElement("span", "ncx-post-community", "Nambalo · Comunidade"));
-      media.appendChild(createElement("p", "ncx-post-content", post.content || ""));
-      const stats = createElement("div", "ncx-post-stats");
-      const likes = createElement("span", "", (post.likes || 0) + " gostos");
-      const comments = createElement("span", "", (post.comments || 0) + " comentários");
-      stats.append(likes, comments);
+      const mediaType = presentation.type;
+      const mediaUrl = NCX.safeMediaUrl(presentation.mediaUrl);
+      if (mediaType === "image" && mediaUrl) {
+        const image = createElement("img", "ncx-post-media");
+        image.src = mediaUrl;
+        image.alt = presentation.caption || "Fotografia publicada";
+        media.appendChild(image);
+      } else if (mediaType === "video" && mediaUrl) {
+        const video = createElement("video", "ncx-post-media");
+        video.src = mediaUrl;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.controls = true;
+        media.appendChild(video);
+      } else if (mediaType === "music" && mediaUrl) {
+        const track = createElement("div", "ncx-post-audio-card");
+        const cover = createElement("img", "ncx-post-audio-cover");
+        cover.src = NCX.safeMediaUrl(presentation.coverUrl);
+        cover.alt = "Capa de " + (presentation.trackTitle || "faixa");
+        const info = createElement("div", "ncx-post-audio-info");
+        info.append(
+          createElement("strong", "", presentation.trackTitle || presentation.caption || "Faixa"),
+          createElement("small", "", presentation.artist || "Artista")
+        );
+        const player = createElement("audio");
+        player.controls = true;
+        player.src = mediaUrl;
+        info.appendChild(player);
+        track.append(cover, info);
+        media.appendChild(track);
+      } else {
+        media.appendChild(createElement("p", "ncx-post-content", presentation.caption));
+      }
       const actions = createElement("div", "ncx-post-actions");
-      const like = createElement(
-        "button",
-        post.liked ? "liked" : "",
-        post.liked ? "♥ Gostaste" : "♡ Gostar"
-      );
-      const comment = createElement("button", "", "◯ Comentar");
-      const share = createElement("button", "", "➤ Partilhar");
-      const save = createElement("button", "ncx-post-save", "▱");
-      like.type = comment.type = share.type = save.type = "button";
+      const likeWrap = createElement("div", "ncx-post-action-wrap");
+      const like = createElement("button", "ncx-post-action" + (post.liked ? " active" : ""), post.liked ? "♥" : "♡");
+      like.setAttribute("aria-label", "Gostar");
+      const likeValue = createElement("span", "ncx-post-action-count", String(post.likes || 0));
+      likeWrap.append(like, likeValue);
+      const commentWrap = createElement("div", "ncx-post-action-wrap");
+      const comment = createElement("button", "ncx-post-action", "○");
+      comment.setAttribute("aria-label", "Comentar");
+      const commentValue = createElement("span", "ncx-post-action-count", String(post.comments || 0));
+      commentWrap.append(comment, commentValue);
+      const repostWrap = createElement("div", "ncx-post-action-wrap");
+      const repost = createElement("button", "ncx-post-action", "⟳");
+      repost.setAttribute("aria-label", "Republicar");
+      const repostValue = createElement("span", "ncx-post-action-count", String(NCX.getPostMetric(post.id, "reposts")));
+      repostWrap.append(repost, repostValue);
+      const shareWrap = createElement("div", "ncx-post-action-wrap");
+      const share = createElement("button", "ncx-post-action", "➤");
+      share.setAttribute("aria-label", "Partilhar");
+      const shareValue = createElement("span", "ncx-post-action-count", String(NCX.getPostMetric(post.id, "shares")));
+      shareWrap.append(share, shareValue);
+      const save = createElement("button", "ncx-post-action ncx-post-save", "▱");
+      like.type = comment.type = repost.type = share.type = save.type = "button";
       save.setAttribute("aria-label", "Guardar publicação");
       const savedPosts = NCX.storage.get("saved_posts", []);
       if (savedPosts.includes(post.id)) {
@@ -2340,9 +2113,15 @@ a {
           0,
           (target.likes || 0) + (target.liked ? 1 : -1)
         );
+        likeValue.textContent = String(target.likes);
 
         savePosts(current);
-        NCX.renderFeed();
+        like.classList.toggle("active", target.liked);
+        like.textContent = target.liked ? "♥" : "♡";
+      });
+      repost.addEventListener("click", function () {
+        repostValue.textContent = String(NCX.bumpPostMetric(post.id, "reposts"));
+        NCX.toast("Publicação republicada.", "success");
       });
       const panel = createElement("section", "ncx-post-comments-panel");
       panel.hidden = true;
@@ -2396,13 +2175,14 @@ a {
       share.addEventListener("click", async function () {
         try {
           if (navigator.share) {
-            await navigator.share({ title: "NambaloChat", text: post.content });
+            await navigator.share({ title: "NambaloChat", text: presentation.caption });
           } else if (navigator.clipboard) {
-            await navigator.clipboard.writeText(post.content || "NambaloChat");
+            await navigator.clipboard.writeText(presentation.caption || "NambaloChat");
             NCX.toast("Publicação copiada para partilhar.", "success");
           } else {
             NCX.toast("A partilha não está disponível neste navegador.");
           }
+          shareValue.textContent = String(NCX.bumpPostMetric(post.id, "shares"));
         } catch (error) {
           if (error.name !== "AbortError") {
             NCX.toast("Não foi possível partilhar a publicação.", "error");
@@ -2423,8 +2203,12 @@ a {
         save.classList.toggle("liked", index < 0);
         save.textContent = index < 0 ? "▣" : "▱";
       });
-      actions.append(like, comment, share, save);
-      article.append(header, media, stats, actions, panel);
+      const caption = createElement("div", "ncx-post-caption");
+      caption.append(createElement("strong", "", post.author || "Utilizador"));
+      caption.appendChild(document.createTextNode(presentation.caption));
+      caption.appendChild(createElement("time", "", formatDate(post.createdAt || Date.now())));
+      actions.append(likeWrap, commentWrap, repostWrap, shareWrap, save);
+      article.append(header, media, actions, caption, panel);
       host.appendChild(article);
     });
   };
@@ -2583,7 +2367,11 @@ a {
     const grid = createElement("div", "ncx-profile-grid");
     if (ownPosts.length) {
       ownPosts.forEach(function (post) {
-        grid.appendChild(createElement("div", "ncx-profile-tile", post.content));
+        grid.appendChild(createElement(
+          "div",
+          "ncx-profile-tile",
+          NCX.readPostContent(post).caption || "Publicação multimédia"
+        ));
       });
     } else {
       grid.appendChild(createElement("p", "ncx-muted", "As tuas publicações aparecerão aqui."));
@@ -2704,28 +2492,85 @@ window.addEventListener("load", function () {
       NCX.user && NCX.user.name ? NCX.user.name.charAt(0).toUpperCase() : "N");
     const area = el("textarea");
     area.id = "ncxNewPost";
-    area.placeholder = "O que estás a pensar?";
+    area.placeholder = "Escreve uma legenda...";
     top.append(avatar, area);
+
+    const type = el("select", "ncx-composer-media-input");
+    type.setAttribute("aria-label", "Tipo de publicação");
+    [["text", "Texto"], ["image", "Fotografia"], ["video", "Vídeo"], ["music", "Música"]]
+      .forEach(function (option) {
+        const element = el("option", "", option[1]);
+        element.value = option[0];
+        type.appendChild(element);
+      });
+    const mediaFields = el("div", "ncx-composer-media-fields");
+    const mediaUrl = el("input", "ncx-composer-media-input");
+    mediaUrl.type = "url";
+    mediaUrl.placeholder = "Ligação pública para a fotografia, vídeo ou faixa";
+    mediaUrl.setAttribute("aria-label", "Ligação do conteúdo multimédia");
+    const coverUrl = el("input", "ncx-composer-media-input");
+    coverUrl.type = "url";
+    coverUrl.placeholder = "Ligação da capa da faixa";
+    coverUrl.setAttribute("aria-label", "Ligação da capa");
+    const trackTitle = el("input", "ncx-composer-media-input");
+    trackTitle.placeholder = "Nome da faixa";
+    trackTitle.setAttribute("aria-label", "Nome da faixa");
+    const artist = el("input", "ncx-composer-media-input");
+    artist.placeholder = "Artista";
+    artist.setAttribute("aria-label", "Artista");
+    mediaFields.append(mediaUrl, coverUrl, trackTitle, artist);
+    const updateMediaFields = function () {
+      const needsMedia = type.value !== "text";
+      mediaFields.hidden = !needsMedia;
+      coverUrl.hidden = type.value !== "music";
+      trackTitle.hidden = type.value !== "music";
+      artist.hidden = type.value !== "music";
+      mediaUrl.placeholder = type.value === "music"
+        ? "Ligação pública do áudio"
+        : "Ligação pública para a fotografia ou vídeo";
+    };
+    type.addEventListener("change", updateMediaFields);
+    updateMediaFields();
 
     const actions = el("div", "ncx-composer-actions");
     const publish = el("button", "ncx-publish-button", "Publicar");
     publish.type = "button";
     publish.addEventListener("click", async function () {
       const content = area.value.trim();
-      if (!content) { NCX.toast("Escreve alguma coisa antes de publicar."); return; }
+      const attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
+      if (!content && !attachment) { NCX.toast("Escreve uma legenda ou adiciona um conteúdo multimédia."); return; }
+      if (type.value !== "text" && !attachment) { NCX.toast("Indica uma ligação pública válida para o conteúdo."); return; }
       if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
       publish.disabled = true;
       const { error } = await sb.from("posts")
-        .insert({ author_id: NCX.user.id, content: content });
+        .insert({
+          author_id: NCX.user.id,
+          content: type.value === "text" ? content : NCX.encodePostContent({
+            type: type.value,
+            caption: content,
+            mediaUrl: attachment,
+            coverUrl: NCX.safeMediaUrl(coverUrl.value),
+            trackTitle: trackTitle.value.trim(),
+            artist: artist.value.trim()
+          })
+        });
       publish.disabled = false;
       if (error) { NCX.toast(error.message); return; }
       area.value = "";
+      mediaUrl.value = "";
+      coverUrl.value = "";
+      trackTitle.value = "";
+      artist.value = "";
+      type.value = "text";
+      updateMediaFields();
+      host.hidden = true;
+      NCX.$("ncxCreatePostButton").setAttribute("aria-expanded", "false");
       NCX.toast("Publicação criada com sucesso!", "success");
       NCX.renderFeed();
     });
 
     actions.append(publish);
-    box.append(top, actions);
+    box.append(top, type, mediaFields, actions);
     host.appendChild(box);
   };
 
@@ -2736,7 +2581,7 @@ window.addEventListener("load", function () {
       .forEach(function (item) { item.remove(); });
 
     const { data, error } = await sb.from("posts")
-      .select("id, content, created_at, author_id, profiles(name)")
+      .select("*, profiles(name)")
       .order("created_at", { ascending: false })
       .limit(50);
 
@@ -2754,7 +2599,13 @@ window.addEventListener("load", function () {
         ? post.profiles.name : "Utilizador";
       const card = el("article", "ncx-feed-post");
       const head = el("div", "ncx-post-header");
-      const avatar = el("div", "ncx-user-circle", name.charAt(0).toUpperCase());
+      const avatar = el("button", "ncx-user-circle", name.charAt(0).toUpperCase());
+      avatar.type = "button";
+      avatar.setAttribute("aria-label", "Abrir perfil de " + name);
+      avatar.addEventListener("click", function () {
+        NCX.viewedProfileName = name;
+        NCX.navigate("profile");
+      });
       const user = el("div", "ncx-post-user");
       const author = el("button", "ncx-post-author-button", name);
       author.type = "button";
@@ -2762,7 +2613,23 @@ window.addEventListener("load", function () {
         NCX.viewedProfileName = name;
         NCX.navigate("profile");
       });
-      user.append(author, el("small", "", new Intl.DateTimeFormat("pt-AO", {
+      const verified = el("span", "ncx-verified-badge", "✓");
+      verified.setAttribute("aria-label", "Conta verificada");
+      author.appendChild(verified);
+      const presentation = NCX.readPostContent(post);
+      if (presentation.type === "music") {
+        user.append(author, el(
+          "small",
+          "ncx-post-subtitle",
+          "♫ " + (presentation.trackTitle || presentation.caption || "Faixa") +
+            (presentation.artist ? " · " + presentation.artist : "")
+        ));
+      } else if (presentation.type === "video") {
+        user.append(author, el("small", "ncx-post-subtitle", "♫ Áudio original"));
+      } else {
+        user.appendChild(author);
+      }
+      user.append(el("small", "", new Intl.DateTimeFormat("pt-AO", {
           day: "2-digit", month: "short",
           hour: "2-digit", minute: "2-digit"
         }).format(new Date(post.created_at))));
@@ -2799,13 +2666,41 @@ window.addEventListener("load", function () {
       head.append(follow, more);
 
       const media = el("div", "ncx-post-canvas");
-      media.appendChild(el("span", "ncx-post-community", "Nambalo · Comunidade"));
-      media.appendChild(el("p", "ncx-post-content", post.content || ""));
-      const stats = el("div", "ncx-post-stats");
-      const likeCount = el("span", "", "0 gostos");
-      const commentCount = el("span", "", "0 comentários");
-      stats.append(likeCount, commentCount);
-
+      const mediaType = presentation.type;
+      const mediaUrl = NCX.safeMediaUrl(presentation.mediaUrl);
+      if (mediaType === "image" && mediaUrl) {
+        const image = el("img", "ncx-post-media");
+        image.src = mediaUrl;
+        image.alt = presentation.caption || "Fotografia publicada";
+        media.appendChild(image);
+      } else if (mediaType === "video" && mediaUrl) {
+        const video = el("video", "ncx-post-media");
+        video.src = mediaUrl;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.controls = true;
+        media.appendChild(video);
+      } else if (mediaType === "music" && mediaUrl) {
+        const track = el("div", "ncx-post-audio-card");
+        const cover = el("img", "ncx-post-audio-cover");
+        cover.src = NCX.safeMediaUrl(presentation.coverUrl);
+        cover.alt = "Capa de " + (presentation.trackTitle || "faixa");
+        const info = el("div", "ncx-post-audio-info");
+        info.append(
+          el("strong", "", presentation.trackTitle || presentation.caption || "Faixa"),
+          el("small", "", presentation.artist || "Artista")
+        );
+        const player = el("audio");
+        player.controls = true;
+        player.src = mediaUrl;
+        info.appendChild(player);
+        track.append(cover, info);
+        media.appendChild(track);
+      } else {
+        media.appendChild(el("p", "ncx-post-content", presentation.caption));
+      }
       const countLikes = sb.from("likes").select("*", { count: "exact", head: true })
         .eq("post_id", post.id);
       const countComments = sb.from("comments").select("*", { count: "exact", head: true })
@@ -2813,16 +2708,33 @@ window.addEventListener("load", function () {
       Promise.all([countLikes, countComments]).then(function (results) {
         if (results[0].error) NCX.toast(results[0].error.message, "error");
         if (results[1].error) NCX.toast(results[1].error.message, "error");
-        likeCount.textContent = (results[0].count || 0) + " gostos";
-        commentCount.textContent = (results[1].count || 0) + " comentários";
+        likeValue.textContent = String(results[0].count || 0);
+        commentValue.textContent = String(results[1].count || 0);
       });
 
       const actions = el("div", "ncx-post-actions");
-      const likeBtn = el("button", "", "♡ Gostar");
-      const commentBtn = el("button", "", "◯ Comentar");
-      const shareBtn = el("button", "", "➤ Partilhar");
-      const saveBtn = el("button", "ncx-post-save", "▱");
-      likeBtn.type = commentBtn.type = shareBtn.type = saveBtn.type = "button";
+      const likeWrap = el("div", "ncx-post-action-wrap");
+      const likeBtn = el("button", "ncx-post-action", "♡");
+      likeBtn.setAttribute("aria-label", "Gostar");
+      const likeValue = el("span", "ncx-post-action-count", "0");
+      likeWrap.append(likeBtn, likeValue);
+      const commentWrap = el("div", "ncx-post-action-wrap");
+      const commentBtn = el("button", "ncx-post-action", "○");
+      commentBtn.setAttribute("aria-label", "Comentar");
+      const commentValue = el("span", "ncx-post-action-count", "0");
+      commentWrap.append(commentBtn, commentValue);
+      const repostWrap = el("div", "ncx-post-action-wrap");
+      const repostBtn = el("button", "ncx-post-action", "⟳");
+      repostBtn.setAttribute("aria-label", "Republicar");
+      const repostValue = el("span", "ncx-post-action-count", String(NCX.getPostMetric(post.id, "reposts")));
+      repostWrap.append(repostBtn, repostValue);
+      const shareWrap = el("div", "ncx-post-action-wrap");
+      const shareBtn = el("button", "ncx-post-action", "➤");
+      shareBtn.setAttribute("aria-label", "Partilhar");
+      const shareValue = el("span", "ncx-post-action-count", String(NCX.getPostMetric(post.id, "shares")));
+      shareWrap.append(shareBtn, shareValue);
+      const saveBtn = el("button", "ncx-post-action ncx-post-save", "▱");
+      likeBtn.type = commentBtn.type = repostBtn.type = shareBtn.type = saveBtn.type = "button";
       saveBtn.setAttribute("aria-label", "Guardar publicação");
       const saved = NCX.storage.get("saved_posts", []);
       if (saved.includes(post.id)) {
@@ -2836,7 +2748,7 @@ window.addEventListener("load", function () {
           .then(function (result) {
             if (result.error) { NCX.toast(result.error.message, "error"); return; }
             isLiked = Boolean(result.data && result.data.length);
-            likeBtn.textContent = isLiked ? "♥ Gostaste" : "♡ Gostar";
+            likeBtn.textContent = isLiked ? "♥" : "♡";
             likeBtn.classList.toggle("liked", isLiked);
           });
       }
@@ -2850,7 +2762,12 @@ window.addEventListener("load", function () {
           ? await sb.from("likes").delete().eq("post_id", post.id).eq("user_id", NCX.user.id)
           : await sb.from("likes").insert({ post_id: post.id, user_id: NCX.user.id });
         if (result.error) { NCX.toast(result.error.message, "error"); return; }
+        likeValue.textContent = String(Math.max(0, Number(likeValue.textContent) + (alreadyLiked ? -1 : 1)));
         NCX.renderFeed();
+      });
+      repostBtn.addEventListener("click", function () {
+        repostValue.textContent = String(NCX.bumpPostMetric(post.id, "reposts"));
+        NCX.toast("Publicação republicada.", "success");
       });
 
       const panel = el("section", "ncx-post-comments-panel");
@@ -2891,11 +2808,12 @@ window.addEventListener("load", function () {
       });
       shareBtn.addEventListener("click", async function () {
         try {
-          if (navigator.share) await navigator.share({ title: "NambaloChat", text: post.content });
+          if (navigator.share) await navigator.share({ title: "NambaloChat", text: presentation.caption });
           else if (navigator.clipboard) {
-            await navigator.clipboard.writeText(post.content || "NambaloChat");
+            await navigator.clipboard.writeText(presentation.caption || "NambaloChat");
             NCX.toast("Publicação copiada para partilhar.", "success");
           } else NCX.toast("A partilha não está disponível neste navegador.");
+          shareValue.textContent = String(NCX.bumpPostMetric(post.id, "shares"));
         } catch (error) {
           if (error.name !== "AbortError") NCX.toast("Não foi possível partilhar a publicação.", "error");
         }
@@ -2909,8 +2827,14 @@ window.addEventListener("load", function () {
         NCX.toast(index >= 0 ? "Publicação removida dos guardados." : "Publicação guardada.");
         NCX.renderFeed();
       });
-      actions.append(likeBtn, commentBtn, shareBtn, saveBtn);
-      card.append(head, media, stats, actions, panel);
+      const caption = el("div", "ncx-post-caption");
+      caption.append(el("strong", "", name));
+      caption.appendChild(document.createTextNode(presentation.caption));
+      caption.appendChild(el("time", "", new Intl.DateTimeFormat("pt-AO", {
+        day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+      }).format(new Date(post.created_at))));
+      actions.append(likeWrap, commentWrap, repostWrap, shareWrap, saveBtn);
+      card.append(head, media, actions, caption, panel);
       host.appendChild(card);
     });
   };
@@ -4875,537 +4799,6 @@ window.addEventListener("load", function () {
 })();
 </script>
 
-<!-- A PARTE 7 CONTINUA AQUI -->
-<!-- =========================================
-     NAMBALOCHAT — PARTE 7 DE 15
-     SOCIAL / COMUNIDADES / GRUPOS
-========================================= -->
-
-<script>
-(function () {
-  "use strict";
-
-  const NCX = window.NCX;
-  if (!NCX) return;
-
-  NCX.communities = NCX.storage.get("communities", [
-    {
-      id: "g001",
-      name: "Tecnologia Angola",
-      category: "Tecnologia",
-      emoji: "💻",
-      description: "Novidades, dicas e conversas sobre tecnologia.",
-      members: 1250,
-      joined: false
-    },
-    {
-      id: "g002",
-      name: "Empreendedores Angolanos",
-      category: "Negócios",
-      emoji: "🚀",
-      description: "Espaço para empreendedores partilharem ideias.",
-      members: 890,
-      joined: false
-    },
-    {
-      id: "g003",
-      name: "Moda e Estilo",
-      category: "Moda",
-      emoji: "👗",
-      description: "Tendências, moda e inspiração.",
-      members: 670,
-      joined: false
-    },
-    {
-      id: "g004",
-      name: "Estudantes Unidos",
-      category: "Educação",
-      emoji: "📚",
-      description: "Aprendizagem, estudos e partilha de conhecimento.",
-      members: 540,
-      joined: false
-    }
-  ]);
-
-  NCX.communityPosts = NCX.storage.get("community_posts", []);
-  NCX.activeCommunityId = null;
-
-  NCX.saveCommunities = function () {
-    NCX.storage.set("communities", NCX.communities);
-    NCX.storage.set("community_posts", NCX.communityPosts);
-  };
-
-  /* ESTILOS */
-  const style = document.createElement("style");
-
-  style.textContent = `
-    .ncx-social-page {
-      padding: 14px;
-      color: #f4f7fa;
-    }
-
-    .ncx-social-heading {
-      font-size: 23px;
-      font-weight: 850;
-      margin-bottom: 5px;
-    }
-
-    .ncx-social-subtitle {
-      color: #9aaaba;
-      font-size: 12px;
-      margin-bottom: 18px;
-    }
-
-    .ncx-community-search {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px;
-      border-radius: 13px;
-      background: #101d2a;
-      border: 1px solid #304457;
-      color: white;
-      margin-bottom: 15px;
-      outline: none;
-    }
-
-    .ncx-community-card {
-      padding: 14px;
-      background: #111e2b;
-      border: 1px solid #293b4e;
-      border-radius: 16px;
-      margin-bottom: 12px;
-    }
-
-    .ncx-community-top {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .ncx-community-icon {
-      width: 53px;
-      height: 53px;
-      border-radius: 15px;
-      background: #1b3945;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-
-    .ncx-community-name {
-      font-size: 14px;
-      font-weight: 850;
-    }
-
-    .ncx-community-category {
-      color: #00d69a;
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    .ncx-community-description {
-      color: #a7b4c1;
-      font-size: 12px;
-      line-height: 1.5;
-      margin: 12px 0;
-    }
-
-    .ncx-community-members {
-      color: #9aaaba;
-      font-size: 11px;
-      margin-bottom: 10px;
-    }
-
-    .ncx-community-button {
-      border: none;
-      border-radius: 11px;
-      padding: 11px 15px;
-      background: #00a878;
-      color: white;
-      font-weight: 800;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .ncx-community-button.joined {
-      background: #20394b;
-      border: 1px solid #345168;
-    }
-
-    .ncx-social-section {
-      font-size: 17px;
-      font-weight: 850;
-      margin: 22px 0 12px;
-    }
-
-    .ncx-community-post {
-      background: #111e2b;
-      border: 1px solid #293b4e;
-      border-radius: 15px;
-      padding: 13px;
-      margin-bottom: 11px;
-    }
-
-    .ncx-community-post-name {
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .ncx-community-post-text {
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 12px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .ncx-community-post-meta {
-      color: #9aaaba;
-      font-size: 10px;
-    }
-
-    .ncx-community-composer {
-      width: 100%;
-      box-sizing: border-box;
-      min-height: 90px;
-      resize: vertical;
-      padding: 12px;
-      background: #101d2a;
-      border: 1px solid #304457;
-      color: white;
-      border-radius: 13px;
-      outline: none;
-      margin-bottom: 8px;
-    }
-
-    .ncx-social-back {
-      background: #1d3447;
-      color: white;
-      border: 1px solid #30485e;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 15px;
-      cursor: pointer;
-    }
-
-    .ncx-social-empty {
-      text-align: center;
-      color: #9aaaba;
-      padding: 25px 10px;
-      font-size: 12px;
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  /* BOTÃO DE PARTICIPAÇÃO */
-  NCX.toggleCommunity = function (communityId) {
-    const community = NCX.communities.find(function (item) {
-      return item.id === communityId;
-    });
-
-    if (!community) return;
-
-    community.joined = !community.joined;
-
-    community.members = Math.max(
-      0,
-      community.members + (community.joined ? 1 : -1)
-    );
-
-    NCX.saveCommunities();
-    NCX.renderSocial();
-
-    NCX.toast(
-      community.joined
-        ? "Entraste na comunidade!"
-        : "Saíste da comunidade."
-    );
-  };
-
-  /* PUBLICAR NA COMUNIDADE */
-  NCX.createCommunityPost = function (communityId, content) {
-    const text = String(content || "").trim();
-
-    if (!text) {
-      NCX.toast("Escreve alguma coisa antes de publicar.");
-      return;
-    }
-
-    if (text.length > 2000) {
-      NCX.toast("A publicação é demasiado longa.");
-      return;
-    }
-
-    const community = NCX.communities.find(function (item) {
-      return item.id === communityId;
-    });
-
-    if (!community || !community.joined) {
-      NCX.toast("Tens de participar na comunidade primeiro.");
-      return;
-    }
-
-    NCX.communityPosts.push({
-      id: "cp_" + Date.now(),
-      communityId: communityId,
-      author: NCX.user && NCX.user.name
-        ? NCX.user.name
-        : "Utilizador Nambalo",
-      content: text,
-      date: new Date().toLocaleString("pt-AO")
-    });
-
-    NCX.saveCommunities();
-    NCX.renderCommunityDetails(communityId);
-
-    NCX.toast("Publicação criada!");
-  };
-
-  /* DETALHES DE UMA COMUNIDADE */
-  NCX.renderCommunityDetails = function (communityId) {
-    const host = document.getElementById("socialPage");
-    if (!host) return;
-
-    const community = NCX.communities.find(function (item) {
-      return item.id === communityId;
-    });
-
-    if (!community) return;
-
-    NCX.activeCommunityId = communityId;
-    host.replaceChildren();
-
-    const container = document.createElement("div");
-    container.className = "ncx-social-page";
-
-    const back = document.createElement("button");
-    back.className = "ncx-social-back";
-    back.textContent = "← Voltar às comunidades";
-
-    back.addEventListener("click", function () {
-      NCX.activeCommunityId = null;
-      NCX.renderSocial();
-    });
-
-    const heading = document.createElement("div");
-    heading.className = "ncx-social-heading";
-    heading.textContent = community.emoji + " " + community.name;
-
-    const description = document.createElement("div");
-    description.className = "ncx-social-subtitle";
-    description.textContent = community.description;
-
-    const composer = document.createElement("textarea");
-    composer.className = "ncx-community-composer";
-    composer.placeholder = "Partilha uma ideia com a comunidade...";
-
-    const publish = document.createElement("button");
-    publish.className = "ncx-community-button";
-    publish.textContent = "Publicar na comunidade";
-
-    publish.addEventListener("click", function () {
-      NCX.createCommunityPost(communityId, composer.value);
-    });
-
-    const postsTitle = document.createElement("div");
-    postsTitle.className = "ncx-social-section";
-    postsTitle.textContent = "Publicações da comunidade";
-
-    container.append(
-      back,
-      heading,
-      description
-    );
-
-    if (community.joined) {
-      container.append(composer, publish);
-    } else {
-      const notice = document.createElement("div");
-      notice.className = "ncx-social-empty";
-      notice.textContent =
-        "Participa nesta comunidade para poderes publicar.";
-
-      container.appendChild(notice);
-    }
-
-    container.appendChild(postsTitle);
-
-    const posts = NCX.communityPosts.filter(function (post) {
-      return post.communityId === communityId;
-    }).slice().reverse();
-
-    if (!posts.length) {
-      const empty = document.createElement("div");
-      empty.className = "ncx-social-empty";
-      empty.textContent = "Ainda não existem publicações.";
-      container.appendChild(empty);
-    }
-
-    posts.forEach(function (post) {
-      const card = document.createElement("div");
-      card.className = "ncx-community-post";
-
-      const author = document.createElement("div");
-      author.className = "ncx-community-post-name";
-      author.textContent = post.author;
-
-      const content = document.createElement("div");
-      content.className = "ncx-community-post-text";
-      content.textContent = post.content;
-
-      const date = document.createElement("div");
-      date.className = "ncx-community-post-meta";
-      date.textContent = post.date;
-
-      card.append(author, content, date);
-      container.appendChild(card);
-    });
-
-    host.appendChild(container);
-  };
-
-  /* LISTA DE COMUNIDADES */
-  NCX.renderSocial = function (searchText) {
-    const host = document.getElementById("socialPage");
-    if (!host) return;
-
-    if (NCX.activeCommunityId) {
-      NCX.renderCommunityDetails(NCX.activeCommunityId);
-      return;
-    }
-
-    host.replaceChildren();
-
-    const container = document.createElement("div");
-    container.className = "ncx-social-page";
-
-    const heading = document.createElement("div");
-    heading.className = "ncx-social-heading";
-    heading.textContent = "Social e Comunidades";
-
-    const subtitle = document.createElement("div");
-    subtitle.className = "ncx-social-subtitle";
-    subtitle.textContent =
-      "Encontra pessoas, partilha ideias e participa em grupos.";
-
-    const search = document.createElement("input");
-    search.className = "ncx-community-search";
-    search.placeholder = "Pesquisar comunidades...";
-    search.value = searchText || "";
-
-    const title = document.createElement("div");
-    title.className = "ncx-social-section";
-    title.textContent = "Descobrir comunidades";
-
-    const list = document.createElement("div");
-
-    const drawCommunities = function () {
-      list.replaceChildren();
-
-      const term = search.value.toLowerCase();
-
-      const filtered = NCX.communities.filter(function (community) {
-        return community.name.toLowerCase().includes(term) ||
-          community.category.toLowerCase().includes(term);
-      });
-
-      if (!filtered.length) {
-        const empty = document.createElement("div");
-        empty.className = "ncx-social-empty";
-        empty.textContent = "Nenhuma comunidade encontrada.";
-        list.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach(function (community) {
-        const card = document.createElement("div");
-        card.className = "ncx-community-card";
-
-        const top = document.createElement("div");
-        top.className = "ncx-community-top";
-
-        const icon = document.createElement("div");
-        icon.className = "ncx-community-icon";
-        icon.textContent = community.emoji;
-
-        const info = document.createElement("div");
-
-        const name = document.createElement("div");
-        name.className = "ncx-community-name";
-        name.textContent = community.name;
-
-        const category = document.createElement("div");
-        category.className = "ncx-community-category";
-        category.textContent = community.category;
-
-        info.append(name, category);
-        top.append(icon, info);
-
-        const description = document.createElement("div");
-        description.className = "ncx-community-description";
-        description.textContent = community.description;
-
-        const members = document.createElement("div");
-        members.className = "ncx-community-members";
-        members.textContent =
-          community.members + " membros";
-
-        const join = document.createElement("button");
-        join.className = "ncx-community-button" +
-          (community.joined ? " joined" : "");
-
-        join.textContent = community.joined
-          ? "Sair da comunidade"
-          : "Participar";
-
-        join.addEventListener("click", function () {
-          NCX.toggleCommunity(community.id);
-        });
-
-        const open = document.createElement("button");
-        open.className = "ncx-community-button";
-        open.style.marginTop = "8px";
-        open.style.background = "#20394b";
-        open.textContent = "Abrir comunidade";
-
-        open.addEventListener("click", function () {
-          NCX.renderCommunityDetails(community.id);
-        });
-
-        card.append(
-          top,
-          description,
-          members,
-          join,
-          open
-        );
-
-        list.appendChild(card);
-      });
-    };
-
-    search.addEventListener("input", drawCommunities);
-
-    container.append(heading, subtitle, search, title, list);
-    host.appendChild(container);
-
-    drawCommunities();
-  };
-
-  /* EVENTOS DE NAVEGAÇÃO */
-  document.addEventListener("ncx:pagechange", function (event) {
-    if (event.detail && event.detail.page === "social") {
-      NCX.renderSocial();
-    }
-  });
-
-  NCX.renderSocial();
-
-})();
-</script>
-
 <!-- A PARTE 8 CONTINUA AQUI -->
 <!-- =========================================
      NAMBALOCHAT — PARTE 8 DE 15
@@ -6132,109 +5525,6 @@ document.addEventListener("DOMContentLoaded",function(){
 NCX.enhanceFeedInteractions();
 });
 
-})();
-</script>
-<script>
-(function () {
-  "use strict";
-
-  const NCX = window.NCX;
-  if (!NCX) return;
-
-  const video = NCX.$("ncxVideoPlayer");
-  const progress = NCX.$("ncxVideoProgress");
-  const like = NCX.$("ncxVideoLike");
-  const likeCount = NCX.$("ncxVideoLikeCount");
-  const commentCount = NCX.$("ncxVideoCommentCount");
-  const commentInput = NCX.$("ncxVideoCommentInput");
-
-  NCX.$("ncxVideoBack").addEventListener("click", function () {
-    NCX.goBack();
-  });
-
-  NCX.$("ncxVideoAuthor").addEventListener("click", function () {
-    NCX.viewedProfileName = "Nambalo";
-    NCX.navigate("profile");
-  });
-
-  document.querySelectorAll("[data-video-tab]").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll("[data-video-tab]").forEach(function (item) {
-        const active = item === tab;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-    });
-  });
-
-  NCX.$("ncxVideoFollow").addEventListener("click", function (event) {
-    const button = event.currentTarget;
-    const following = button.dataset.following === "true";
-    button.dataset.following = String(!following);
-    button.textContent = following ? "Seguir" : "A seguir";
-  });
-
-  like.addEventListener("click", function () {
-    const liked = like.getAttribute("aria-pressed") === "true";
-    like.setAttribute("aria-pressed", String(!liked));
-    like.classList.toggle("liked", !liked);
-    likeCount.textContent = liked ? "12.400" : "12.401";
-  });
-
-  NCX.$("ncxVideoComments").addEventListener("click", function () {
-    commentInput.focus();
-  });
-
-  NCX.$("ncxVideoRepost").addEventListener("click", function () {
-    NCX.toast("Vídeo repostado.");
-  });
-
-  NCX.$("ncxVideoShare").addEventListener("click", async function () {
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: "Vídeo no NambaloChat",
-          text: "Vê este vídeo no NambaloChat."
-        });
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
-        NCX.toast("Ligação copiada.");
-      } else {
-        NCX.toast("A partilha não está disponível neste navegador.");
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        NCX.toast("Não foi possível partilhar o vídeo.");
-      }
-    }
-  });
-
-  NCX.$("ncxVideoMore").addEventListener("click", function () {
-    NCX.toast("Mais opções em breve.");
-  });
-
-  NCX.$("ncxVideoCommentForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!commentInput.value.trim()) {
-      commentInput.focus();
-      return;
-    }
-    const count = Number(commentCount.textContent.replace(/[^\d]/g, "")) || 0;
-    commentCount.textContent = String(count + 1);
-    commentInput.value = "";
-    NCX.toast("Comentário adicionado.");
-  });
-
-  if (video && progress) {
-    video.addEventListener("timeupdate", function () {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        progress.style.width = (video.currentTime / video.duration * 100) + "%";
-      }
-    });
-    video.addEventListener("ended", function () {
-      progress.style.width = "0%";
-    });
-  }
 })();
 </script>
 </body>
