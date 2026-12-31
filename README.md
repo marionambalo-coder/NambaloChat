@@ -1,36 +1,69 @@
 # NambaloChat
 
-Aplicativo de chat criado e desenvolvido pelo jovem programador iniciante **Mário Nambalo**, estudante universitário de Engenharia Informática do 1.º ano, em Angola.
+O **NambaloChat** é uma aplicação web de comunicação e marketplace criada por **Mário Nambalo**, estudante universitário de Engenharia Informática em Angola.
 
-Conversa com amigos e família, envia mensagens e fotos, rápido e grátis.
+A aplicação permite conversar com amigos e familiares, partilhar fotos e histórias, descobrir pessoas e comunidades e publicar produtos em uma loja integrada.
 
-## Usar o aplicativo
+**Aplicação:** https://marionambalo-coder.github.io/NambaloChat/
 
-https://marionambalo-coder.github.io/NambaloChat/
+## Funcionalidades
 
-## Versão moderna — Supabase em tempo real (2026-12-28)
+- Conta com registo, login, recuperação de senha e sessão persistente
+- Conversas em tempo real
+- Feed de publicações com fotos, gostos e comentários
+- Pesquisa global de pessoas, produtos, comunidades e publicações
+- Marketplace com vendedores, produtos e categorias
+- Carrinho, checkout e acompanhamento de encomendas
+- Comunidades com membros e publicações
+- Histórias temporárias com duração de 24 horas
+- Notificações de mensagens, gostos, comentários e encomendas
+- Estado online e confirmação de leitura nas mensagens
+- Perfil pessoal e contactos
 
-Todas as funcionalidades funcionam agora de verdade, ligadas à base de dados **Supabase** (projeto `NambaloChat`, `cbcciudivwxjawvvnzlp`):
+## Tecnologias
 
-- **Conta real** — registo, login, recuperar senha e sessão guardada (Supabase Auth)
-- **Feed em tempo real** — publicar (com foto), gostos, comentários e apagar; aparece para todos ao instante
-- **Marketplace real** — produtos e vendedores na base de dados, pesquisa e categorias, página do produto e da loja
-- **Painel do vendedor** — criar a tua loja e publicar produtos com foto e preço
-- **Checkout e encomendas** — encomenda registada na base de dados e visível nas Ferramentas
-- **Conversas em tempo real** — mensagens guardadas, estado online, ✓✓ de leitura e notificações
-- **Comunidade** — grupos reais: criar, entrar/sair e publicar no grupo
-- **Contactos** — lista de todas as pessoas registadas; tocar em “Mensagem” abre a conversa
-- **Histórias (24h)** — publicar foto/texto; desaparecem ao fim de 24 horas
-- **Notificações** — gostos, comentários, mensagens e encomendas avisam o destinatário
-- **Pesquisa global** — pessoas, produtos, comunidades e publicações
-- **Fotos** — carregadas para o Storage do Supabase (bucket `media`) e ligadas aos posts/produtos/perfil
+- HTML, CSS e JavaScript
+- Supabase Auth, Database, Storage e Realtime
+- Progressive Web App com manifest e service worker
+- GitHub Pages
 
-### Tabelas no Supabase
+## Executar localmente
 
-`profiles`, `posts`, `likes`, `comments`, `sellers`, `products`, `orders`, `chats`, `messages`, `communities`, `community_members`, `community_posts`, `contacts`, `stories`, `notifications` — todas com Row Level Security (RLS) e Realtime ativo.
+Não é necessário instalar dependências para abrir uma versão estática.
 
-> A chave *anon/publishable* usada no `index.html` é pública por design: a segurança é feita pelas políticas RLS, que só permitem a cada utilizador ler/escrever os seus próprios dados.
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/marionambalo-coder/NambaloChat.git
+   cd NambaloChat
+   ```
+
+2. Inicie um servidor HTTP local:
+
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+3. Acesse `http://localhost:8080` no navegador.
+
+## Estrutura
+
+- `index.html` — interface principal da aplicação
+- `manifest.json` — metadados da Progressive Web App
+- `sw.js` — service worker para suporte offline
+- `icon.svg` — ícone da aplicação
+- `sitemap.xml` — mapa do sítio para mecanismos de pesquisa
+
+## Segurança
+
+A aplicação utiliza a chave pública anónima do Supabase. O acesso aos dados é controlado pelas políticas Row Level Security (RLS), que definem quais utilizadores podem consultar ou alterar cada recurso.
+
+Não adicione chaves privadas de serviços ou credenciais sensíveis no código front-end.
 
 ## Autor
 
-Mário Nambalo, Angola
+Desenvolvido por **Mário Nambalo**, Angola.
+
+## Licença
+
+Ainda não foi definida uma licença para este projeto.
