@@ -690,13 +690,6 @@ a {
       </button>
       <button class="ncx-create-post-button" id="ncxCreatePostButton"
         type="button" aria-label="Criar publicação" aria-expanded="false">+</button>
-      <button class="ncx-icon-btn ncx-shop-shortcut" data-page="shop"
-        type="button" aria-label="Loja" title="Loja">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9h16l-1.2 11H5.2L4 9Z"/>
-          <path d="M8 9a4 4 0 0 1 8 0M4 9l1.5-5h13L20 9M9 13v3m6-3v3"/>
-        </svg>
-      </button>
     </div>
     <div class="ncx-main-logo" aria-label="Nambalo Chat">Nambalo Chat</div>
     <div class="ncx-top-right">
@@ -826,11 +819,11 @@ a {
     </button>
 
     <button class="ncx-nav-button"
-      data-page="home" data-nav-key="reels" type="button" aria-label="Vídeos e Reels">
+      data-page="shop" data-nav-key="shop" type="button" aria-label="Lojas">
       <span class="ncx-nav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2L4 9Z"/><path d="M8 9a4 4 0 0 1 8 0M4 9l1.5-5h13L20 9M9 13v3m6-3v3"/></svg>
       </span>
-      <span>Vídeos/Reels</span>
+      <span>Lojas</span>
     </button>
 
     <button class="ncx-nav-button"
@@ -847,12 +840,6 @@ a {
         <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
       </span>
       <span>Pesquisar</span>
-    </button>
-
-    <button class="ncx-nav-button"
-      data-page="profile" data-nav-key="profile" type="button" aria-label="Perfil">
-      <span class="ncx-nav-icon ncx-nav-profile" id="ncxNavAvatar" aria-hidden="true">N</span>
-      <span>Perfil</span>
     </button>
 
   </nav>
@@ -976,13 +963,11 @@ a {
 
   NCX.updateUserDisplay = function () {
     const avatar = NCX.$("ncxHeaderAvatar");
-    const navAvatar = NCX.$("ncxNavAvatar");
 
     if (avatar && NCX.user) {
       const name = NCX.user.name || "N";
       const initial = name.trim().charAt(0).toUpperCase();
       avatar.textContent = initial;
-      if (navAvatar) navAvatar.textContent = initial;
       avatar.title = name;
     }
   };
@@ -1718,6 +1703,14 @@ a {
     .ncx-profile-card,.ncx-settings-card { margin-bottom:18px; padding:clamp(18px,4vw,30px); border:1px solid var(--border); border-radius:22px; background:var(--surface); }
     .ncx-profile-heading { display:flex; align-items:center; gap:22px; }
     .ncx-profile-avatar { width:94px; height:94px; flex:0 0 94px; display:grid; place-items:center; border:3px solid rgba(0,230,154,.72); border-radius:50%; background:linear-gradient(145deg,#00d99a,#267ce4); color:#031b18; font-size:35px; font-weight:900; }
+    .ncx-profile-avatar-button { padding:0; border:0; background:transparent; cursor:pointer; }
+    .ncx-profile-avatar-button img { width:94px; height:94px; display:block; object-fit:cover; border:3px solid rgba(55,151,240,.72); border-radius:50%; }
+    .ncx-profile-photo-menu { position:fixed; z-index:500; left:50%; bottom:18px; width:min(420px,calc(100% - 24px)); transform:translateX(-50%); padding:8px; border:1px solid var(--border); border-radius:18px; background:#111; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+    .ncx-profile-photo-menu button { width:100%; min-height:48px; border:0; border-radius:10px; background:transparent; color:white; text-align:left; padding:0 14px; font-weight:700; }
+    .ncx-profile-photo-menu button:hover { background:#1b1b1b; }
+    .ncx-profile-photo-preview { position:fixed; z-index:499; inset:0; display:grid; place-items:center; padding:28px; background:rgba(0,0,0,.92); }
+    .ncx-profile-photo-preview img { max-width:min(92vw,520px); max-height:82vh; border-radius:18px; object-fit:contain; }
+    .ncx-profile-photo-preview .ncx-profile-photo-close { position:absolute; top:18px; right:18px; width:42px; height:42px; border:1px solid #333; border-radius:50%; background:#111; color:white; font-size:20px; }
     .ncx-profile-name { font-size:22px; font-weight:850; letter-spacing:-.5px; }
     .ncx-profile-handle { margin-top:4px; color:var(--muted); font-size:12px; }
     .ncx-profile-stats { display:flex; gap:clamp(16px,5vw,36px); margin-top:17px; }
@@ -1756,6 +1749,7 @@ a {
       .ncx-post-stats { padding-right:13px; padding-left:13px; }
       .ncx-profile-heading { gap:15px; }
       .ncx-profile-avatar { width:76px; height:76px; flex-basis:76px; font-size:29px; }
+      .ncx-profile-avatar-button img { width:76px; height:76px; }
       .ncx-profile-name { font-size:19px; }
       .ncx-profile-tile { min-height:95px; padding:8px; font-size:10px; }
     }
@@ -1783,7 +1777,7 @@ a {
     .ncx-notification-button svg { width:24px; height:24px; fill:none; stroke:#fff; stroke-width:1.8; }
     .ncx-notification-button i { position:absolute; top:4px; right:3px; width:8px; height:8px; border:1.5px solid #000; border-radius:50%; background:#ff3040; }
     .ncx-main-area { max-width:100%; min-height:100vh; padding:58px 0 calc(64px + env(safe-area-inset-bottom)); }
-    #bottomNavigation { min-height:60px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:4px 8px calc(4px + env(safe-area-inset-bottom)); border-top:1px solid #202020; background:#000; backdrop-filter:none; }
+    #bottomNavigation { min-height:60px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:4px 8px calc(4px + env(safe-area-inset-bottom)); border-top:1px solid #202020; background:#000; backdrop-filter:none; }
     .ncx-nav-button { min-height:48px; gap:0; border-radius:0; color:#f5f5f5; font-size:0; }
     .ncx-nav-icon,.ncx-nav-profile { width:27px; height:27px; }
     .ncx-nav-icon svg { width:25px; height:25px; }
@@ -1943,6 +1937,11 @@ a {
     mediaUrl.type = "url";
     mediaUrl.placeholder = "Ligação pública para a fotografia, vídeo ou faixa";
     mediaUrl.setAttribute("aria-label", "Ligação do conteúdo multimédia");
+    const mediaFile = createElement("input", "ncx-composer-media-input");
+    mediaFile.type = "file";
+    mediaFile.accept = "image/*,video/*,audio/*";
+    mediaFile.setAttribute("aria-label", "Escolher fotografia, vídeo ou música");
+    mediaFile.style.padding = "8px";
     const coverUrl = createElement("input", "ncx-composer-media-input");
     coverUrl.type = "url";
     coverUrl.placeholder = "Ligação da capa da faixa";
@@ -1953,13 +1952,20 @@ a {
     const artist = createElement("input", "ncx-composer-media-input");
     artist.placeholder = "Artista";
     artist.setAttribute("aria-label", "Artista");
-    mediaFields.append(mediaUrl, coverUrl, trackTitle, artist);
+    mediaFields.append(mediaUrl, mediaFile, coverUrl, trackTitle, artist);
     const updateMediaFields = function () {
       const needsMedia = type.value !== "text";
       mediaFields.hidden = !needsMedia;
       coverUrl.hidden = type.value !== "music";
       trackTitle.hidden = type.value !== "music";
       artist.hidden = type.value !== "music";
+      mediaFile.accept = type.value === "video"
+        ? "video/*"
+        : type.value === "music"
+          ? "audio/*"
+          : type.value === "image"
+            ? "image/*"
+            : "*/*";
       mediaUrl.placeholder = type.value === "music"
         ? "Ligação pública do áudio"
         : "Ligação pública para a fotografia ou vídeo";
@@ -1976,9 +1982,18 @@ a {
 
     publish.type = "button";
 
-    publish.addEventListener("click", function () {
+    publish.addEventListener("click", async function () {
       const content = textarea.value.trim();
-      const attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
+      let attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
+      const selectedFile = mediaFile.files && mediaFile.files[0];
+      if (type.value !== "text" && selectedFile) {
+        attachment = await new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || "")); };
+          reader.onerror = function () { resolve(""); };
+          reader.readAsDataURL(selectedFile);
+        });
+      }
 
       if (!content && !attachment) {
         NCX.toast("Escreve uma legenda ou adiciona um conteúdo multimédia.");
@@ -2009,6 +2024,7 @@ a {
       savePosts(posts);
       textarea.value = "";
       mediaUrl.value = "";
+      mediaFile.value = "";
       coverUrl.value = "";
       trackTitle.value = "";
       artist.value = "";
@@ -2342,7 +2358,63 @@ a {
     }
     const card = createElement("section", "ncx-profile-card");
     const heading = createElement("div", "ncx-profile-heading");
-    const avatar = createElement("div", "ncx-profile-avatar", name.trim().charAt(0).toUpperCase());
+    const avatarPhoto = isOwnProfile ? NCX.storage.get("profile_avatar", "") : "";
+    const avatar = createElement("button", "ncx-profile-avatar-button");
+    avatar.type = "button";
+    avatar.setAttribute("aria-label", "Opções da foto de perfil");
+    if (avatarPhoto) {
+      const avatarImage = createElement("img");
+      avatarImage.src = avatarPhoto;
+      avatarImage.alt = "Foto de perfil de " + name;
+      avatar.appendChild(avatarImage);
+    } else {
+      const avatarInitial = createElement("span", "ncx-profile-avatar", name.trim().charAt(0).toUpperCase());
+      avatar.appendChild(avatarInitial);
+    }
+    avatar.addEventListener("click", function () {
+      document.querySelectorAll(".ncx-profile-photo-menu,.ncx-profile-photo-preview").forEach(function (element) {
+        element.remove();
+      });
+      const menu = createElement("div", "ncx-profile-photo-menu");
+      const view = createElement("button", "", "Ver foto de perfil");
+      view.type = "button";
+      view.addEventListener("click", function () {
+        menu.remove();
+        const preview = createElement("div", "ncx-profile-photo-preview");
+        const close = createElement("button", "ncx-profile-photo-close", "×");
+        close.type = "button";
+        close.setAttribute("aria-label", "Fechar");
+        close.addEventListener("click", function () { preview.remove(); });
+        if (avatarPhoto) {
+          const image = createElement("img");
+          image.src = avatarPhoto;
+          image.alt = "Foto de perfil de " + name;
+          preview.append(image, close);
+        } else {
+          const initial = createElement("div", "ncx-profile-avatar", name.trim().charAt(0).toUpperCase());
+          initial.style.width = "180px";
+          initial.style.height = "180px";
+          initial.style.fontSize = "68px";
+          preview.append(initial, close);
+        }
+        document.body.appendChild(preview);
+      });
+      const save = createElement("button", "", "Guardar foto");
+      save.type = "button";
+      save.addEventListener("click", function () {
+        menu.remove();
+        if (!avatarPhoto) {
+          NCX.toast("Esta conta ainda não tem uma foto de perfil.", "error");
+          return;
+        }
+        const link = document.createElement("a");
+        link.href = avatarPhoto;
+        link.download = "foto-de-perfil-nambalochat.jpg";
+        link.click();
+      });
+      menu.append(view, save);
+      document.body.appendChild(menu);
+    });
     const details = createElement("div");
     details.append(createElement("h1", "ncx-profile-name", name));
     details.append(createElement("p", "ncx-profile-handle", "@" + name.toLowerCase().replace(/\s+/g, "")));
@@ -2381,9 +2453,24 @@ a {
         bioInput.value = NCX.storage.get("profile_bio", "Partilho ideias, momentos e projetos no NambaloChat.");
         bioInput.maxLength = 160;
         bioInput.setAttribute("aria-label", "Biografia");
+        const photoInput = createElement("input");
+        photoInput.type = "file";
+        photoInput.accept = "image/*";
+        photoInput.setAttribute("aria-label", "Escolher foto de perfil");
+        photoInput.style.padding = "8px";
+        let selectedAvatar = NCX.storage.get("profile_avatar", "");
+        photoInput.addEventListener("change", function () {
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            selectedAvatar = String(reader.result || "");
+          };
+          reader.readAsDataURL(file);
+        });
         const saveButton = createElement("button", "", "Guardar alterações");
         saveButton.type = "submit";
-        editor.append(nameInput, bioInput, saveButton);
+        editor.append(nameInput, bioInput, photoInput, saveButton);
         const old = card.querySelector(".ncx-profile-editor");
         if (old) old.remove();
         card.appendChild(editor);
@@ -2411,6 +2498,7 @@ a {
             NCX.updateUserDisplay();
           }
           NCX.storage.set("profile_bio", bioInput.value.trim());
+          if (selectedAvatar) NCX.storage.set("profile_avatar", selectedAvatar);
           NCX.viewedProfileName = null;
           NCX.renderProfile();
           NCX.toast("Perfil atualizado.", "success");
@@ -2423,7 +2511,14 @@ a {
       follow.addEventListener("click", function () {
         follow.textContent = follow.textContent === "Seguir" ? "A seguir" : "Seguir";
       });
-      controls.appendChild(follow);
+      const message = createElement("button", "", "Enviar mensagem");
+      message.type = "button";
+      message.addEventListener("click", function () {
+        NCX.viewedProfileName = null;
+        NCX.navigate("conversations", { navKey: "conversations" });
+        NCX.toast("Inicia uma conversa com " + name + ".", "success");
+      });
+      controls.append(follow, message);
     }
 
     const share = createElement("button", "", "Partilhar perfil");
@@ -2591,6 +2686,11 @@ window.addEventListener("load", function () {
     mediaUrl.type = "url";
     mediaUrl.placeholder = "Ligação pública para a fotografia, vídeo ou faixa";
     mediaUrl.setAttribute("aria-label", "Ligação do conteúdo multimédia");
+    const mediaFile = el("input", "ncx-composer-media-input");
+    mediaFile.type = "file";
+    mediaFile.accept = "image/*,video/*,audio/*";
+    mediaFile.setAttribute("aria-label", "Escolher fotografia, vídeo ou música");
+    mediaFile.style.padding = "8px";
     const coverUrl = el("input", "ncx-composer-media-input");
     coverUrl.type = "url";
     coverUrl.placeholder = "Ligação da capa da faixa";
@@ -2601,13 +2701,20 @@ window.addEventListener("load", function () {
     const artist = el("input", "ncx-composer-media-input");
     artist.placeholder = "Artista";
     artist.setAttribute("aria-label", "Artista");
-    mediaFields.append(mediaUrl, coverUrl, trackTitle, artist);
+    mediaFields.append(mediaUrl, mediaFile, coverUrl, trackTitle, artist);
     const updateMediaFields = function () {
       const needsMedia = type.value !== "text";
       mediaFields.hidden = !needsMedia;
       coverUrl.hidden = type.value !== "music";
       trackTitle.hidden = type.value !== "music";
       artist.hidden = type.value !== "music";
+      mediaFile.accept = type.value === "video"
+        ? "video/*"
+        : type.value === "music"
+          ? "audio/*"
+          : type.value === "image"
+            ? "image/*"
+            : "*/*";
       mediaUrl.placeholder = type.value === "music"
         ? "Ligação pública do áudio"
         : "Ligação pública para a fotografia ou vídeo";
@@ -2620,7 +2727,16 @@ window.addEventListener("load", function () {
     publish.type = "button";
     publish.addEventListener("click", async function () {
       const content = area.value.trim();
-      const attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
+      let attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
+      const selectedFile = mediaFile.files && mediaFile.files[0];
+      if (type.value !== "text" && selectedFile) {
+        attachment = await new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || "")); };
+          reader.onerror = function () { resolve(""); };
+          reader.readAsDataURL(selectedFile);
+        });
+      }
       if (!content && !attachment) { NCX.toast("Escreve uma legenda ou adiciona um conteúdo multimédia."); return; }
       if (type.value !== "text" && !attachment) { NCX.toast("Indica uma ligação pública válida para o conteúdo."); return; }
       if (!NCX.user || !NCX.user.id) { NCX.toast("Entra na tua conta primeiro."); return; }
@@ -2641,6 +2757,7 @@ window.addEventListener("load", function () {
       if (error) { NCX.toast(error.message); return; }
       area.value = "";
       mediaUrl.value = "";
+      mediaFile.value = "";
       coverUrl.value = "";
       trackTitle.value = "";
       artist.value = "";
