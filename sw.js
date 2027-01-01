@@ -1,4 +1,4 @@
-const CACHE = "nambalochat-v3";
+const CACHE = "nambalochat-v4";
 self.addEventListener("install", function(e){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(clients.claim()); });
 self.addEventListener("fetch", function(event){

@@ -1608,10 +1608,14 @@ a {
         };
       }
     } catch (error) {}
+    const mediaUrl = String(post.mediaUrl || post.media_url || post.image_url || post.video_url || "");
+    const inferredType = post.media_type && post.media_type !== "text"
+      ? post.media_type
+      : (post.video_url ? "video" : (post.image_url ? "image" : "text"));
     return {
-      type: post.mediaType || post.media_type || post.type || "text",
-      caption: raw,
-      mediaUrl: String(post.mediaUrl || post.media_url || ""),
+      type: post.mediaType || inferredType || post.type || "text",
+      caption: String(post.caption || raw),
+      mediaUrl: mediaUrl,
       coverUrl: String(post.coverUrl || post.cover_url || ""),
       trackTitle: String(post.trackTitle || post.track_title || ""),
       artist: String(post.artist || "")
@@ -1634,6 +1638,7 @@ a {
     try {
       const raw = String(value || "").trim();
       if (!raw) return "";
+      if (raw.indexOf("data:image/") === 0 || raw.indexOf("data:video/") === 0 || raw.indexOf("data:audio/") === 0) return raw;
       const url = new URL(raw, window.location.href);
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
     } catch (error) {
@@ -2459,14 +2464,9 @@ a {
         photoInput.setAttribute("aria-label", "Escolher foto de perfil");
         photoInput.style.padding = "8px";
         let selectedAvatar = NCX.storage.get("profile_avatar", "");
+        let selectedAvatarFile = null;
         photoInput.addEventListener("change", function () {
-          const file = photoInput.files && photoInput.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            selectedAvatar = String(reader.result || "");
-          };
-          reader.readAsDataURL(file);
+          selectedAvatarFile = (photoInput.files && photoInput.files[0]) || null;
         });
         const saveButton = createElement("button", "", "Guardar alterações");
         saveButton.type = "submit";
@@ -2482,15 +2482,35 @@ a {
             return;
           }
           if (NCX.supabase && NCX.user && NCX.user.id) {
+            let avatarUrl = NCX.user.avatar_url || "";
+            if (selectedAvatarFile) {
+              saveButton.disabled = true;
+              saveButton.textContent = "A enviar foto...";
+              try {
+                const ext = (selectedAvatarFile.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+                const path = NCX.user.id + "/avatar/avatar-" + Date.now() + "." + ext;
+                const uploaded = await NCX.supabase.storage.from("media").upload(path, selectedAvatarFile, { contentType: selectedAvatarFile.type || undefined, upsert: false });
+                if (uploaded.error) { NCX.toast("Falha no envio da foto: " + uploaded.error.message, "error"); saveButton.disabled = false; saveButton.textContent = "Guardar alterações"; return; }
+                avatarUrl = NCX.supabase.storage.from("media").getPublicUrl(path).data.publicUrl;
+                selectedAvatar = avatarUrl;
+              } catch (uploadError) {
+                NCX.toast("Falha no envio da foto de perfil.", "error"); saveButton.disabled = false; saveButton.textContent = "Guardar alterações"; return;
+              }
+            }
             const result = await NCX.supabase.from("profiles").upsert({
               id: NCX.user.id,
               name: nextName,
-              email: NCX.user.email
+              email: NCX.user.email,
+              bio: bioInput.value.trim(),
+              avatar_url: avatarUrl || undefined
             });
             if (result.error) {
               NCX.toast(result.error.message, "error");
+              saveButton.disabled = false;
+              saveButton.textContent = "Guardar alterações";
               return;
             }
+            if (avatarUrl) NCX.user.avatar_url = avatarUrl;
           }
           if (NCX.user) {
             NCX.user.name = nextName;
@@ -2730,12 +2750,18 @@ window.addEventListener("load", function () {
       let attachment = type.value === "text" ? "" : NCX.safeMediaUrl(mediaUrl.value);
       const selectedFile = mediaFile.files && mediaFile.files[0];
       if (type.value !== "text" && selectedFile) {
-        attachment = await new Promise(function (resolve) {
-          const reader = new FileReader();
-          reader.onload = function () { resolve(String(reader.result || "")); };
-          reader.onerror = function () { resolve(""); };
-          reader.readAsDataURL(selectedFile);
-        });
+        publish.disabled = true;
+        publish.textContent = "A enviar...";
+        try {
+          const ext = (selectedFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+          const path = NCX.user.id + "/posts/" + Date.now() + "-" + Math.random().toString(36).slice(2, 10) + "." + ext;
+          const uploaded = await sb.storage.from("media").upload(path, selectedFile, { contentType: selectedFile.type || undefined, upsert: false });
+          if (uploaded.error) { NCX.toast("Falha no envio do ficheiro: " + uploaded.error.message, "error"); publish.disabled = false; publish.textContent = "Publicar"; return; }
+          attachment = sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+        } catch (uploadError) {
+          NCX.toast("Falha no envio do ficheiro.", "error"); publish.disabled = false; publish.textContent = "Publicar"; return;
+        }
+        publish.textContent = "Publicar";
       }
       if (!content && !attachment) { NCX.toast("Escreve uma legenda ou adiciona um conteúdo multimédia."); return; }
       if (type.value !== "text" && !attachment) { NCX.toast("Indica uma ligação pública válida para o conteúdo."); return; }
@@ -2744,6 +2770,16 @@ window.addEventListener("load", function () {
       const { error } = await sb.from("posts")
         .insert({
           author_id: NCX.user.id,
+          user_id: NCX.user.id,
+          media_type: type.value,
+          image_url: type.value === "image" ? attachment : null,
+          video_url: type.value === "video" ? attachment : null,
+          caption: content,
+          user_id: NCX.user.id,
+          media_type: type.value,
+          image_url: type.value === "image" ? attachment : null,
+          video_url: type.value === "video" ? attachment : null,
+          caption: content,
           content: type.value === "text" ? content : NCX.encodePostContent({
             type: type.value,
             caption: content,
@@ -2960,6 +2996,9 @@ window.addEventListener("load", function () {
         const result = alreadyLiked
           ? await sb.from("likes").delete().eq("post_id", post.id).eq("user_id", NCX.user.id)
           : await sb.from("likes").insert({ post_id: post.id, user_id: NCX.user.id });
+        if (!result.error && !alreadyLiked && post.author_id && post.author_id !== NCX.user.id) {
+          sb.from("notifications").insert({ user_id: post.author_id, actor_id: NCX.user.id, type: "like", title: "Novo gosto", body: (NCX.user.name || "Alguém") + " gostou da tua publicação." }).then(function () {});
+        }
         if (result.error) { NCX.toast(result.error.message, "error"); return; }
         const currentLikes = Number(likeValue.textContent.replace(/\s/g, "")) || 0;
         likeValue.textContent = NCX.formatPostCount(currentLikes + (alreadyLiked ? -1 : 1));
@@ -2991,6 +3030,9 @@ window.addEventListener("load", function () {
         const result = await sb.from("comments").insert({
           post_id: post.id, author_id: NCX.user.id, content: content
         });
+        if (!result.error && post.author_id && post.author_id !== NCX.user.id) {
+          sb.from("notifications").insert({ user_id: post.author_id, actor_id: NCX.user.id, type: "comment", title: "Novo comentário", body: (NCX.user.name || "Alguém") + " comentou: " + content.slice(0, 80) }).then(function () {});
+        }
         if (result.error) { NCX.toast(result.error.message, "error"); return; }
         NCX.renderFeed();
       });
@@ -5735,6 +5777,194 @@ document.addEventListener("DOMContentLoaded",function(){
 NCX.enhanceFeedInteractions();
 });
 
+})();
+</script>
+
+<!-- LIGAÇÕES (pesquisa global + notificações) — módulo aditivo, não altera o design existente -->
+<script>
+(function () {
+  "use strict";
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+  ready(function () {
+    var NCX = window.NCX;
+    if (!NCX || !NCX.supabase) return;
+    var sb = NCX.supabase;
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function esc(s) { return String(s == null ? "" : s).replace(/[%_,()]/g, " ").trim(); }
+
+    /* ---------- NOTIFICAÇÕES: sino ligado à tabela + badge ---------- */
+    function updateBadge(count) {
+      var btn = document.getElementById("ncxNotificationButton");
+      if (!btn) return;
+      var dot = btn.querySelector("i");
+      if (!dot) { dot = document.createElement("i"); btn.appendChild(dot); }
+      dot.style.display = count > 0 ? "" : "none";
+      btn.setAttribute("aria-label", count > 0 ? ("Notificações, " + count + " não lidas") : "Notificações");
+    }
+    function loadBadge() {
+      if (!NCX.user || !NCX.user.id) return;
+      sb.from("notifications").select("id", { count: "exact", head: true })
+        .eq("user_id", NCX.user.id).eq("is_read", false)
+        .then(function (r) { if (!r.error) updateBadge(r.count || 0); });
+    }
+    function openNotifications() {
+      var host = document.getElementById("ncxPageHost");
+      if (!host) return;
+      var panel = document.getElementById("ncxNotificationsPanel");
+      if (panel) { panel.remove(); return; }
+      panel = el("section", "ncx-section");
+      panel.id = "ncxNotificationsPanel";
+      panel.setAttribute("aria-label", "Notificações");
+      var title = el("h2", "", "Notificações");
+      var list = el("div", "", "A carregar...");
+      panel.append(title, list);
+      host.prepend(panel);
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!NCX.user || !NCX.user.id) { list.textContent = "Entra na tua conta para veres as notificações."; return; }
+      sb.from("notifications").select("*").eq("user_id", NCX.user.id)
+        .order("created_at", { ascending: false }).limit(50)
+        .then(function (r) {
+          if (r.error) { list.textContent = r.error.message; return; }
+          var items = r.data || [];
+          if (!items.length) { list.textContent = "Ainda não tens notificações."; return; }
+          list.replaceChildren();
+          items.forEach(function (n) {
+            var row = el("div", "");
+            row.style.cssText = "padding:10px 0;border-bottom:1px solid #222;" + (n.is_read ? "opacity:.65;" : "");
+            row.appendChild(el("strong", "", n.title || "Notificação"));
+            if (n.body) row.appendChild(el("p", "", n.body));
+            row.appendChild(el("small", "", NCX.formatRelativeDate ? NCX.formatRelativeDate(n.created_at) : ""));
+            list.appendChild(row);
+          });
+          sb.from("notifications").update({ is_read: true })
+            .eq("user_id", NCX.user.id).eq("is_read", false)
+            .then(function () { updateBadge(0); });
+        });
+    }
+    var bell = document.getElementById("ncxNotificationButton");
+    if (bell) {
+      var clone = bell.cloneNode(true);
+      bell.parentNode.replaceChild(clone, bell);
+      clone.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); openNotifications(); });
+    }
+    loadBadge();
+    window.setInterval(loadBadge, 30000);
+    if (NCX.showApp) {
+      var origShow = NCX.showApp;
+      NCX.showApp = function (u) { var r = origShow.apply(this, arguments); window.setTimeout(loadBadge, 300); return r; };
+    }
+
+    /* ---------- PESQUISA GLOBAL: lupa ligada a profiles/posts/products ---------- */
+    function ensureSearchPanel() {
+      var host = document.getElementById("ncxPageHost");
+      if (!host) return null;
+      var panel = document.getElementById("ncxGlobalSearchPanel");
+      if (!panel) {
+        panel = el("section", "ncx-section");
+        panel.id = "ncxGlobalSearchPanel";
+        panel.setAttribute("aria-label", "Pesquisa global");
+        var input = el("input", "ncx-composer-media-input");
+        input.id = "ncxGlobalSearchInput";
+        input.type = "search";
+        input.placeholder = "Pesquisar pessoas, publicações e produtos...";
+        input.setAttribute("aria-label", "Pesquisar pessoas, publicações e produtos");
+        var results = el("div", "");
+        results.id = "ncxGlobalSearchResults";
+        panel.append(input, results);
+        host.prepend(panel);
+        var timer = null;
+        input.addEventListener("input", function () {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(function () { runSearch(input.value); }, 300);
+        });
+      }
+      return panel;
+    }
+    function openSearch() {
+      if (NCX.navigate) NCX.navigate("home");
+      var panel = ensureSearchPanel();
+      if (!panel) return;
+      panel.hidden = false;
+      var input = document.getElementById("ncxGlobalSearchInput");
+      if (input) { input.focus(); input.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+    function runSearch(q) {
+      var results = document.getElementById("ncxGlobalSearchResults");
+      if (!results) return;
+      var term = esc(q);
+      if (!term) { results.replaceChildren(); return; }
+      results.textContent = "A pesquisar...";
+      var pattern = "%" + term + "%";
+      Promise.all([
+        sb.from("profiles").select("id,name,username,bio").or("name.ilike." + pattern + ",username.ilike." + pattern + ",bio.ilike." + pattern).limit(10),
+        sb.from("posts").select("id,content,caption,created_at").or("content.ilike." + pattern + ",caption.ilike." + pattern).order("created_at", { ascending: false }).limit(10),
+        sb.from("products").select("id,name,category,price,image_url").or("name.ilike." + pattern + ",category.ilike." + pattern + ",description.ilike." + pattern).limit(10)
+      ]).then(function (rs) {
+        results.replaceChildren();
+        function section(title) { var h = el("h3", "", title); h.style.margin = "14px 0 6px"; results.appendChild(h); }
+        var people = (rs[0] && !rs[0].error && rs[0].data) || [];
+        var posts = (rs[1] && !rs[1].error && rs[1].data) || [];
+        var prods = (rs[2] && !rs[2].error && rs[2].data) || [];
+        if (!people.length && !posts.length && !prods.length) {
+          results.appendChild(el("p", "", "Nenhum resultado para \u201C" + term + "\u201D."));
+          return;
+        }
+        if (people.length) {
+          section("Pessoas");
+          people.forEach(function (u) {
+            var b = el("button", "", (u.name || "Utilizador") + (u.username ? " \u00B7 @" + u.username : ""));
+            b.type = "button";
+            b.style.cssText = "display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid #222;background:transparent;color:inherit;cursor:pointer;";
+            b.addEventListener("click", function () {
+              NCX.viewedProfileName = u.name || null;
+              if (NCX.navigate) NCX.navigate("profile");
+            });
+            results.appendChild(b);
+          });
+        }
+        if (posts.length) {
+          section("Publicações");
+          posts.forEach(function (post) {
+            var caption = "";
+            try {
+              var pres = NCX.readPostContent ? NCX.readPostContent(post) : null;
+              caption = pres && pres.caption ? pres.caption : (post.caption || post.content || "");
+            } catch (e) { caption = post.caption || post.content || ""; }
+            results.appendChild(el("p", "", String(caption).slice(0, 140)));
+          });
+        }
+        if (prods.length) {
+          section("Produtos");
+          prods.forEach(function (prod) {
+            var b = el("button", "", (prod.name || "Produto") + (prod.price ? " \u00B7 " + prod.price + " Kz" : ""));
+            b.type = "button";
+            b.style.cssText = "display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid #222;background:transparent;color:inherit;cursor:pointer;";
+            b.addEventListener("click", function () { if (NCX.navigate) NCX.navigate("shop"); });
+            results.appendChild(b);
+          });
+        }
+      }).catch(function () { results.textContent = "Não foi possível pesquisar agora."; });
+    }
+    var lupa = document.getElementById("ncxSearchButton");
+    if (lupa) {
+      var clone2 = lupa.cloneNode(true);
+      lupa.parentNode.replaceChild(clone2, lupa);
+      clone2.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); openSearch(); });
+    }
+    /* Botão "Pesquisar" da barra inferior (data-nav-key=search) */
+    document.querySelectorAll("#bottomNavigation [data-nav-key='search']").forEach(function (btn) {
+      btn.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); openSearch(); }, true);
+    });
+  });
 })();
 </script>
 </body>
